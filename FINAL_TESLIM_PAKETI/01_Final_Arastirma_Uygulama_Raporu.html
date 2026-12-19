@@ -362,7 +362,7 @@
     </div>
 
     <div class="cover-demo-box">
-      <strong>Canlı Demo Alanı:</strong> <code>https://belediye.alierenkocaman.tr</code> &nbsp;|&nbsp;
+      <strong>Canlı Demo Alanı:</strong> <code>https://batman-belediyesi-portal.onrender.com</code> &nbsp;|&nbsp;
       <strong>Yerel Çalışma Adresi:</strong> <code>http://127.0.0.1:5000</code><br>
       <em>Not: Bu uygulama eğitim amaçlı akademik prototiptir; resmi Batman Belediyesi web sitesi değildir.</em>
     </div>
@@ -378,19 +378,19 @@
         <tbody>
           <tr>
             <td><strong>Ali Eren Kocaman</strong></td>
-            <td>Takım Lideri, Backend Geliştirme, Güvenlik Mimarisi ve Canlı Dağıtım (Deployment)</td>
+            <td>Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk Yönetimi, Sözleşme ve Canlı Yayın (PaaS/Render) Koordinatörü</td>
           </tr>
           <tr>
             <td><strong>Elif İşcan</strong></td>
-            <td>Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama ve Final Sunumu</td>
+            <td>Sistem Çözümleme (SRS), Veritabanı Mimarisi (<code>database.py</code>), Temel Uygulama Rotaları ve Yedekleme Sorumlusu</td>
           </tr>
           <tr>
             <td><strong>Berat Şahinalp</strong></td>
-            <td>Arayüz Tasarımı (Saf HTML5/CSS3/JS), İstatistik Görselleştirme ve UX</td>
+            <td>Arayüz Geliştirme (Saf HTML5/CSS3/JS), İstatistik Görselleştirme (Inline SVG) ve Dışa Aktarım/UX Sorumlusu</td>
           </tr>
           <tr>
             <td><strong>Muhammed Sefa Şimşek</strong></td>
-            <td>Veritabanı (SQLite), Algoritmalar, Otomatik Test Paketi ve Yedekleme Betiği</td>
+            <td>Güvenlik Mimarisi (OWASP), Algoritmalar ve Otomatik Doğrulama/Sızma Testi Sorumlusu</td>
           </tr>
         </tbody>
       </table>
@@ -448,8 +448,8 @@
       yarattığı yüksek donanım ihtiyacı, karmaşık üyelik engelleri ve dış kütüphane kaynaklı güvenlik açıklarını aşmak amacıyla
       <strong>yalın, bağımsız, çevrimdışı ortamda dahi çalışan ve güvenliği çekirdekte barındıran</strong> bir belediye portalı
       geliştirilmiştir. Sistem hem yerel makinede <code>python app.py</code> ile sıfır konfigürasyonla çalışmakta hem de
-      Linux sunucuda <code>Gunicorn + Systemd + Nginx</code> arkasında <code>https://belediye.alierenkocaman.tr</code>
-      adresinde canlı olarak yayınlanabilmektedir.
+      Render.com PaaS Blueprint (<code>render.yaml</code> + <code>wsgi.py</code> + Gunicorn) veya Linux <code>Systemd + Nginx</code>
+      arkasında <code>https://batman-belediyesi-portal.onrender.com</code> adresinde canlı olarak yayınlanabilmektedir.
     </p>
 
     <h2 class="section-title">1.2. Yazılım Yaşam Döngüsü ve Ekip Yönetimi</h2>
@@ -946,19 +946,17 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>app.py</code> &amp; <code>wsgi.py</code></td><td>Ali Eren Kocaman</td><td>Ana Flask uygulaması, RBAC, CSRF, Rate-Limit, Magic-Byte upload, CSV dışa aktarım, <code>/robots.txt</code>, <code>ProxyFix</code> ve Gunicorn giriş noktası.</td></tr>
-        <tr><td><code>database.py</code></td><td>M. Sefa Şimşek</td><td>4 tablolu SQLite şeması, veri kayıpsız <code>photo_filename</code> migrasyonu, yeni indeksler ve otomatik Batman demo verileri.</td></tr>
-        <tr><td><code>templates/*.html</code> &amp; <code>static/</code></td><td>Berat Şahinalp</td><td>Akademik uyarı bandı, <code>noindex</code>, fotoğraf yükleme/görüntüleme, saf inline SVG grafikler, <code>@media print</code> özet ve minimal Vanilla JS.</td></tr>
-        <tr><td><code>tests/test_portal.py</code></td><td>M. Sefa Şimşek</td><td>İzole geçici DB üzerinde çalışan 21 adet birim, entegrasyon ve OWASP sızma testi.</td></tr>
-        <tr><td><code>scripts/backup_db.py</code></td><td>M. Sefa Şimşek</td><td><code>sqlite3.Connection.backup()</code> ile çevrimiçi yedekleme ve son 7 yedek rotasyonu.</td></tr>
-        <tr><td><code>deploy/*</code></td><td>Ali Eren Kocaman</td><td><code>belediye-portal.service</code> (systemd) ve <code>nginx-belediye.conf</code> (<code>belediye.alierenkocaman.tr</code>).</td></tr>
+        <tr><td><code>render.yaml</code>, <code>wsgi.py</code> &amp; <code>deploy/*</code></td><td>Ali Eren Kocaman</td><td>Render.com PaaS Blueprint, Gunicorn giriş noktası, akademik uyarı bandı &amp; <code>/robots.txt</code> politikası, proje planlama, bütçe/risk/sözleşme ve canlı sunum koordinasyonu.</td></tr>
+        <tr><td><code>database.py</code>, <code>app.py</code> (temel rotalar) &amp; <code>scripts/backup_db.py</code></td><td>Elif İşcan</td><td>SRS (FR-01..12, NFR-01..08), 4 tablolu SQLite şeması, veri kayıpsız <code>photo_filename</code> migrasyonu, temel uygulama rotaları (<code>/</code>, <code>/duyurular</code>, <code>/talep-olustur</code>, <code>/talep-sorgula</code>, <code>/panel</code> güncelleme/duyuru) ve çevrimiçi yedekleme betiği.</td></tr>
+        <tr><td><code>templates/*.html</code>, <code>static/*</code>, SVG grafikler &amp; CSV</td><td>Berat Şahinalp</td><td>7 Jinja2 şablonu (auto-escaping), saf CSS3 kurumsal tasarım + <code>@media print</code>, <code>app.js</code>, <code>/panel?sekme=istatistikler</code> inline SVG yoğunluk grafikleri ve <code>/panel/disa-aktar/csv</code> dışa aktarım/UX.</td></tr>
+        <tr><td><code>app.py</code> (güvenlik katmanı) &amp; <code>tests/test_portal.py</code></td><td>Muhammed Sefa Şimşek</td><td>PBKDF2-SHA256, HMAC CSRF, Fixed-Window IP Rate-Limit, RBAC, Magic-Byte dosya doğrulama, CSV Injection koruması, <code>ProxyFix</code>, CSP, <code>audit_logs</code>, takip kodu algoritması ve 21/21 birim/entegrasyon/sızma testi.</td></tr>
       </tbody>
     </table>
 
     <h2 class="section-title">4.2. Akademik Etik Uyarı Bandı ve Arama Motoru Koruması (Canlı Yayın Güvenliği)</h2>
     <div class="warn-callout">
       <strong>Canlı Yayın Etik ve Hukuki Koruma Politikası:</strong> Prototip kamuya açık alan adında
-      (<code>belediye.alierenkocaman.tr</code>) demo amaçlı yayınlandığından, gerçek vatandaşların resmi Batman Belediyesi
+      (<code>https://batman-belediyesi-portal.onrender.com</code>) demo amaçlı yayınlandığından, gerçek vatandaşların resmi Batman Belediyesi
       platformuyla karıştırmaması için 3 katmanlı koruma uygulanmıştır:
       <ol style="margin-top: 6px; margin-bottom: 0;">
         <li><code>templates/base.html</code> en üstüne tüm sayfalarda sabit (<code>position: sticky</code>) amber renkli (<code>#FEF3C7</code> / <code>#92400E</code>) <strong>Akademik Dönem Projesi Demosu</strong> uyarı şeridi eklendi.</li>
@@ -1058,7 +1056,7 @@
         <rect x="16" y="48" width="150" height="82" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="2"/>
         <text x="91" y="75" text-anchor="middle" fill="#0f2a44" font-size="10.2" font-weight="bold">Vatandaş / Personel</text>
         <text x="91" y="93" text-anchor="middle" fill="#334155" font-size="8.6">HTTPS (443)</text>
-        <text x="91" y="109" text-anchor="middle" fill="#1d4e89" font-size="8.2">belediye.alierenkocaman.tr</text>
+        <text x="91" y="109" text-anchor="middle" fill="#1d4e89" font-size="7.6">batman-belediyesi-portal.onrender.com</text>
 
         <!-- Nginx -->
         <rect x="206" y="34" width="180" height="110" rx="6" fill="#0f2a44" stroke="#c99e32" stroke-width="2"/>
@@ -1093,8 +1091,8 @@
         <line x1="611" y1="62" x2="644" y2="62" stroke="#0f2a44" stroke-width="2" marker-end="url(#arr-p)"/>
         <line x1="727" y1="96" x2="727" y2="117" stroke="#1d4e89" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-p)"/>
 
-        <text x="410" y="210" text-anchor="middle" fill="#475569" font-size="8.8">
-          Hazır Yapılandırma Dosyaları: wsgi.py • deploy/belediye-portal.service • deploy/nginx-belediye.conf • scripts/backup_db.py
+        <text x="410" y="210" text-anchor="middle" fill="#475569" font-size="8.6">
+          Hazır Yapılandırma Dosyaları: render.yaml • wsgi.py • deploy/belediye-portal.service • deploy/nginx-belediye.conf • scripts/backup_db.py
         </text>
       </svg>
       <div class="svg-caption">Şekil 6.1: Linux Canlı Yayın (Production) ve Günlük Yedekleme Dağıtım Mimarisi</div>
@@ -1121,10 +1119,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>P1 — Kritik Güvenlik</strong></td><td>Ardışık <code>RATE_LIMIT_BLOCK</code>, yetkisiz erişim girişimi veya servis kesintisi</td><td>&lt; 2 Saat</td><td>Sistem Yöneticisi: <code>audit_logs</code> &amp; Nginx log incelemesi, IP engelleme, gerekirse <code>backups/</code> geri yükleme.</td></tr>
-        <tr><td><strong>P2 — Yüksek İşlevsel</strong></td><td>Fotoğraf yükleme, talep kaydı veya CSV dışa aktarım hatası</td><td>&lt; 24 Saat</td><td>Backend Sorumlusu: <code>unittest</code> ile hata yeniden üretimi, yama ve Gunicorn yeniden başlatma.</td></tr>
-        <tr><td><strong>P3 — Normal İyileştirme</strong></td><td>Yeni mahalle ekleme, rapor metni veya arayüz düzenlemesi</td><td>&lt; 72 Saat</td><td>Arayüz / DB Sorumlusu: Planlı sürüm güncellemesi ve regresyon testlerinin çalıştırılması.</td></tr>
-        <tr><td><strong>Rutin Bakım</strong></td><td>Haftalık yedek bütünlük kontrolü ve <code>audit_logs</code> gözden geçirmesi</td><td>Haftalık</td><td>Veritabanı Sorumlusu: <code>backup_db.py</code> çıktısı ve disk alanı doğrulaması.</td></tr>
+        <tr><td><strong>P1 — Kritik Güvenlik</strong></td><td>Ardışık <code>RATE_LIMIT_BLOCK</code>, yetkisiz erişim girişimi veya servis kesintisi</td><td>&lt; 2 Saat</td><td>Güvenlik Sorumlusu (M. Sefa Şimşek) &amp; Yayın Koordinatörü (Ali Eren Kocaman): <code>audit_logs</code> incelemesi, IP engelleme ve servis kontrolü.</td></tr>
+        <tr><td><strong>P2 — Yüksek İşlevsel</strong></td><td>Fotoğraf yükleme, talep kaydı, rota veya CSV dışa aktarım hatası</td><td>&lt; 24 Saat</td><td>Veritabanı/Rota (Elif İşcan) &amp; Güvenlik (M. Sefa Şimşek): <code>unittest</code> ile hata yeniden üretimi, yama ve Render/Gunicorn yeniden dağıtımı.</td></tr>
+        <tr><td><strong>P3 — Normal İyileştirme</strong></td><td>Yeni mahalle ekleme, SVG grafik veya arayüz düzenlemesi</td><td>&lt; 72 Saat</td><td>Arayüz/UX (Berat Şahinalp) &amp; Veritabanı (Elif İşcan): Planlı sürüm güncellemesi ve regresyon testi.</td></tr>
+        <tr><td><strong>Rutin Bakım</strong></td><td>Haftalık yedek bütünlük kontrolü ve <code>audit_logs</code> gözden geçirmesi</td><td>Haftalık</td><td>Yedekleme Sorumlusu (Elif İşcan): <code>backup_db.py</code> çıktısı ve 7 günlük rotasyon doğrulaması.</td></tr>
       </tbody>
     </table>
 

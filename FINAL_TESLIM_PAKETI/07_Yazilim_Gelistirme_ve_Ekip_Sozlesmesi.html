@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Yazılım Geliştirme ve Ekip Sözleşmesi (Akademik Formalite) — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 16mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.5pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 174mm; margin: 0 auto; }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+    /* Zorunlu Formalite Uyarı Kutusu */
+    .formalite-box {
+      background-color: #fef2f2;
+      border: 3px solid #b91c1c;
+      border-left: 8px solid #991b1b;
+      color: #7f1d1d;
+      padding: 10px 13px;
+      border-radius: 5px;
+      font-size: 8.8pt;
+      line-height: 1.45;
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    .formalite-box-bottom {
+      margin: 16px 0 0 0;
+      background-color: #fffbeb;
+      border-color: #b45309;
+      border-left-color: #92400e;
+      color: #78350f;
+    }
+
+    .doc-header {
+      text-align: center;
+      border-top: 3px solid #0f2a44;
+      border-bottom: 3px solid #c99e32;
+      padding: 12px 10px;
+      background-color: #f8fafc;
+      margin-bottom: 14px;
+    }
+    .doc-header .univ { font-size: 9.2pt; font-weight: 700; color: #1d4e89; letter-spacing: 0.4px; }
+    .doc-header h1 { font-size: 14pt; color: #0f2a44; margin: 4px 0 4px 0; font-weight: 800; }
+    .doc-header .sub { font-size: 8.8pt; color: #475569; }
+
+    h2.article-title {
+      font-size: 10.6pt;
+      color: #0f2a44;
+      background-color: #eef3f9;
+      border-left: 4px solid #c99e32;
+      padding: 5px 9px;
+      margin: 12px 0 6px 0;
+      font-weight: 700;
+    }
+
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
+    li { margin-bottom: 3.5px; }
+
+    table.c-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.7pt;
+    }
+    table.c-table th, table.c-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5.5px 7.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.c-table th {
+      background-color: #0f2a44;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    table.c-table tr.sum-row td {
+      background-color: #eef3f9;
+      font-weight: 700;
+      color: #0f2a44;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.3pt;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sign-card {
+      border: 1px solid #94a3b8;
+      border-top: 3px solid #0f2a44;
+      padding: 9px 10px;
+      font-size: 8.5pt;
+      min-height: 76px;
+    }
+    .sign-line {
+      margin-top: 26px;
+      border-top: 1px dashed #64748b;
+      padding-top: 3px;
+      color: #475569;
+      font-size: 8pt;
+    }
+    .approval-card {
+      border: 1.5px solid #c99e32;
+      background-color: #fffdf5;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 8.7pt;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- EN ÜST ZORUNLU FORMALİTE UYARI KUTUSU -->
+  <div class="formalite-box">
+    <strong>AKADEMİK FORMALİTE BİLDİRİMİ:</strong> Bu belge yalnızca Batman Üniversitesi Bilgisayar Mühendisliği Bölümü
+    Yazılım Mühendisliği dersi dönem projesi kapsamında, yazılım mühendisliği sözleşme süreçlerini simüle etmek amacıyla
+    hazırlanmış <strong>EĞİTİM AMAÇLI FORMALİTE BİR SÖZLEŞMEDİR.</strong> Gerçek kurumlar (Batman Belediyesi vb.) veya
+    taraflar arasında hiçbir hukuki, mali veya ticari bağlayıcılığı <strong>YOKTUR.</strong>
+  </div>
+
+  <div class="doc-header">
+    <div class="univ">T.C. BATMAN ÜNİVERSİTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ (YAZILIM MÜHENDİSLİĞİ DERSİ)</div>
+    <h1>YAZILIM GELİŞTİRME, TESLİMAT VE EKİP İŞ BÖLÜMÜ SÖZLEŞMESİ</h1>
+    <div class="sub">
+      Sözleşme Kodu: BTM-YM-2026-SZL-01 &nbsp;|&nbsp; Proje: Batman Belediyesi Yalın Kurumsal Web Portalı &nbsp;|&nbsp; Tarih: Aralık 2026
+    </div>
+  </div>
+
+  <!-- MADDE 1 -->
+  <h2 class="article-title">MADDE 1 — TARAFLAR</h2>
+  <p>
+    İşbu akademik simülasyon sözleşmesi, aşağıda bilgileri yer alan <strong>Temsili İşveren</strong> ile
+    <strong>Yüklenici Yazılım Geliştirme Ekibi</strong> arasında, Yazılım Mühendisliği dersinin sözleşme, kapsam, teslimat
+    ve bakım yönetimi gerekliliklerini belgelemek üzere düzenlenmiştir.
+  </p>
+  <table class="c-table avoid-break">
+    <thead>
+      <tr>
+        <th style="width: 170px;">Taraf / Ekip Üyesi</th>
+        <th>Akademik Rol ve Sorumluluk Kapsamı</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Temsili İşveren (Akademik Simülasyon)</strong></td>
+        <td>T.C. Batman Belediyesi Bilgi İşlem Dairesi Başkanlığı (Ders kapsamında kurgulanan temsili kurum; gerçek kurumla hiçbir hukuki bağı yoktur).</td>
+      </tr>
+      <tr>
+        <td><strong>Ali Eren Kocaman</strong><br><em>(Yüklenici — Takım Lideri)</em></td>
+        <td>Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk Yönetimi, Sözleşme ve Canlı Yayın (PaaS/Render) Koordinatörü (<code>render.yaml</code>, <code>wsgi.py</code>, akademik uyarı bandı &amp; <code>/robots.txt</code>, canlı demo).</td>
+      </tr>
+      <tr>
+        <td><strong>Elif İşcan</strong><br><em>(Yüklenici — Analiz &amp; DB)</em></td>
+        <td>Sistem Çözümleme (SRS), Veritabanı Mimarisi (<code>database.py</code>), Temel Uygulama Rotaları (<code>app.py</code>) ve Yedekleme Sorumlusu (<code>scripts/backup_db.py</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Berat Şahinalp</strong><br><em>(Yüklenici — Arayüz &amp; UX)</em></td>
+        <td>Arayüz Geliştirme (Saf HTML5/CSS3/JS — 7 Jinja2 şablonu, <code>style.css</code>, <code>app.js</code>), İstatistik Görselleştirme (Inline SVG) ve Dışa Aktarım/UX Sorumlusu (<code>/panel/disa-aktar/csv</code>, <code>@media print</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Muhammed Sefa Şimşek</strong><br><em>(Yüklenici — Güvenlik &amp; Test)</em></td>
+        <td>Güvenlik Mimarisi (OWASP — PBKDF2, CSRF, Rate-Limit, RBAC, Magic-Byte, CSV Injection, <code>ProxyFix</code>, CSP, <code>audit_logs</code>), Algoritmalar ve Otomatik Doğrulama/Sızma Testi Sorumlusu (<code>tests/test_portal.py</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- MADDE 2 -->
+  <h2 class="article-title">MADDE 2 — SÖZLEŞMENİN KONUSU VE TEKNİK KAPSAM</h2>
+  <p>
+    Sözleşmenin konusu; harici CDN, Bootstrap, Tailwind veya ağır ORM bağımlılığı olmadan <strong>Python 3 + Flask + dahili
+    SQLite3 + Saf HTML5/CSS3 + minimal Vanilla JS</strong> teknolojileriyle <em>Batman Belediyesi Yalın Kurumsal Web Portalı
+    ve Vatandaş Talep Sistemi</em>nin tasarlanması, geliştirilmesi, doğrulanması ve canlı prototip olarak
+    <code>https://batman-belediyesi-portal.onrender.com</code> adresinde yayına hazırlanmasıdır.
+  </p>
+  <ul>
+    <li><strong>Fonksiyonel Kapsam (FR-01 .. FR-12):</strong> Özet istatistikli ana sayfa, kategori ve anahtar kelime filtreli duyuru/ihale ekranı, üyeliksiz ve opsiyonel saha fotoğraflı vatandaş talep oluşturma, benzersiz <code>BTM-YIL-XXXX</code> takip kodu üretimi, takip ve yazdırılabilir başvuru özeti, RBAC tabanlı personel/admin yönetim paneli, saf inline SVG mahalle/kategori grafikleri, UTF-8 BOM destekli CSV dışa aktarım ve yalnızca <code>admin</code> rolüne açık Audit Logs.</li>
+    <li><strong>Fonksiyonel Olmayan Kapsam (NFR-01 .. NFR-08):</strong> Yerel sunucuda &lt;150 ms ortalama yanıt, PBKDF2-SHA256 parola güvenliği, HMAC CSRF, IP bazlı sabit pencereli rate-limiting, katı CSP/güvenlik başlıkları, responsive saf CSS3 ve çevrimdışı çalışabilirlik.</li>
+  </ul>
+
+  <!-- MADDE 3 -->
+  <h2 class="article-title">MADDE 3 — PROJE TAKVİMİ VE TESLİM AŞAMALARI (14 HAFTA)</h2>
+  <table class="c-table avoid-break">
+    <thead>
+      <tr>
+        <th style="width: 145px;">Teslim Aşaması</th>
+        <th style="width: 120px;">Takvim Aralığı</th>
+        <th>Teslim Edilen Somut Çıktılar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Faz 1 — İlk Yarı Teslimi</strong></td>
+        <td>Hafta 1 – Hafta 7<br>(Kasım 2026)</td>
+        <td>Planlama, SRS, ER &amp; Güvenlik tasarımı, çalışan çekirdek Flask prototipi, İlk Yarı Raporu, İş Akışı Raporu 1 ve Toplantı #1–#2 tutanakları (<code>CIKTI_ALINACAKLAR/</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Faz 2 — Final &amp; Canlı Yayın Teslimi</strong></td>
+        <td>Hafta 8 – Hafta 14<br>(Aralık 2026)</td>
+        <td>FR-12 magic-byte saha fotoğrafı, inline SVG istatistikler, CSV Injection korumalı dışa aktarım, 21/21 <code>tests/test_portal.py</code>, <code>backup_db.py</code>, Render Blueprint (<code>render.yaml</code>), Final Raporu, 12 Slayt, Sözleşme ve Eğitim Videoları.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- MADDE 4 -->
+  <h2 class="article-title">MADDE 4 — TEMSİLİ MALİYET VE BÜTÇE ŞARTLARI (AKADEMİK SİMÜLASYON)</h2>
+  <p>
+    Bu projede hiçbir gerçek para transferi, faturalandırma veya ticari ödeme söz konusu değildir. Aşağıdaki bütçe tablosu,
+    yazılım mühendisliği maliyet kestirimi (560 adam-saat ≈ 3,5 adam-ay) çalışması için hesaplanan <strong>temsili mühendislik
+    değeridir</strong>. Açık kaynak yığın tercih edildiğinden yazılım lisans maliyeti <strong>0 TL</strong>'dir.
+  </p>
+  <table class="c-table avoid-break">
+    <thead>
+      <tr>
+        <th>Temsili Maliyet Kalemi</th>
+        <th>Hesaplama Birimi</th>
+        <th style="width: 115px;">Temsili Tutar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>İnsan Kaynağı (4 Mühendis × 14 Hafta × 10 Saat = 560 Adam-Saat)</td><td>220 TL / saat</td><td>123.200 TL</td></tr>
+      <tr><td>Yazılım, Veritabanı ve Dağıtım Lisansları (Python, Flask, SQLite, Gunicorn, Render Free)</td><td>Açık Kaynak / Free Tier</td><td>0 TL</td></tr>
+      <tr><td>Donanım Amortismanı ve Enerji (4 Geliştirme Dizüstü Bilgisayarı — 3,5 Ay)</td><td>4 × 1.800 TL</td><td>7.200 TL</td></tr>
+      <tr><td>Test, Dokümantasyon ve Baskı Giderleri</td><td>1 Dönem</td><td>1.600 TL</td></tr>
+      <tr class="sum-row"><td colspan="2">TOPLAM TEMSİLİ PROJE BÜTÇESİ (HİÇBİR MALİ BORÇ/ALACAK DOĞURMAZ)</td><td>132.000 TL</td></tr>
+    </tbody>
+  </table>
+
+  <!-- MADDE 5 -->
+  <h2 class="article-title">MADDE 5 — GÜVENLİK, KVKK İLKELERİ VE VERİ KORUMA TAAHHÜTLERİ</h2>
+  <ul>
+    <li><strong>OWASP Güvenlik Standartları:</strong> Tüm SQL sorguları parametreli (<code>?</code>) yazılır; parolalar PBKDF2-SHA256 + 16 bayt salt ile saklanır; her POST isteği HMAC CSRF token ile doğrulanır; 5 hatalı girişte IP bazlı HTTP <code>429</code> kilidi uygulanır; yüklenen görseller 2 MB sınırı + magic-byte doğrulamasından geçer; CSV çıktıları formül enjeksiyonuna karşı sterilize edilir.</li>
+    <li><strong>KVKK ve Veri Minimizasyonu İlkesi:</strong> Vatandaş başvurularında yalnızca hizmet sunumu için gerekli asgari veri (Ad Soyad, telefon, mahalle, talep açıklaması) tutulur; demo veritabanı tamamen sentetik/örnek kayıtlar içerir.</li>
+    <li><strong>Canlı Yayın Etik ve Arama Motoru Koruması:</strong> Tüm sayfalarda sabit amber <em>Akademik Dönem Projesi Demosu</em> uyarı şeridi yer alır; <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> ve <code>/robots.txt</code> (<code>Disallow: /</code>) ile arama motoru indekslemesi engellenir.</li>
+  </ul>
+
+  <!-- MADDE 6 -->
+  <h2 class="article-title">MADDE 6 — KABUL KRİTERLERİ VE DOĞRULAMA</h2>
+  <p>
+    Yazılımın ders kapsamında final kabulü için aşağıdaki ölçülebilir kriterlerin tamamının karşılanması zorunludur:
+  </p>
+  <ol>
+    <li><code>python -m unittest discover -s tests -v</code> komutu çalıştırıldığında birim, entegrasyon ve sızma testlerinin <strong>21/21 (%100)</strong> başarı ile geçmesi.</li>
+    <li>Kullanıcı Kabul Testi (UAT) senaryolarının (fotoğraflı talep oluşturma, sorgulama &amp; yazdırma, SVG istatistikler, CSV indirme, <code>personel</code> rolüne Audit Log HTTP 403 engeli) canlı ortamda doğrulanması.</li>
+    <li>Mevcut ilk yarı <code>belediye.db</code> dosyasının veri kaybı olmadan <code>photo_filename</code> sütununa yükseltildiğinin kanıtlanması.</li>
+  </ol>
+
+  <!-- MADDE 7 -->
+  <h2 class="article-title">MADDE 7 — KURULUM, YEDEKLEME VE BAKIM SLA POLİTİKASI</h2>
+  <ul>
+    <li><strong>Dağıtım Standardı:</strong> Yerel ortamda <code>python app.py</code> ile sıfır konfigürasyon; bulutta Render.com PaaS Blueprint (<code>render.yaml</code> + <code>gunicorn wsgi:app</code>) ve alternatif olarak Ubuntu Linux (<code>deploy/belediye-portal.service</code> + <code>deploy/nginx-belediye.conf</code>).</li>
+    <li><strong>Yedekleme Politikası:</strong> <code>scripts/backup_db.py</code> betiği <code>sqlite3.Connection.backup()</code> kullanarak her gün saat 23:59'da <code>backups/belediye_YYYYMMDD_HHMMSS.db</code> yedeği alır ve son 7 yedeği korur.</li>
+    <li><strong>Hizmet Düzeyi (SLA):</strong> P1 kritik güvenlik olaylarına &lt;2 saat, P2 yüksek işlevsel hatalara &lt;24 saat, P3 normal arayüz/iyileştirme taleplerine &lt;72 saat içinde müdahale edilir.</li>
+  </ul>
+
+  <!-- MADDE 8 -->
+  <h2 class="article-title">MADDE 8 — EKİP İÇİ İŞ BÖLÜMÜ, KRİZ YÖNETİMİ VE FİKRİ MÜLKİYET</h2>
+  <ul>
+    <li><strong>İletişim ve Sürüm Disiplini:</strong> Haftada 2 kez kısa senkronizasyon toplantısı yapılır; kritik kararlar yazılı tutanaklara (Toplantı #1, #2, #3) işlenir. Gizli anahtarlar ve yerel veritabanları <code>.gitignore</code> ile GitHub deposundan hariç tutulur.</li>
+    <li><strong>48 Saat Kriz ve Çapraz Destek Kuralı:</strong> Herhangi bir ekip üyesinin sorumlu olduğu görevde 48 saati aşan gecikme yaşaması durumunda, Takım Lideri koordinasyonunda en yakın teknik modül sorumlusu devreye girerek çapraz destek verir ve takvimi korur.</li>
+    <li><strong>Fikri Mülkiyet (Akademik Lisans):</strong> Üretilen tüm kaynak kodlar ve raporlar Batman Üniversitesi Bilgisayar Mühendisliği Yazılım Mühendisliği dersi eğitim amaçlı ortak ekip çıktısıdır; ticari satışa konu edilmez.</li>
+  </ul>
+
+  <!-- MADDE 9 -->
+  <h2 class="article-title">MADDE 9 — YÜRÜRLÜK VE ISLAK İMZA BLOĞU</h2>
+  <p>
+    İşbu 9 (dokuz) maddelik akademik formalite sözleşmesi, 4 ekip üyesi tarafından okunup anlaşılarak ders final teslimi
+    kapsamında imza altına alınmıştır.
+  </p>
+
+  <div class="sign-grid avoid-break">
+    <div class="sign-card">
+      <strong>Ali Eren Kocaman</strong><br>
+      Takım Lideri, Planlama, Süreç/Bütçe/Risk, Sözleşme &amp; Canlı Yayın (Render)
+      <div class="sign-line">Tarih: ___ / 12 / 2026 &nbsp;&nbsp;|&nbsp;&nbsp; İmza:</div>
+    </div>
+    <div class="sign-card">
+      <strong>Elif İşcan</strong><br>
+      Sistem Çözümleme (SRS), Veritabanı (<code>database.py</code>), Temel Rotalar &amp; Yedekleme
+      <div class="sign-line">Tarih: ___ / 12 / 2026 &nbsp;&nbsp;|&nbsp;&nbsp; İmza:</div>
+    </div>
+    <div class="sign-card">
+      <strong>Berat Şahinalp</strong><br>
+      Arayüz (Saf HTML5/CSS3/JS), Inline SVG İstatistik &amp; Dışa Aktarım/UX
+      <div class="sign-line">Tarih: ___ / 12 / 2026 &nbsp;&nbsp;|&nbsp;&nbsp; İmza:</div>
+    </div>
+    <div class="sign-card">
+      <strong>Muhammed Sefa Şimşek</strong><br>
+      Güvenlik Mimarisi (OWASP), Algoritmalar &amp; Otomatik/Sızma Testi
+      <div class="sign-line">Tarih: ___ / 12 / 2026 &nbsp;&nbsp;|&nbsp;&nbsp; İmza:</div>
+    </div>
+  </div>
+
+  <div class="approval-card avoid-break">
+    <strong>Temsili Kurum / Ders Değerlendirme Onay Alanı (Akademik Teslim):</strong><br>
+    Ders Sorumlusu: <strong>Dr. Hafzullah İŞ</strong> &nbsp;|&nbsp; Laboratuvar Asistanı: <strong>Araş. Gör. Mine Onat</strong><br>
+    <div class="sign-line" style="margin-top: 20px;">Akademik İnceleme / Teslim Onayı: _________________________________________ &nbsp;&nbsp; Tarih: ___ / 12 / 2026</div>
+  </div>
+
+  <!-- EN ALT ZORUNLU FORMALİTE UYARI KUTUSU -->
+  <div class="formalite-box formalite-box-bottom avoid-break">
+    <strong>AKADEMİK FORMALİTE BİLDİRİMİ:</strong> Bu belge yalnızca Batman Üniversitesi Bilgisayar Mühendisliği Bölümü
+    Yazılım Mühendisliği dersi dönem projesi kapsamında, yazılım mühendisliği sözleşme süreçlerini simüle etmek amacıyla
+    hazırlanmış <strong>EĞİTİM AMAÇLI FORMALİTE BİR SÖZLEŞMEDİR.</strong> Gerçek kurumlar (Batman Belediyesi vb.) veya
+    taraflar arasında hiçbir hukuki, mali veya ticari bağlayıcılığı <strong>YOKTUR.</strong>
+  </div>
+</div>
+</body>
+</html>

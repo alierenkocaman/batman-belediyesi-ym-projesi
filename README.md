@@ -5,14 +5,14 @@
 - **Ders Sorumlusu:** Dr. Hafzullah İŞ
 - **Laboratuvar Asistanı:** Araş. Gör. Mine Onat
 - **Teslim Dönemi:** Aralık 2026 (Final Teslim & Canlı Yayın Sürümü)
-- **Canlı Demo Alanı:** `https://belediye.alierenkocaman.tr` | **Yerel Adres:** `http://127.0.0.1:5000`
+- **Canlı Demo Alanı:** `https://batman-belediyesi-portal.onrender.com` | **Yerel Adres:** `http://127.0.0.1:5000`
 
 ## Ekip Bilgileri ve Final Sorumluluk Dağılımı
 
-1. **Ali Eren Kocaman** — Takım Lideri, Backend Geliştirme, Güvenlik Mimarisi ve Canlı Dağıtım (Deployment)
-2. **Elif İşcan** — Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama ve Final Sunumu
-3. **Berat Şahinalp** — Arayüz Tasarımı (Saf HTML5/CSS3/JS), İstatistik Görselleştirme ve UX
-4. **Muhammed Sefa Şimşek** — Veritabanı (SQLite), Algoritmalar, Otomatik Test Paketi ve Yedekleme Betiği
+1. **Ali Eren Kocaman** — Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk Yönetimi, Sözleşme ve Canlı Yayın (PaaS/Render) Koordinatörü
+2. **Elif İşcan** — Sistem Çözümleme (SRS), Veritabanı Mimarisi (`database.py`), Temel Uygulama Rotaları ve Yedekleme Sorumlusu
+3. **Berat Şahinalp** — Arayüz Geliştirme (Saf HTML5/CSS3/JS), İstatistik Görselleştirme (Inline SVG) ve Dışa Aktarım/UX Sorumlusu
+4. **Muhammed Sefa Şimşek** — Güvenlik Mimarisi (OWASP), Algoritmalar ve Otomatik Doğrulama/Sızma Testi Sorumlusu
 
 ## Teknoloji Yığını (Sıfır CDN, Sıfır Ağır ORM)
 
@@ -48,7 +48,14 @@ python -m unittest discover -s tests -v
 python scripts/backup_db.py
 ```
 
-## Linux Canlı Yayın (Production: Gunicorn + Systemd + Nginx)
+## Render.com Tek Tıkla Canlı Yayın (Blueprint)
+
+Kök dizindeki `render.yaml` ve `wsgi.py` dosyaları sayesinde proje GitHub üzerinden Render.com'da tek tıkla yayına alınabilir:
+1. Render Dashboard → **New + → Blueprint** menüsünden bu repoyu seçin.
+2. `render.yaml` otomatik olarak `pip install -r requirements.txt`, `gunicorn wsgi:app`, `BEHIND_PROXY=1`, `SESSION_COOKIE_SECURE=1` ve rastgele `FLASK_SECRET_KEY` ayarlarını uygular.
+3. Açılışta `wsgi.py` otomatik `init_db()` çalıştırarak veritabanını ve demo kayıtlarını hazırlar (`https://batman-belediyesi-portal.onrender.com`).
+
+## Alternatif: Linux Sunucu Kurulumu (Gunicorn + Systemd + Nginx)
 
 `deploy/` klasöründe `belediye.alierenkocaman.tr` için hazır kurulum şablonları yer alır:
 
@@ -83,10 +90,13 @@ python scripts/backup_db.py
 ## Teslim Paketleri
 
 - **`FINAL_TESLIM_PAKETI/` (Final Teslim Belgeleri — A4 Yazdırılabilir, CDN'siz):**
-  - `00_FINAL_TESLIM_KONTROL_LISTESI.txt`: Yazdırma, imza, test ve canlı demo kontrol listesi
+  - `00_FINAL_TESLIM_KONTROL_LISTESI.txt`: Yazdırma, imza, test, eğitim videoları ve canlı demo kontrol listesi
   - `01_Final_Arastirma_Uygulama_Raporu.html`: 6 adımı TAMAMLANDI nihai akademik rapor ve 21/21 test sonuçları
   - `02_Is_Akisi_Raporu_2_Final.html`: İkinci yarı iş akışı raporu (30 Kasım – 19 Aralık 2026) ve 4 imza kutusu
   - `03_Teknik_Gozden_Gecirme_Tutanagi_3_Final.html`: Toplantı #3 (Kod İnceleme, Sızma Testi & Canlı Yayın Kararı)
   - `04_Final_Sunum_Slaytlari.html`: F11 tam ekran klavye kontrollü ve yatay A4 PDF uyumlu 12 slaytlık final sunumu
-  - `05_Final_Juri_Savunma_Karti.html`: 15 soruluk güncel final jüri savunma kartı
-- **`CIKTI_ALINACAKLAR/`**: İlk yarı teslim arşivi (bozulmadan korunmuştur).
+  - `05_Final_Juri_Savunma_Karti.html`: 15 soruluk rol etiketli güncel final jüri savunma kartı
+  - `06_Sunum_Gorev_Dagilimi_ve_Konusma_Metni.html`: 4 kişilik detaylı sunum görev dağılımı, konuşma metni ve kod savunma rehberi
+  - `07_Yazilim_Gelistirme_ve_Ekip_Sozlesmesi.html`: Akademik formalite şerhli 9 maddelik yazılım geliştirme ve ekip sözleşmesi
+- **`EGITIM_VIDEOLARI/`**: Ekip üyelerine özel 1080p kod odaklı sesli eğitim videoları (GitHub'a gönderilmez, `scripts/generate_training_videos.py` ile üretilir).
+- **`CIKTI_ALINACAKLAR/`**: İlk yarı teslim arşivi (yeni görev dağılımı ile senkronize edilmiştir).

@@ -1,6 +1,6 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Word (.docx) Rapor Üretici
-Sorumlu: Elif İşcan (Raporlama) & Ali Eren Kocaman
+Sorumlu: Ali Eren Kocaman (Takım Lideri, Proje Planlama & Süreç Yönetimi) & Elif İşcan (SRS & Veritabanı)
 
 Bu script, `CIKTI_ALINACAKLAR/` klasörüne:
 1) `01_Arastirma_Uygulama_Raporu_Ilk_Yari.docx`
@@ -77,10 +77,10 @@ def build_main_report_docx() -> str:
         doc,
         ["Ekip Üyesi", "Rol ve Sorumluluk"],
         [
-            ["Ali Eren Kocaman", "Takım Lideri, Backend Geliştirme (Python/Flask) ve Güvenlik Mimarisi Sorumlusu"],
-            ["Elif İşcan", "Sistem Çözümleme (SRS), Süreç Yönetimi ve Raporlama Sorumlusu"],
-            ["Berat Şahinalp", "Arayüz Tasarımı (Saf HTML5/CSS3/JS) ve Kullanıcı Deneyimi Sorumlusu"],
-            ["Muhammed Sefa Şimşek", "Veritabanı Tasarımı (SQLite), Algoritma ve Doğrulama/Test Sorumlusu"],
+            ["Ali Eren Kocaman", "Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk Yönetimi, Sözleşme ve Canlı Yayın (PaaS/Render) Koordinatörü"],
+            ["Elif İşcan", "Sistem Çözümleme (SRS), Veritabanı Mimarisi (database.py), Temel Uygulama Rotaları ve Yedekleme Sorumlusu"],
+            ["Berat Şahinalp", "Arayüz Geliştirme (Saf HTML5/CSS3/JS), İstatistik Görselleştirme (Inline SVG) ve Dışa Aktarım/UX Sorumlusu"],
+            ["Muhammed Sefa Şimşek", "Güvenlik Mimarisi (OWASP), Algoritmalar ve Otomatik Doğrulama/Sızma Testi Sorumlusu"],
         ],
     )
 
@@ -211,10 +211,10 @@ def build_workflow_report_docx() -> str:
         doc,
         ["Ekip Üyesi", "Sorumluluk", "Tamamlanan İşler", "İlerleme"],
         [
-            ["Ali Eren Kocaman", "Takım Lideri, Backend & Güvenlik", "Flask rotaları, CSRF, Fixed-Window Rate-Limit, RBAC ve audit_logs", "%100"],
-            ["Elif İşcan", "SRS, Süreç & Raporlama", "SRS (FR/NFR), bütçe/risk tabloları, raporlar ve toplantı tutanakları", "%100"],
-            ["Berat Şahinalp", "Arayüz (HTML/CSS/JS) & UX", "Saf CSS3 kurumsal tasarım, 7 HTML şablonu ve app.js", "%100"],
-            ["Muhammed Sefa Şimşek", "Veritabanı, Algoritma & Test", "SQLite şeması, demo veriler, takip kodu algoritması ve testler", "%100"],
+            ["Ali Eren Kocaman", "Takım Lideri, Planlama, Bütçe/Risk & Yayın", "Proje planı, Hibrit yaşam döngüsü, 132.000 TL bütçe, risk analizi, Gantt, toplantı koordinasyonu ve dokümantasyon", "%100"],
+            ["Elif İşcan", "SRS, Veritabanı & Temel Rotalar", "SRS (FR-01..12, NFR-01..08), Use-Case/İş Akışı, database.py 4 tablo/seed verisi ve Flask temel rotaları", "%100"],
+            ["Berat Şahinalp", "Arayüz (HTML/CSS/JS), SVG & UX", "Saf CSS3 kurumsal tasarım, 7 Jinja2 HTML şablonu (auto-escaping) ve minimal app.js", "%100"],
+            ["Muhammed Sefa Şimşek", "Güvenlik (OWASP), Algoritma & Test", "PBKDF2-SHA256, HMAC CSRF, Fixed-Window Rate-Limit, RBAC, audit_logs, takip kodu algoritması ve güvenlik testleri", "%100"],
         ],
     )
 

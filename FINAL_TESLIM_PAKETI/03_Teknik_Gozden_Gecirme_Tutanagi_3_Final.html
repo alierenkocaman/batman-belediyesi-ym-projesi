@@ -135,8 +135,8 @@
     <li><strong>İkinci Yarı Modülleri Kod İncelemesi:</strong> <code>app.py</code>, <code>database.py</code>, <code>templates/*.html</code> ve <code>static/style.css</code> değişiklikleri ekipçe satır bazında incelendi. Mevcut ilk yarı veritabanına <code>PRAGMA table_info</code> + <code>ALTER TABLE</code> ile sorunsuz <code>photo_filename</code> migrasyonu yapıldığı, harici CDN/JS kütüphanesi eklenmediği doğrulandı.</li>
     <li><strong>Dosya Yükleme ve CSV Güvenliği Denetimi:</strong> Saha fotoğrafı yüklemede 2 MB sınır (<code>MAX_CONTENT_LENGTH</code>), uzantı beyaz listesi, JPEG/PNG/WEBP magic-byte doğrulaması ve <code>secrets.token_hex(12)</code> adlandırması onaylandı. CSV dışa aktarımında UTF-8 BOM (<code>\ufeff</code>), CSV Injection sterilizasyonu (<code>= + - @ \t \r</code>) ve <code>CSV_EXPORT</code> audit kaydı doğrulandı.</li>
     <li><strong>Otomatik Test ve Sızma Testi Onayı:</strong> Muhammed Sefa Şimşek tarafından hazırlanan <code>tests/test_portal.py</code> paketi (21 test: 6 birim, 7 entegrasyon, 8 güvenlik/sızma testi) çalıştırılarak <strong>21/21 (%100)</strong> başarı sonucu gözlemlendi. SQLi (<code>' OR 1=1 --</code>), XSS (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>), CSRF 403, 5 hatalı girişte 429, sahte <code>.php.jpg</code> reddi ve <code>personel</code> rolüne Audit Log 403 engeli onaylandı.</li>
-    <li><strong>Canlı Yayın ve Akademik Etik Kontrolleri:</strong> Tüm sayfalarda en üstte sabit amber uyarı bandı, <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> ve <code>/robots.txt</code> (<code>Disallow: /</code>) doğrulandı. <code>wsgi.py</code>, <code>BEHIND_PROXY=1</code> (<code>ProxyFix</code>), <code>SESSION_COOKIE_SECURE=1</code>, <code>deploy/belediye-portal.service</code> ve <code>deploy/nginx-belediye.conf</code> (<code>belediye.alierenkocaman.tr</code>) şablonları incelendi.</li>
-    <li><strong>Veritabanı Yedekleme ve Geri Yükleme Kontrolü:</strong> <code>scripts/backup_db.py</code> çalıştırılarak <code>sqlite3.Connection.backup()</code> ile tutarlı yedeğin <code>backups/</code> klasörüne alındığı ve 7 günlük rotasyon mantığının doğru çalıştığı teyit edildi.</li>
+    <li><strong>Canlı Yayın ve Akademik Etik Kontrolleri:</strong> Tüm sayfalarda en üstte sabit amber uyarı bandı, <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> ve <code>/robots.txt</code> (<code>Disallow: /</code>) doğrulandı. <code>render.yaml</code> (Render.com Blueprint), <code>wsgi.py</code>, <code>BEHIND_PROXY=1</code> (<code>ProxyFix</code>), <code>SESSION_COOKIE_SECURE=1</code>, <code>deploy/belediye-portal.service</code> ve <code>deploy/nginx-belediye.conf</code> şablonları incelendi.</li>
+    <li><strong>Veritabanı Yedekleme ve Geri Yükleme Kontrolü:</strong> Elif İşcan tarafından geliştirilen <code>scripts/backup_db.py</code> çalıştırılarak <code>sqlite3.Connection.backup()</code> ile tutarlı yedeğin <code>backups/</code> klasörüne alındığı ve 7 günlük rotasyon mantığının doğru çalıştığı teyit edildi.</li>
   </ol>
 
   <h2>2. Alınan Final Kararları ve Onay Durumu</h2>
@@ -150,10 +150,10 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>K-08</strong></td><td>FR-12 saha fotoğrafı yükleme (magic-byte + 2 MB), inline SVG istatistikler ve CSV Injection korumalı dışa aktarım final sürüme onaylandı.</td><td>Ali Eren Kocaman &amp; Berat Şahinalp</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
-      <tr><td><strong>K-09</strong></td><td>21 maddelik otomatik test ve sızma testi paketi (%100 geçiş) ve 7 yedek rotasyonlu <code>backup_db.py</code> kabul edildi.</td><td>M. Sefa Şimşek</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
-      <tr><td><strong>K-10</strong></td><td><code>belediye.alierenkocaman.tr</code> üzerinde akademik uyarı bandı ve <code>noindex</code> korumasıyla Gunicorn + Nginx canlı yayın kararı alındı.</td><td>Ali Eren Kocaman</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
-      <tr><td><strong>K-11</strong></td><td>İlk yarı <code>CIKTI_ALINACAKLAR/</code> arşivi bozulmadan tüm final belgeleri ve 12 slaytlık sunum <code>FINAL_TESLIM_PAKETI/</code> altında teslim edilecek.</td><td>Elif İşcan</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-08</strong></td><td><code>database.py</code> <code>photo_filename</code> migrasyonu, temel uygulama rotaları ve 7 yedek rotasyonlu <code>scripts/backup_db.py</code> onaylandı.</td><td>Elif İşcan</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-09</strong></td><td>7 Jinja2 şablonu, saf inline SVG istatistik grafikleri, UTF-8 BOM CSV dışa aktarım ve <code>@media print</code> başvuru özeti onaylandı.</td><td>Berat Şahinalp</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-10</strong></td><td>OWASP güvenlik katmanı (CSRF, Rate-Limit, RBAC, Magic-Byte, CSV Injection, ProxyFix) ve 21/21 <code>tests/test_portal.py</code> kabul edildi.</td><td>M. Sefa Şimşek</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-11</strong></td><td><code>https://batman-belediyesi-portal.onrender.com</code> canlı yayını, akademik uyarı bandı, formalite sözleşme ve <code>FINAL_TESLIM_PAKETI/</code> onaylandı.</td><td>Ali Eren Kocaman</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
     </tbody>
   </table>
 
@@ -165,10 +165,10 @@
 
   <h2>3. Ekip Üyesi Final Onay ve Islak İmza Alanı</h2>
   <div class="sign-row">
-    <div class="sign-cell"><strong>Ali Eren Kocaman</strong><br>Takım Lideri<div class="sign-line">İmza</div></div>
-    <div class="sign-cell"><strong>Elif İşcan</strong><br>SRS &amp; Raporlama<div class="sign-line">İmza</div></div>
-    <div class="sign-cell"><strong>Berat Şahinalp</strong><br>Arayüz &amp; UX<div class="sign-line">İmza</div></div>
-    <div class="sign-cell"><strong>M. Sefa Şimşek</strong><br>DB &amp; Test<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>Ali Eren Kocaman</strong><br>Takım Lideri, Planlama &amp; Yayın<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>Elif İşcan</strong><br>SRS, Veritabanı &amp; Rotalar<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>Berat Şahinalp</strong><br>Arayüz, SVG &amp; CSV/UX<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>M. Sefa Şimşek</strong><br>Güvenlik (OWASP) &amp; Test<div class="sign-line">İmza</div></div>
   </div>
 </div>
 </body>

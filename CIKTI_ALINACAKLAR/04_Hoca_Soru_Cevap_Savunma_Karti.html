@@ -41,6 +41,17 @@
       margin-bottom: 4px;
       font-size: 9.5pt;
     }
+    .role-tag {
+      display: inline-block;
+      background-color: #eef3f9;
+      color: #1d4e89;
+      border: 1px solid #cbd5e1;
+      font-size: 7.4pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     .a-text {
       margin: 0;
       color: #1e293b;
@@ -61,7 +72,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz?</div>
+    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz? <span class="role-tag">Ali Eren Kocaman</span></div>
     <p class="a-text">
       Proje kapsamında amacımız gereksiz soyutlamalar arkasına saklanmadan tüm mimariyi ve güvenliği satır bazında açıklayabilmektir.
       Flask + Python dahili <code>sqlite3</code> + saf CSS3 sayesinde kurulum internet gerektirmeden 10 saniyede tamamlanır ve
@@ -70,7 +81,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz?</div>
+    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz? <span class="role-tag">Elif İşcan / M. Sefa Şimşek</span></div>
     <p class="a-text">
       Hiçbir SQL sorgusunda string birleştirme (f-string veya <code>+</code>) kullanmadık. <code>app.py</code> içindeki
       <code>/duyurular</code> arama sorgusunda ve tüm <code>INSERT/UPDATE/SELECT</code> işlemlerinde SQLite yer tutucusu
@@ -79,7 +90,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var?</div>
+    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var? <span class="role-tag">M. Sefa Şimşek / Berat Şahinalp</span></div>
     <p class="a-text">
       XSS için Jinja2 şablon motorunun varsayılan auto-escaping özelliği ve <code>app.py</code> içindeki <code>apply_security_headers()</code>
       fonksiyonundaki katı <code>Content-Security-Policy</code> başlığı aktif çalışır. CSRF için her oturumda <code>generate_csrf_token()</code>
@@ -88,7 +99,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor?</div>
+    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor? <span class="role-tag">M. Sefa Şimşek</span></div>
     <p class="a-text">
       Parolalar kesinlikle düz metin veya zayıf MD5/SHA1 ile tutulmuyor. <code>database.py</code> içinde
       <code>generate_password_hash(..., method="pbkdf2:sha256", salt_length=16)</code> ile her kullanıcıya özel tuz (salt) eklenerek
@@ -97,7 +108,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız?</div>
+    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız? <span class="role-tag">M. Sefa Şimşek</span></div>
     <p class="a-text">
       <code>app.py</code> dosyasında sabit pencereli (Fixed-Window) IP bazlı rate-limiting algoritması (<code>is_ip_blocked</code> ve
       <code>record_failed_login</code>) geliştirdik. Aynı IP adresinden 300 saniye içinde 5 hatalı giriş yapılırsa IP 5 dakika kilitlenir,
@@ -106,7 +117,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız?</div>
+    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız? <span class="role-tag">M. Sefa Şimşek</span></div>
     <p class="a-text">
       Sistemde <code>admin</code> ve <code>personel</code> olmak üzere iki rol vardır ve <code>@login_required</code> ile
       <code>@admin_required</code> dekoratörleriyle korunur. Her iki rol de talep yanıtlayıp duyuru ekleyebilir; ancak
@@ -122,7 +133,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor?</div>
+    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor? <span class="role-tag">M. Sefa Şimşek</span></div>
     <p class="a-text">
       <code>app.py</code> içindeki <code>generate_unique_tracking_code()</code> fonksiyonu kriptografik olarak güvenli
       <code>secrets.randbelow(9000) + 1000</code> ile <code>BTM-2026-XXXX</code> formatında kod üretir ve veritabanındaki
@@ -131,7 +142,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz?</div>
+    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz? <span class="role-tag">Ali Eren Kocaman</span></div>
     <p class="a-text">
       Kamu projelerinde veri güvenliği ve gereksinimlerin (SRS) baştan net olması gerekir; öte yandan laboratuvar dersinde ilk yarıda
       çalışan bir prototip teslim etmemiz gerekiyor. Hibrit model sayesinde analiz/tasarımı baştan sağlam kurup geliştirmeyi
@@ -140,7 +151,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız?</div>
+    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız? <span class="role-tag">Ali Eren Kocaman</span></div>
     <p class="a-text">
       14 haftalık dönemde 4 ekip üyesinin haftalık ortalama 10 saat çalışmasıyla toplam 560 adam-saat (yaklaşık 3,5 adam-ay) iş gücü
       hesapladık. Açık kaynak araçlar seçildiği için yazılım lisans maliyeti 0 TL; geliştirici saatlik emeği, donanım amortismanı ve
@@ -149,7 +160,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönetiyorsunuz?</div>
+    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönetiyorsunuz? <span class="role-tag">Ali Eren Kocaman</span></div>
     <p class="a-text">
       Haftada iki kez kısa senkronizasyon toplantısı yapıp kararları toplantı tutanağına bağlıyoruz. Teknik fikir ayrılıklarında
       performans, güvenlik ve basitlik kriterleriyle Takım Lideri hakemlik eder; bir üye 48 saatten fazla gecikirse en yakın modül
@@ -158,7 +169,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">11. Demo yaparken veritabanı yoksa veya sıfırlanırsa sistem nasıl ayağa kalkıyor?</div>
+    <div class="q-title">11. Demo yaparken veritabanı yoksa veya sıfırlanırsa sistem nasıl ayağa kalkıyor? <span class="role-tag">Elif İşcan</span></div>
     <p class="a-text">
       <code>app.py</code> başlarken <code>init_db()</code> fonksiyonunu otomatik çağırır. Eğer <code>belediye.db</code> yoksa
       tabloları oluşturur ve Batman mahallelerine ait 6 duyuru, 5 örnek takip kodlu talep, <code>admin</code> ve
@@ -167,7 +178,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">12. Bu ilk yarı teslimiyse ikinci yarıda projeye neler ekleyeceksiniz?</div>
+    <div class="q-title">12. Bu ilk yarı teslimiyse ikinci yarıda projeye neler ekleyeceksiniz? <span class="role-tag">Tüm Ekip / Ali Eren</span></div>
     <p class="a-text">
       İkinci yarıda vatandaşların taleplerine saha fotoğrafı yükleyebilmesi (uzantı ve boyut doğrulamalı), yönetici panelinden
       CSV/PDF rapor dışa aktarımı, mahalle bazlı yoğunluk istatistikleri, otomatik <code>unittest</code>/sızma test paketi ve

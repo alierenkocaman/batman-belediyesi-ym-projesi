@@ -119,7 +119,7 @@
     </tr>
     <tr>
       <td class="lbl">Canlı Demo / Local</td>
-      <td><code>https://belediye.alierenkocaman.tr</code> &nbsp;|&nbsp; <code>http://127.0.0.1:5000</code></td>
+      <td><code>https://batman-belediyesi-portal.onrender.com</code> &nbsp;|&nbsp; <code>http://127.0.0.1:5000</code></td>
       <td class="lbl">Genel İlerleme</td>
       <td><span class="badge-ok">%100 TAMAMLANDI</span></td>
     </tr>
@@ -138,26 +138,26 @@
     <tbody>
       <tr>
         <td><strong>Ali Eren Kocaman</strong></td>
-        <td>Takım Lideri, Backend, Güvenlik Mimarisi &amp; Canlı Dağıtım</td>
-        <td>FR-12 güvenli saha fotoğrafı yükleme (2 MB sınır, uzantı beyaz listesi, JPEG/PNG/WEBP magic-byte kontrolü, <code>secrets.token_hex(12)</code> adlandırma), CSV Injection korumalı <code>/panel/disa-aktar/csv</code> uç noktası, <code>/robots.txt</code>, <code>ProxyFix</code>, <code>FLASK_SECRET_KEY</code>, <code>SESSION_COOKIE_SECURE</code>, <code>wsgi.py</code>, <code>deploy/belediye-portal.service</code> ve <code>deploy/nginx-belediye.conf</code> canlı yayın altyapısı.</td>
+        <td>Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk, Sözleşme &amp; Canlı Yayın (PaaS/Render)</td>
+        <td>14 haftalık takvim, 560 adam-saat / 132.000 TL bütçe ve risk kapanışı, formalite şerhli yazılım sözleşmesi, tüm sayfalarda akademik uyarı bandı + <code>noindex</code> + <code>/robots.txt</code> politikası, Render Blueprint (<code>render.yaml</code>, <code>wsgi.py</code>), <code>deploy/</code> şablonları ve final sunum/demo koordinasyonu.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Elif İşcan</strong></td>
-        <td>Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama &amp; Final Sunumu</td>
-        <td>SRS FR-01..12 ve NFR-01..08 final kapanış doğrulaması, Kullanıcı Kabul Testi (UAT) onay matrisi, Final Araştırma &amp; Uygulama Raporu, 2. Dönem İş Akışı Raporu, Toplantı #3 Tutanağı, 12 slaytlık Final Sunumu ve 15 soruluk Final Jüri Savunma Kartı.</td>
+        <td>Sistem Çözümleme (SRS), Veritabanı Mimarisi, Temel Rotalar &amp; Yedekleme</td>
+        <td>SRS FR-01..12 ve NFR-01..08 final kapanışı, <code>database.py</code> içine veri kayıpsız <code>photo_filename</code> migrasyonu ve mahalle/kategori indeksleri, <code>app.py</code> temel uygulama rotalarının (<code>/</code>, <code>/duyurular</code>, <code>/talep-olustur</code>, <code>/talep-sorgula</code>, <code>/panel</code> talep güncelleme &amp; duyuru ekleme) tamamlanması ve son 7 yedeği koruyan <code>scripts/backup_db.py</code> çevrimiçi yedekleme betiği.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Berat Şahinalp</strong></td>
-        <td>Arayüz Tasarımı (Saf HTML5/CSS3/JS), İstatistik Görselleştirme &amp; UX</td>
-        <td>Tüm sayfalarda sabit amber renkli Akademik Uyarı Bandı ve <code>noindex, nofollow</code> meta etiketi, <code>/panel</code> içine harici CDN/JS kütüphanesi olmadan saf inline SVG mahalle ve kategori yoğunluk grafikleri, talep ve panelde fotoğraf önizleme kartları, <code>@media print</code> uyumlu "Başvuru Özetini Yazdır" deneyimi.</td>
+        <td>Arayüz Geliştirme (Saf HTML5/CSS3/JS), Inline SVG İstatistik &amp; Dışa Aktarım/UX</td>
+        <td>7 adet Jinja2 şablonunun güncellenmesi, saf CSS3 responsive tasarım + <code>@media print</code> "Başvuru Özetini Yazdır" deneyimi, <code>static/app.js</code> kopyalama/yazdırma yardımcıları, harici CDN/JS olmadan <code>/panel?sekme=istatistikler</code> saf inline SVG mahalle/kategori yoğunluk grafikleri ve UTF-8 BOM destekli <code>/panel/disa-aktar/csv</code> dışa aktarım ekranı.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Muhammed Sefa Şimşek</strong></td>
-        <td>Veritabanı (SQLite), Algoritmalar, Otomatik Test Paketi &amp; Yedekleme</td>
-        <td>Mevcut <code>belediye.db</code> için veri kayıpsız <code>photo_filename</code> migrasyonu ve mahalle/kategori indeksleri, SQLite <code>GROUP BY</code> yoğunluk sorguları, izole geçici DB üzerinde çalışan 21 maddelik <code>tests/test_portal.py</code> (Birim + Entegrasyon + Sızma Testleri) ve son 7 yedeği koruyan <code>scripts/backup_db.py</code> çevrimiçi yedekleme betiği.</td>
+        <td>Güvenlik Mimarisi (OWASP), Algoritmalar &amp; Otomatik Doğrulama/Sızma Testi</td>
+        <td><code>app.py</code> güvenlik katmanı (PBKDF2-SHA256, HMAC CSRF, Fixed-Window IP Rate-Limit, RBAC <code>@admin_required</code> / 403, JPEG/PNG/WEBP magic-byte + 2 MB dosya doğrulama, CSV Injection sterilizasyonu, <code>ProxyFix</code>, CSP, <code>audit_logs</code>), benzersiz takip kodu algoritması ve izole DB üzerinde çalışan 21/21 <code>tests/test_portal.py</code> test paketi.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
     </tbody>
@@ -201,19 +201,19 @@
   <h2>4. Ekip Üyesi Final Onay ve Islak İmza Alanı</h2>
   <div class="sign-grid">
     <div class="sign-box">
-      <strong>Ali Eren Kocaman</strong><br>Takım Lideri &amp; Güvenlik
+      <strong>Ali Eren Kocaman</strong><br>Takım Lideri, Planlama &amp; Yayın
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Elif İşcan</strong><br>SRS, Raporlama &amp; Sunum
+      <strong>Elif İşcan</strong><br>SRS, Veritabanı, Rota &amp; Yedek
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Berat Şahinalp</strong><br>Arayüz, SVG Grafik &amp; UX
+      <strong>Berat Şahinalp</strong><br>Arayüz, Inline SVG &amp; CSV/UX
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Muhammed Sefa Şimşek</strong><br>DB, Test &amp; Yedekleme
+      <strong>Muhammed Sefa Şimşek</strong><br>Güvenlik (OWASP), Alg. &amp; Test
       <div class="sign-line">İmza</div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Production WSGI Giriş Noktası
-Sorumlu: Ali Eren Kocaman (Takım Lideri, Backend & Canlı Dağıtım)
+Sorumlu: Ali Eren Kocaman (Takım Lideri, Proje Planlama ve Canlı Yayın [PaaS/Render] Koordinatörü)
 
 Render.com veya Linux sunucuda Gunicorn tarafından çalıştırılır:
     gunicorn wsgi:app

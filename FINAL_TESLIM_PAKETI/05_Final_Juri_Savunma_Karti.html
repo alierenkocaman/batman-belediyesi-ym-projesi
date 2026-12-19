@@ -57,6 +57,17 @@
       margin-left: 6px;
       vertical-align: middle;
     }
+    .who-tag {
+      display: inline-block;
+      background-color: #eef3f9;
+      color: #1d4e89;
+      border: 1px solid #93c5fd;
+      font-size: 7.4pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     .a-text {
       margin: 0;
       color: #1e293b;
@@ -81,7 +92,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz?</div>
+    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz? <span class="who-tag">Cevap: Ali Eren Kocaman</span></div>
     <p class="a-text">
       Proje kapsamında amacımız gereksiz soyutlamalar arkasına saklanmadan tüm mimariyi ve güvenliği satır bazında açıklayabilmektir.
       Flask + Python dahili <code>sqlite3</code> + saf CSS3 sayesinde kurulum yerel ortamda sıfır konfigürasyonla 10 saniyede tamamlanır,
@@ -91,7 +102,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz?</div>
+    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz? <span class="who-tag">Cevap: Elif İşcan / M. Sefa Şimşek</span></div>
     <p class="a-text">
       Hiçbir SQL sorgusunda string birleştirme (f-string veya <code>+</code>) kullanmadık. <code>app.py</code> içindeki
       <code>/duyurular</code> arama sorgusunda, <code>/talep-sorgula</code> sorgusunda ve tüm <code>INSERT/UPDATE/SELECT</code> işlemlerinde
@@ -101,7 +112,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var?</div>
+    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var? <span class="who-tag">Cevap: M. Sefa Şimşek / Berat Şahinalp</span></div>
     <p class="a-text">
       XSS için Jinja2 şablon motorunun varsayılan auto-escaping özelliği ve <code>app.py</code> içindeki <code>apply_security_headers()</code>
       fonksiyonundaki katı <code>Content-Security-Policy</code> (<code>script-src 'self'</code>, <code>img-src 'self' data:</code>) başlığı
@@ -112,7 +123,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor?</div>
+    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor? <span class="who-tag">Cevap: M. Sefa Şimşek</span></div>
     <p class="a-text">
       Parolalar kesinlikle düz metin veya zayıf MD5/SHA1 ile tutulmuyor. <code>database.py</code> içinde
       <code>generate_password_hash(..., method="pbkdf2:sha256", salt_length=16)</code> ile her kullanıcıya özel 16 baytlık rastgele tuz (salt)
@@ -121,7 +132,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız?</div>
+    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız? <span class="who-tag">Cevap: M. Sefa Şimşek</span></div>
     <p class="a-text">
       <code>app.py</code> dosyasında sabit pencereli (Fixed-Window) IP bazlı rate-limiting algoritması (<code>is_ip_blocked</code> ve
       <code>record_failed_login</code>) geliştirdik. Aynı IP adresinden 300 saniye içinde 5 hatalı giriş yapılırsa IP 5 dakika kilitlenir,
@@ -138,7 +149,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız?</div>
+    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız? <span class="who-tag">Cevap: M. Sefa Şimşek</span></div>
     <p class="a-text">
       Sistemde <code>admin</code> ve <code>personel</code> olmak üzere iki rol vardır ve <code>@login_required</code> ile
       <code>@admin_required</code> dekoratörleriyle korunur. Her iki rol de talep yanıtlayıp istatistikleri görebilir, CSV dışa aktarabilir ve
@@ -148,7 +159,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor?</div>
+    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor? <span class="who-tag">Cevap: M. Sefa Şimşek</span></div>
     <p class="a-text">
       <code>app.py</code> içindeki <code>generate_unique_tracking_code()</code> fonksiyonu kriptografik olarak güvenli
       <code>secrets.randbelow(9000) + 1000</code> ile <code>BTM-2026-XXXX</code> formatında kod üretir ve veritabanındaki
@@ -158,7 +169,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz?</div>
+    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz? <span class="who-tag">Cevap: Ali Eren Kocaman</span></div>
     <p class="a-text">
       Kamu projelerinde veri güvenliği ve gereksinimlerin (SRS) baştan net olması gerekir; öte yandan dönem projesi iki teslime
       bölündüğü için ilk yarıda çalışan çekirdek prototipi, ikinci yarıda ise saha fotoğrafı, grafikler, CSV, otomatik testler ve canlı
@@ -167,7 +178,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız?</div>
+    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız? <span class="who-tag">Cevap: Ali Eren Kocaman</span></div>
     <p class="a-text">
       14 haftalık dönemde 4 ekip üyesinin haftalık ortalama 10 saat çalışmasıyla toplam 560 adam-saat (yaklaşık 3,5 adam-ay) iş gücü
       hesapladık. Açık kaynak yığın (Python, Flask, SQLite, Gunicorn, Nginx) sayesinde yazılım lisans maliyeti 0 TL; geliştirme emeği
@@ -176,7 +187,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönettiniz?</div>
+    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönettiniz? <span class="who-tag">Cevap: Ali Eren Kocaman</span></div>
     <p class="a-text">
       Haftada iki kez kısa senkronizasyon toplantısı yapıp kritik mimari kararları yazılı tutanaklara (Toplantı #1, #2, #3) bağladık.
       Teknik anlaşmazlıklarda performans, güvenlik ve sadelik kriterleriyle Takım Lideri hakemlik etti; 48 saati aşan gecikmelerde
@@ -193,7 +204,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">11. Veritabanı yoksa veya eski sürümden güncelleniyorsa sistem nasıl ayağa kalkıyor?</div>
+    <div class="q-title">11. Veritabanı yoksa veya eski sürümden güncelleniyorsa sistem nasıl ayağa kalkıyor? <span class="who-tag">Cevap: Elif İşcan</span></div>
     <p class="a-text">
       <code>app.py</code> başlarken <code>init_db()</code> fonksiyonunu otomatik çağırır. <code>belediye.db</code> yoksa tüm tabloları ve
       gerçekçi Batman demo kayıtlarını oluşturur; mevcut ilk yarı veritabanı varsa <code>PRAGMA table_info(requests)</code> ile kontrol edip
@@ -203,7 +214,7 @@
   </div>
 
   <div class="qa-card">
-    <div class="q-title">12. İlk yarıda söz verdiğiniz ikinci yarı modüllerinin tamamı hayata geçirildi mi?</div>
+    <div class="q-title">12. İlk yarıda söz verdiğiniz ikinci yarı modüllerinin tamamı hayata geçirildi mi? <span class="who-tag">Cevap: Ali Eren / Berat Şahinalp</span></div>
     <p class="a-text">
       Evet, %100 tamamlandı: (1) FR-12 güvenli saha fotoğrafı yükleme ve talep/panel ekranında gösterim, (2) SQLite <code>GROUP BY</code> ile
       harici JS kütüphanesi olmadan saf inline SVG mahalle/kategori yoğunluk grafikleri, (3) UTF-8 BOM'lu ve CSV Injection korumalı dışa aktarım +
@@ -213,7 +224,7 @@
   </div>
 
   <div class="qa-card qa-new">
-    <div class="q-title">13. Dosya yüklemede yalnızca uzantı kontrolü neden yetmez? Magic-byte doğrulamasını nasıl yaptınız? <span class="new-tag">FİNAL YENİ</span></div>
+    <div class="q-title">13. Dosya yüklemede yalnızca uzantı kontrolü neden yetmez? Magic-byte doğrulamasını nasıl yaptınız? <span class="who-tag">Cevap: M. Sefa Şimşek</span> <span class="new-tag">FİNAL YENİ</span></div>
     <p class="a-text">
       Bir saldırgan <code>shell.php</code> dosyasının adını <code>shell.jpg</code> yaparak basit uzantı kontrolünü aşabilir. Bu nedenle
       <code>app.py</code> içindeki <code>validate_and_save_photo()</code> fonksiyonu üç aşamalı savunma uygular: (1) 2 MB
@@ -225,7 +236,7 @@
   </div>
 
   <div class="qa-card qa-new">
-    <div class="q-title">14. CSV Injection (Formül Enjeksiyonu) nedir ve dışa aktarımda nasıl önlediniz? <span class="new-tag">FİNAL YENİ</span></div>
+    <div class="q-title">14. CSV Injection (Formül Enjeksiyonu) nedir ve dışa aktarımda nasıl önlediniz? <span class="who-tag">Cevap: Berat Şahinalp / M. Sefa Şimşek</span> <span class="new-tag">FİNAL YENİ</span></div>
     <p class="a-text">
       Kötü niyetli bir vatandaş adını veya talep konusunu <code>=CMD|' /C calc'!A0</code> veya <code>=HYPERLINK(...)</code> şeklinde girerse,
       belediye personeli CSV raporunu Microsoft Excel'de açtığında Excel bu metni formül sanıp çalıştırabilir. <code>app.py</code> içindeki
@@ -236,7 +247,7 @@
   </div>
 
   <div class="qa-card qa-new">
-    <div class="q-title">15. Nginx arkasında canlı yayına alınca rate-limiter neden bozulabilir ve ProxyFix bunu nasıl çözer? <span class="new-tag">FİNAL YENİ</span></div>
+    <div class="q-title">15. Nginx / Render arkasında canlı yayına alınca rate-limiter neden bozulabilir ve ProxyFix bunu nasıl çözer? <span class="who-tag">Cevap: M. Sefa Şimşek / Ali Eren</span> <span class="new-tag">FİNAL YENİ</span></div>
     <p class="a-text">
       Nginx reverse proxy arkasında çalışan Gunicorn uygulamasına gelen tüm TCP bağlantıları <code>127.0.0.1</code> üzerinden ulaşır.
       Önlem alınmazsa rate-limiter tüm vatandaşları tek IP (<code>127.0.0.1</code>) sanıp bir kişinin hatasında tüm belediye personelini

@@ -17,6 +17,9 @@ backups/
 static/uploads/*
 !static/uploads/.gitkeep
 
+# Eğitim videoları (büyük MP4 dosyaları GitHub'a gönderilmez)
+EGITIM_VIDEOLARI/
+
 # Gizli anahtarlar ve yerel ortam değişkenleri
 .env
 .env.*

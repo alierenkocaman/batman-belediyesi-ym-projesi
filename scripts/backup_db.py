@@ -1,6 +1,6 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Otomatik SQLite Çevrimiçi Yedekleme Betiği
-Sorumlu: Muhammed Sefa Şimşek (Veritabanı, Test & Yedekleme)
+Sorumlu: Elif İşcan (Sistem Çözümleme, Veritabanı Mimarisi ve Yedekleme Sorumlusu)
 
 Özellikler:
 - `sqlite3.Connection.backup()` kullanarak aktif uygulama çalışırken kilitleme/bozulma

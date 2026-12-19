@@ -1,12 +1,10 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Ana Uygulama ve Güvenlik Katmanı
-Sorumlu: Ali Eren Kocaman (Takım Lideri, Backend Geliştirme, Güvenlik Mimarisi ve Canlı Dağıtım)
-
-Bu dosya; Flask web sunucusunu, rol tabanlı erişim kontrolünü (RBAC),
-CSRF ve brute-force (rate-limiting) korumalarını, magic-byte tabanlı güvenli
-dosya yükleme doğrulamasını, CSV Injection korumalı dışa aktarımı, parametreli
-SQLite sorgularını, ProxyFix canlı yayın katmanını ve güvenlik denetim
-kayıtlarını (audit logging) içerir.
+Sorumlular:
+  - Elif İşcan: Temel Uygulama Rotaları (/, /duyurular, /talep-olustur, /talep-sorgula, /panel güncelleme/duyuru)
+  - Muhammed Sefa Şimşek: Güvenlik Mimarisi (PBKDF2, CSRF, Rate-Limit, RBAC, Magic-Byte, CSV Injection, ProxyFix, Audit Logs) ve Takip Kodu Algoritması
+  - Berat Şahinalp: İstatistik Görselleştirme (Inline SVG) ve CSV Dışa Aktarım/UX
+  - Ali Eren Kocaman: Akademik Uyarı/robots.txt Politikası ve Canlı Yayın (PaaS/Render) Koordinasyonu
 """
 
 import csv

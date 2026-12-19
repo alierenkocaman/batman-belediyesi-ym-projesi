@@ -1,6 +1,6 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Veritabanı Katmanı (SQLite)
-Sorumlu: Muhammed Sefa Şimşek (Veritabanı Tasarımı, Test & Yedekleme) & Ali Eren Kocaman (Güvenlik)
+Sorumlu: Elif İşcan (Sistem Çözümleme, Veritabanı Mimarisi & Yedekleme) & Muhammed Sefa Şimşek (PBKDF2 Güvenlik Hashleme)
 
 Bu modül, harici ağır bir ORM (SQLAlchemy vb.) kullanmadan doğrudan Python'un
 dahili `sqlite3` kütüphanesiyle güvenli, parametreli ve okunabilir SQL sorguları

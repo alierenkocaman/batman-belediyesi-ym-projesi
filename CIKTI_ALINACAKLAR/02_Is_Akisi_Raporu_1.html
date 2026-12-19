@@ -119,26 +119,26 @@
     <tbody>
       <tr>
         <td><strong>Ali Eren Kocaman</strong></td>
-        <td>Takım Lideri, Backend &amp; Güvenlik</td>
-        <td>Flask uygulama mimarisi (<code>app.py</code>), PBKDF2-SHA256 parola doğrulama, CSRF koruma, sabit pencereli IP rate-limiting, RBAC ve <code>audit_logs</code> mekanizması.</td>
+        <td>Takım Lideri, Planlama, Bütçe/Risk &amp; Yayın</td>
+        <td>Proje kapsamı, Artımlı+Çevik yaşam döngüsü, 560 adam-saat / 132.000 TL bütçe, risk analizi, Gantt çizelgesi, toplantı tutanakları ve proje koordinasyonu.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Elif İşcan</strong></td>
-        <td>Sistem Çözümleme (SRS) &amp; Raporlama</td>
-        <td>Mevcut belediye siteleri analizi, FR-01..12 ve NFR-01..08 dokümantasyonu, Use-Case &amp; İş Akışı diyagramları, maliyet/bütçe tablosu, rapor ve toplantı tutanakları.</td>
+        <td>SRS, Veritabanı &amp; Temel Rotalar</td>
+        <td>Mevcut belediye siteleri analizi, FR-01..12 ve NFR-01..08, Use-Case &amp; İş Akışı, 4 tablolu SQLite şeması (<code>database.py</code>), demo seed verileri ve <code>app.py</code> temel uygulama rotaları.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Berat Şahinalp</strong></td>
-        <td>Arayüz (HTML/CSS/JS) &amp; UX</td>
-        <td>Harici CDN olmadan saf CSS3 kurumsal tasarım (<code>static/style.css</code>), 7 adet responsive Jinja2 şablonu ve kopyalama yardımcısı (<code>app.js</code>).</td>
+        <td>Arayüz (HTML/CSS/JS), SVG &amp; UX</td>
+        <td>Harici CDN olmadan saf CSS3 kurumsal tasarım (<code>static/style.css</code>), 7 adet responsive Jinja2 şablonu (auto-escaping) ve kopyalama yardımcısı (<code>app.js</code>).</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
       <tr>
         <td><strong>Muhammed Sefa Şimşek</strong></td>
-        <td>Veritabanı (SQLite), Algoritma &amp; Test</td>
-        <td>4 tablolu SQLite şeması (<code>database.py</code>), gerçekçi Batman demo verileri, benzersiz takip kodu üretim algoritması ve rota/güvenlik test senaryoları.</td>
+        <td>Güvenlik (OWASP), Algoritma &amp; Test</td>
+        <td>PBKDF2-SHA256 parola hashleme, HMAC CSRF doğrulama, sabit pencereli IP rate-limiting, RBAC, <code>audit_logs</code>, benzersiz takip kodu algoritması ve güvenlik test senaryoları.</td>
         <td><span class="badge-ok">%100</span></td>
       </tr>
     </tbody>
@@ -170,28 +170,28 @@
 
   <h2>3. Gelecek 2 Haftanın (İkinci Yarı Başlangıcı) Planı</h2>
   <ul>
-    <li><strong>Ali Eren Kocaman:</strong> Dosya/fotoğraf yükleme uç noktası için güvenli MIME/uzantı kontrolü ve oturum zaman aşımı iyileştirmeleri.</li>
-    <li><strong>Elif İşcan:</strong> İkinci yarı SRS güncellemesi, Kullanıcı Kabul Testi (UAT) senaryo matrisi ve İş Akışı Raporu 2'nin hazırlanması.</li>
-    <li><strong>Berat Şahinalp:</strong> Mahalle bazlı talep yoğunluk grafiği görünümü ve yazdırma dostu başvuru özeti ekranının eklenmesi.</li>
-    <li><strong>Muhammed Sefa Şimşek:</strong> Otomatik <code>unittest</code> test paketinin yazılması, CSV/PDF dışa aktarım ve otomatik günlük SQLite yedekleme betiği.</li>
+    <li><strong>Ali Eren Kocaman:</strong> Akademik uyarı bandı ve <code>robots.txt</code> politikası, formalite yazılım sözleşmesi, Render PaaS (<code>render.yaml</code>, <code>wsgi.py</code>) ve canlı demo/final sunum koordinasyonu.</li>
+    <li><strong>Elif İşcan:</strong> <code>database.py</code> içine veri kayıpsız <code>photo_filename</code> migrasyonu, fotoğraflı talep rotalarının güncellenmesi ve <code>scripts/backup_db.py</code> çevrimiçi yedekleme betiği.</li>
+    <li><strong>Berat Şahinalp:</strong> Mahalle ve kategori bazlı saf inline SVG yoğunluk grafikleri, <code>/panel/disa-aktar/csv</code> ve <code>@media print</code> yazdırma dostu başvuru özeti ekranı.</li>
+    <li><strong>Muhammed Sefa Şimşek:</strong> Magic-byte dosya doğrulama, CSV Injection koruması, <code>ProxyFix</code>, kapsamlı <code>tests/test_portal.py</code> birim/entegrasyon/sızma test paketi.</li>
   </ul>
 
   <h2>4. Ekip Üyesi Onay ve İmza Alanı</h2>
   <div class="sign-grid">
     <div class="sign-box">
-      <strong>Ali Eren Kocaman</strong><br>Takım Lideri
+      <strong>Ali Eren Kocaman</strong><br>Takım Lideri &amp; Planlama
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Elif İşcan</strong><br>SRS &amp; Raporlama
+      <strong>Elif İşcan</strong><br>SRS, DB &amp; Rotalar
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Berat Şahinalp</strong><br>Arayüz &amp; UX
+      <strong>Berat Şahinalp</strong><br>Arayüz, SVG &amp; UX
       <div class="sign-line">İmza</div>
     </div>
     <div class="sign-box">
-      <strong>Muhammed Sefa Şimşek</strong><br>Veritabanı &amp; Test
+      <strong>Muhammed Sefa Şimşek</strong><br>Güvenlik, Alg. &amp; Test
       <div class="sign-line">İmza</div>
     </div>
   </div>

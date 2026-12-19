@@ -3,80 +3,74 @@ T.C. BATMAN ÜNİVERSİTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ
 YAZILIM MÜHENDİSLİĞİ DÖNEM PROJESİ — FİNAL TESLİM VE SUNUM KONTROL LİSTESİ
 Proje: Batman Belediyesi Yalın Kurumsal Web Portalı ve Vatandaş Talep Sistemi
 Tarih: Aralık 2026 | Ders: Dr. Hafzullah İŞ | Lab: Araş. Gör. Mine Onat
+Canlı Demo: https://batman-belediyesi-portal.onrender.com
 ================================================================================
 
-1. YAZDIRILACAK FİNAL BELGELERİ (FINAL_TESLIM_PAKETI/)
+1. GÜNCEL 4 KİŞİLİK GÖREV DAĞILIMI (TÜM BELGELERDE TEK GEÇERLİ)
+--------------------------------------------------------------------------------
+[1] Ali Eren Kocaman
+    -> Takım Lideri, Proje Planlama, Süreç/Bütçe/Risk Yönetimi, Sözleşme ve
+       Canlı Yayın (PaaS/Render) Koordinatörü
+[2] Elif İşcan
+    -> Sistem Çözümleme (SRS), Veritabanı Mimarisi (database.py), Temel
+       Uygulama Rotaları ve Yedekleme Sorumlusu (scripts/backup_db.py)
+[3] Berat Şahinalp
+    -> Arayüz Geliştirme (Saf HTML5/CSS3/JS), İstatistik Görselleştirme
+       (Inline SVG) ve Dışa Aktarım/UX Sorumlusu (CSV + @media print)
+[4] Muhammed Sefa Şimşek
+    -> Güvenlik Mimarisi (OWASP), Algoritmalar ve Otomatik Doğrulama/Sızma
+       Testi Sorumlusu (tests/test_portal.py — 21/21)
+
+2. YAZDIRILACAK FİNAL BELGELERİ (FINAL_TESLIM_PAKETI/)
 --------------------------------------------------------------------------------
 [ ] 01_Final_Arastirma_Uygulama_Raporu.html
-    -> Chrome/Edge ile aç, Ctrl+P -> Kağıt: A4 Dikey -> PDF kaydet veya yazdır.
-    -> 6 yaşam döngüsü adımının tamamı TAMAMLANDI, 21/21 gerçek test sonuçları ve
-       tüm inline SVG diyagramları (Gantt, Use-Case, İş Akışı, Mimari, ER, Dağıtım)
-       içerir.
-
+    -> A4 Dikey yazdır. 6 yaşam döngüsü adımı TAMAMLANDI, 21/21 test sonuçları.
 [ ] 02_Is_Akisi_Raporu_2_Final.html
-    -> A4 Dikey yazdır. Alt kısımdaki 4 ekip üyesi kutusuna ISLAK İMZA attır.
-
+    -> A4 Dikey yazdır. 4 ekip üyesi ISLAK İMZA atacak.
 [ ] 03_Teknik_Gozden_Gecirme_Tutanagi_3_Final.html
-    -> A4 Dikey yazdır. Final GO/NO-GO onay tutanağının 4 imza kutusunu imzalat.
-
+    -> A4 Dikey yazdır. Final GO/NO-GO onay tutanağı — 4 ISLAK İMZA.
 [ ] 04_Final_Sunum_Slaytlari.html
-    -> Laboratuvarda doğrudan tarayıcıda açıp F11 (Tam Ekran) ile sağ/sol ok
-       tuşlarıyla sun!
-    -> PDF yedeği almak için: Ctrl+P -> Düzen: YATAY (Landscape), Kağıt: A4,
-       Kenar Boşlukları: Yok (None), "Arka plan grafikleri" KESİNLİKLE AÇIK!
-
+    -> Tarayıcıda F11 (Tam Ekran) ile sağ/sol ok tuşlarıyla sun!
+    -> PDF yedeği: Ctrl+P -> YATAY (Landscape), A4, Kenar Boşluğu: Yok,
+       "Arka plan grafikleri" KESİNLİKLE AÇIK!
 [ ] 05_Final_Juri_Savunma_Karti.html
-    -> Sunum öncesi 4 ekip üyesinin hızlı tekrar yapması için 15 soruluk kart
-       (Magic-byte, CSV Injection ve ProxyFix soruları dahil).
+    -> 15 soruluk rol etiketli jüri savunma kartı (elde tutulur, hocaya verilmez).
+[ ] 06_Sunum_Gorev_Dagilimi_ve_Konusma_Metni.html
+    -> 4 kişilik slayt/demo paylaşımı, konuşma metinleri ve 20 kod savunma sorusu.
+[ ] 07_Yazilim_Gelistirme_ve_Ekip_Sozlesmesi.html
+    -> Akademik formalite şerhli 9 maddelik sözleşme — 4 ISLAK İMZA.
 
 *** KRİTİK YAZDIRMA UYARISI (CHROME / EDGE) ***
-Ctrl+P penceresinde "Diğer ayarlar (More settings)" bölümünü açın ve:
-  [X] "Arka plan grafikleri (Background graphics)" seçeneğini AÇIK bırakın!
-  [ ] "Üstbilgiler ve altbilgiler (Headers and footers)" seçeneğini KAPALI yapın.
-Aksi takdirde koyu lacivert başlık kutuları, amber uyarı kutuları ve slayt kapak
-renkleri beyaz çıkar.
+Ctrl+P -> "Diğer ayarlar (More settings)":
+  [X] "Arka plan grafikleri (Background graphics)" = AÇIK
+  [ ] "Üstbilgiler ve altbilgiler (Headers and footers)" = KAPALI
 
-2. ISLAK İMZA KONTROLÜ (4 KİŞİ TAM KATILIM)
+3. KİŞİYE ÖZEL 1080P SESLİ KOD EĞİTİM VİDEOLARI (EGITIM_VIDEOLARI/)
 --------------------------------------------------------------------------------
-[ ] Ali Eren Kocaman      (Takım Lideri, Backend, Güvenlik & Canlı Dağıtım)
-[ ] Elif İşcan            (SRS, Süreç Yönetimi, Raporlama & Final Sunumu)
-[ ] Berat Şahinalp        (Arayüz HTML5/CSS3/JS, SVG İstatistik & UX)
-[ ] Muhammed Sefa Şimşek  (Veritabanı SQLite, Algoritmalar, Test & Yedekleme)
+(WhatsApp'tan ekibe dağıtmak için; .gitignore ile GitHub'dan hariç tutulur)
+[ ] 01_Ali_Eren_Kocaman_Egitim_Videosu.mp4
+[ ] 02_Elif_Iscan_Egitim_Videosu.mp4
+[ ] 03_Berat_Sahinalp_Egitim_Videosu.mp4
+[ ] 04_Muhammed_Sefa_Simsek_Egitim_Videosu.mp4
 
-Not: İlk yarıda teslim edilen CIKTI_ALINACAKLAR/ klasörü bozulmadan korunmuştur.
-
-3. TEST VE YEDEKLEME KOMUTLARI (JÜRİ ÖNÜNDE CANLI DOĞRULAMA)
+4. TEST, YEDEKLEME VE CANLI ÇALIŞTIRMA KOMUTLARI
 --------------------------------------------------------------------------------
-Proje dizininde terminal açın:
-  cd batman-belediyesi-ym-projesi
+cd batman-belediyesi-ym-projesi
 
 1) 21 Maddelik Otomatik Test ve Sızma Testi Paketi:
    python -m unittest discover -s tests -v
-   -> Beklenen: Ran 21 tests ... OK (6 Birim + 7 Entegrasyon + 8 Güvenlik/Sızma)
+   -> Beklenen: Ran 21 tests ... OK (6 Birim + 7 Entegrasyon + 8 Sızma Testi)
 
-2) Çevrimiçi SQLite Yedekleme Betiği (Son 7 Yedek Rotasyonu):
+2) Çevrimiçi SQLite Yedekleme (Son 7 Yedek Rotasyonu):
    python scripts/backup_db.py
-   -> Beklenen: [BASARILI] Veritabani yedegi alindi: backups\belediye_YYYYMMDD_HHMMSS.db
 
-3) Yerel Uygulamayı Sıfır Konfigürasyonla Başlatma:
-   python app.py
-   -> Tarayıcıda aç: http://127.0.0.1:5000
-   -> Canlı demo (varsa): https://belediye.alierenkocaman.tr
+3) Yerel Uygulamayı Çalıştırma:
+   python app.py  -> http://127.0.0.1:5000
+   Canlı Render   -> https://batman-belediyesi-portal.onrender.com
 
-4. LABORATUVAR CANLI DEMO AKIŞI (ÖNERİLEN 6 ADIM)
+5. DEMO HESAPLARI VE ÖRNEK TAKİP KODLARI
 --------------------------------------------------------------------------------
-1) Ana sayfada en üstteki sabit amber AKADEMİK UYARI BANDI'nı ve /robots.txt
-   rotasını göster.
-2) /talep-olustur sayfasında gerçek bir .jpg/.png saha fotoğrafıyla başvuru yap;
-   ardından sahte bir .php.jpg dosyası deneyip magic-byte reddini göster.
-3) Üretilen BTM-2026-XXXX kodunu kopyala -> /talep-sorgula sayfasında fotoğrafı
-   göster ve "Başvuru Özetini Yazdır" (Ctrl+P) temiz çıktısını göster.
-4) /giris sayfasından admin (admin / Batman2026!Admin) ile giriş yap:
-   - Vatandaş Talepleri sekmesinde fotoğraf önizlemesini ve durum güncellemeyi göster.
-   - İstatistikler sekmesinde saf inline SVG mahalle/kategori grafiklerini göster.
-   - "CSV Dışa Aktar" ile Excel uyumlu UTF-8 BOM + CSV Injection korumalı dosyayı indir.
-   - Güvenlik Denetim Kayıtları (Audit Logs) sekmesinde CSV_EXPORT kaydını göster.
-5) Çıkış yapıp personel (personel / Batman2026!Pers) ile giriş yap -> tarayıcıdan
-   /panel?sekme=denetim adresine gidip HTTP 403 Forbidden (RBAC) engelini göster.
-6) Terminalde unittest (21/21 OK) ve backup_db.py çıktılarını göster.
+- Admin    : admin     / Batman2026!Admin
+- Personel : personel  / Batman2026!Pers
+- Kodlar   : BTM-2026-4821 (İnceleniyor), BTM-2026-3190 (Çözüldü), BTM-2026-5504 (Alındı)
 ================================================================================

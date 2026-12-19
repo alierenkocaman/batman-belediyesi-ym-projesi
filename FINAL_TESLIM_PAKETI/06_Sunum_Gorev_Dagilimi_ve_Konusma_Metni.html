@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sunum Görev Dağılımı, Konuşma Metni ve Kod Savunma Rehberi — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 15mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.3pt;
+      line-height: 1.46;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 178mm; margin: 0 auto; }
+    .page-break { page-break-before: always; break-before: page; }
+    .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+    .banner {
+      background-color: #0f2a44;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-bottom: 4px solid #c99e32;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+    .banner h1 { font-size: 13.5pt; margin: 0; }
+    .banner p { font-size: 8.6pt; margin: 4px 0 0 0; color: #e2e8f0; }
+
+    .member-header {
+      background: linear-gradient(90deg, #0f2a44 0%, #1d4e89 100%);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-left: 6px solid #c99e32;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .member-header h2 { font-size: 11.8pt; margin: 0; }
+    .member-header .role-line { font-size: 8.5pt; color: #ffd966; margin-top: 2px; font-weight: 600; }
+
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      background-color: #ffffff;
+    }
+    .box-speech {
+      background-color: #f8fafc;
+      border-left: 4px solid #1d4e89;
+    }
+    .box-handoff {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #92400e;
+      color: #78350f;
+    }
+    .box h3 {
+      font-size: 9.8pt;
+      color: #0f2a44;
+      margin: 0 0 5px 0;
+    }
+    p { margin: 0 0 6px 0; text-align: justify; }
+    ul, ol { margin: 3px 0 6px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+
+    table.s-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      font-size: 8.6pt;
+    }
+    table.s-table th, table.s-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5.5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.s-table th {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+
+    .qa-item {
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 4px 0;
+    }
+    .qa-item:last-child { border-bottom: none; }
+    .qa-q { font-weight: 700; color: #0f2a44; }
+    .qa-a { color: #1e293b; }
+
+    code {
+      background-color: #e2e8f0;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.2pt;
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <h1>FİNAL SUNUMU GÖREV DAĞILIMI, KONUŞMA METNİ VE KOD SAVUNMA REHBERİ</h1>
+    <p>12 Slayt + Canlı Demo + Kod İnceleme Savunması • Canlı Link: https://batman-belediyesi-portal.onrender.com • Aralık 2026</p>
+  </div>
+
+  <!-- GENEL SUNUM HARİTASI -->
+  <table class="s-table">
+    <thead>
+      <tr>
+        <th style="width: 145px;">Konuşmacı</th>
+        <th style="width: 120px;">Slaytlar</th>
+        <th>Kod Dosyaları ve Canlı Demo Sorumluluğu</th>
+        <th style="width: 72px;">Süre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Ali Eren Kocaman</strong></td>
+        <td>Slayt 1, 2, 3, 4<br><em>(ve finalde 11, 12)</em></td>
+        <td>Sözleşme özeti, Akademik Uyarı Bandı &amp; <code>/robots.txt</code>, <code>render.yaml</code> &amp; <code>wsgi.py</code>, Canlı Demo açılış/kapanış ve Render linki.</td>
+        <td>~3,5 dk</td>
+      </tr>
+      <tr>
+        <td><strong>2. Elif İşcan</strong></td>
+        <td>Slayt 5, Slayt 6 <em>(Veri &amp; Rotalar)</em></td>
+        <td>SRS (FR/NFR), <code>database.py</code> (4 tablo &amp; <code>photo_filename</code> migrasyonu), <code>app.py</code> temel rotaları ve <code>scripts/backup_db.py</code>.</td>
+        <td>~3 dk</td>
+      </tr>
+      <tr>
+        <td><strong>3. Berat Şahinalp</strong></td>
+        <td>Slayt 6 <em>(Sunum)</em>, Slayt 9</td>
+        <td><code>templates/*.html</code>, <code>static/style.css</code>, <code>static/app.js</code>, inline SVG istatistikler, CSV dışa aktarım ve canlı demoda vatandaş akışı.</td>
+        <td>~3 dk</td>
+      </tr>
+      <tr>
+        <td><strong>4. M. Sefa Şimşek</strong></td>
+        <td>Slayt 7, 8, 10</td>
+        <td><code>app.py</code> güvenlik fonksiyonları (CSRF, Rate-Limit, PBKDF2, Magic-Byte, RBAC, ProxyFix, Audit Logs), takip kodu algoritması ve 21/21 <code>tests/test_portal.py</code>.</td>
+        <td>~3,5 dk</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 1. ALİ EREN KOCAMAN -->
+  <div class="member-header">
+    <h2>1. ALİ EREN KOCAMAN — Açılış, Planlama, Sözleşme, Canlı Yayın ve Kapanış</h2>
+    <div class="role-line">Slayt 1, 2, 3, 4 (Açılış) ve Slayt 11, 12 (Yayın &amp; Kapanış) • Dosyalar: render.yaml, wsgi.py, base.html (uyarı bandı), /robots.txt, Sözleşme</div>
+  </div>
+
+  <div class="box box-speech">
+    <h3>Akıcı Konuşma Metni (Özet Akış)</h3>
+    <p>
+      "Sayın hocam, değerli asistanımız ve arkadaşlar; merhaba. Ben Ali Eren Kocaman, proje takım lideriyim. Bugün Batman Üniversitesi
+      Bilgisayar Mühendisliği Yazılım Mühendisliği dersi kapsamında 4 kişilik ekibimizle geliştirdiğimiz <strong>Batman Belediyesi Yalın
+      Kurumsal Web Portalı ve Vatandaş Talep Sistemi</strong>nin final ve canlı yayın sürümünü sunacağız.
+    </p>
+    <p>
+      (Slayt 2–3) Mevcut belediye sitelerinde ağır CMS kaynaklı yavaşlık, zorunlu üyelik engeli ve şeffaflık eksikliği tespit ettik.
+      Buna karşılık sıfır CDN ve sıfır ağır ORM ile Python 3 + Flask + SQLite3 + Saf HTML5/CSS3 yalın yığınını seçtik. Süreci 14 haftalık
+      Artımlı ve Çevik hibrit modelle yürüttük: İlk yarıda çekirdek prototipi, ikinci yarıda ise söz verdiğimiz tüm ileri modülleri, 21
+      otomatik testi ve canlı yayın altyapısını tamamladık.
+    </p>
+    <p>
+      (Slayt 4) 4 mühendis × 14 hafta × 10 saat ile 560 adam-saat (3,5 adam-ay) iş gücü ve açık kaynak sayesinde 0 TL yazılım lisans
+      maliyetiyle toplam 132.000 TL bütçe planladık. Ayrıca eğitim amaçlı formalite şerhli 9 maddelik yazılım sözleşmemizi de teslim
+      paketine ekledik. (Slayt 11–12'de tekrar söz alınca) Sistemimiz Render.com üzerinde <code>render.yaml</code> Blueprint ve
+      <code>wsgi.py</code> ile <code>https://batman-belediyesi-portal.onrender.com</code> adresinde canlı yayındadır. Resmi Batman
+      Belediyesi ile karışmaması için en üstte sabit amber Akademik Uyarı Bandı, <code>noindex</code> ve <code>/robots.txt</code>
+      aktif çalışmaktadır."
+    </p>
+  </div>
+
+  <div class="box box-handoff">
+    <strong>Geçiş Cümlesi (Elif'e):</strong> "Planlama, bütçe ve süreç yapımızın ardından sistem çözümleme (SRS), SQLite veritabanı
+    mimarimiz ve temel uygulama rotalarımızı anlatması için sözü Elif İşcan arkadaşıma bırakıyorum."
+  </div>
+
+  <div class="box avoid-break">
+    <h3>Hocanın Ali Eren'e Sorabileceği 5 Kritik Soru ve Net Cevapları</h3>
+    <div class="qa-item"><span class="qa-q">S1: Neden ağır bir framework (Django/React) yerine Flask ve SQLite seçtiniz?</span><br><span class="qa-a">C: Gereksiz soyutlama ve harici CDN bağımlılığı olmadan her güvenlik katmanını satır bazında açıklayabilmek ve hem laboratuvarda çevrimdışı hem de bulutta saniyeler içinde sıfır lisansla çalıştırabilmek için.</span></div>
+    <div class="qa-item"><span class="qa-q">S2: 132.000 TL bütçeyi neye göre çıkardınız?</span><br><span class="qa-a">C: 4 kişi × 14 hafta × 10 saat = 560 adam-saat × 220 TL/saat (123.200 TL) + 7.200 TL donanım amortismanı + 1.600 TL dokümantasyon/test + 0 TL açık kaynak lisans = 132.000 TL (tamamen akademik maliyet kestirimidir).</span></div>
+    <div class="qa-item"><span class="qa-q">S3: 4 kişilik ekipte gecikme veya kriz çıkarsa nasıl yönettiniz?</span><br><span class="qa-a">C: Haftada 2 senkronizasyon toplantısı, 3 yazılı teknik gözden geçirme tutanağı ve sözleşmede yer alan '48 saati aşan gecikmede en yakın modül sorumlusunun çapraz destek vermesi' politikasıyla.</span></div>
+    <div class="qa-item"><span class="qa-q">S4: Canlı demo sitesi internette yayındayken gerçek vatandaşlar bunu resmi belediye sitesi sanarsa ne olur?</span><br><span class="qa-a">C: 3 katmanlı etik koruma koyduk: (1) <code>base.html</code> en tepesinde sabit amber uyarı bandı, (2) <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code>, (3) <code>app.py</code> içinde <code>/robots.txt</code> (<code>Disallow: /</code>).</span></div>
+    <div class="qa-item"><span class="qa-q">S5: <code>render.yaml</code> ve <code>wsgi.py</code> dosyaları tam olarak ne iş yapıyor?</span><br><span class="qa-a">C: <code>render.yaml</code> Render.com'a kurulum ve <code>gunicorn wsgi:app</code> başlatma komutunu, <code>BEHIND_PROXY=1</code>, <code>SESSION_COOKIE_SECURE=1</code> ve otomatik <code>FLASK_SECRET_KEY</code> ortam değişkenlerini tanımlar; <code>wsgi.py</code> ise açılışta <code>init_db()</code> çağırarak veritabanını otomatik kurar.</span></div>
+  </div>
+
+  <!-- 2. ELİF İŞCAN -->
+  <div class="page-break"></div>
+  <div class="member-header">
+    <h2>2. ELİF İŞCAN — SRS, Veritabanı Mimarisi, Temel Rotalar ve Yedekleme</h2>
+    <div class="role-line">Slayt 5 ve Slayt 6 (Veri &amp; Rotalar) • Dosyalar: database.py, app.py (temel rotalar), scripts/backup_db.py</div>
+  </div>
+
+  <div class="box box-speech">
+    <h3>Akıcı Konuşma Metni (Özet Akış)</h3>
+    <p>
+      "Teşekkürler Ali Eren. Ben Elif İşcan; sistem çözümleme (SRS), SQLite veritabanı mimarisi, temel Flask rotaları ve yedekleme
+      betiğinden sorumluyum. (Slayt 5) SRS belgemizde Vatandaş, Belediye Personeli ve Sistem Yöneticisi olmak üzere 3 rol, 12 fonksiyonel
+      gereksinim (FR-01..12) ve 8 fonksiyonel olmayan gereksinim (NFR-01..08) tanımladık ve tamamını %100 gerçekleştirdik.
+    </p>
+    <p>
+      (Slayt 6) Veri katmanımızda <code>database.py</code> içinde 4 ilişkisel tablo yer alıyor: <code>users</code>,
+      <code>announcements</code>, <code>requests</code> ve <code>audit_logs</code>. Her tabloda veri bütünlüğü için <code>CHECK</code>
+      ve <code>UNIQUE</code> kısıtları, hızlı sorgu için indeksler tanımladık. İkinci yarıda mevcut ilk yarı veritabanını bozmadan
+      <code>PRAGMA table_info(requests)</code> kontrolüyle <code>ALTER TABLE requests ADD COLUMN photo_filename</code> güvenli
+      migrasyonunu uyguladım.
+    </p>
+    <p>
+      <code>app.py</code> tarafında ana sayfa özet istatistiklerini, <code>/duyurular</code> parametreli aramayı (<code>?</code> yer
+      tutucusu + kategori beyaz listesi), <code>/talep-olustur</code>, <code>/talep-sorgula</code> ve <code>/panel</code> talep
+      güncelleme/duyuru ekleme rotalarını kodladım. Ayrıca <code>scripts/backup_db.py</code> betiğinde aktif uygulama çalışırken bozulma
+      olmaması için dosya kopyalama yerine <code>sqlite3.Connection.backup()</code> çevrimiçi yedekleme API'sini ve 7 yedek rotasyonunu yazdım."
+    </p>
+  </div>
+
+  <div class="box box-handoff">
+    <strong>Geçiş Cümlesi (Berat'a):</strong> "Veritabanı şemamız, temel rotalarımız ve yedekleme altyapımızın ardından kullanıcı arayüzü,
+    saf inline SVG istatistik grafiklerimiz, CSV dışa aktarım ve canlı vatandaş akışını anlatması için sözü Berat Şahinalp'e bırakıyorum."
+  </div>
+
+  <div class="box avoid-break">
+    <h3>Hocanın Elif'e Sorabileceği 5 Kritik Kod/Teori Sorusu ve Net Cevapları</h3>
+    <div class="qa-item"><span class="qa-q">S1: <code>database.py</code>'de neden <code>conn.row_factory = sqlite3.Row</code> ve <code>timeout=15</code> yazdınız?</span><br><span class="qa-a">C: <code>sqlite3.Row</code> sütunlara <code>row[0]</code> yerine isimle (<code>row["tracking_code"]</code>) okunabilir erişim sağlar; <code>timeout=15</code> ise Gunicorn'da eşzamanlı isteklerde 'database is locked' hatasını önler.</span></div>
+    <div class="qa-item"><span class="qa-q">S2: Eski <code>belediye.db</code> varken yeni <code>photo_filename</code> sütununu veri kaybetmeden nasıl eklediniz?</span><br><span class="qa-a">C: <code>init_db()</code> içinde <code>PRAGMA table_info(requests)</code> ile mevcut sütunları okuyup <code>photo_filename</code> yoksa yalnızca o zaman <code>ALTER TABLE requests ADD COLUMN photo_filename TEXT NOT NULL DEFAULT ''</code> çalıştırdık.</span></div>
+    <div class="qa-item"><span class="qa-q">S3: <code>/duyurular</code> arama rotasında SQL Injection nasıl engelleniyor?</span><br><span class="qa-a">C: Kategori değeri önce <code>ANNOUNCEMENT_CATEGORIES</code> beyaz listesinde kontrol edilir; arama kelimesi ise f-string ile değil <code>LIKE ?</code> yer tutucusu ve <code>params</code> listesiyle SQLite'a parametre olarak bağlanır.</span></div>
+    <div class="qa-item"><span class="qa-q">S4: Neden <code>cp belediye.db</code> yerine <code>sqlite3.Connection.backup()</code> kullandınız?</span><br><span class="qa-a">C: Uygulama çalışırken dosya kopyalamak yarım kalmış transaction nedeniyle bozuk DB üretebilir; <code>Connection.backup()</code> SQLite'ın kendi kilitleme mekanizmasıyla tutarlı çevrimiçi (online) kopya alır.</span></div>
+    <div class="qa-item"><span class="qa-q">S5: <code>backup_db.py</code> disk dolmasını nasıl engelliyor?</span><br><span class="qa-a">C: <code>backups/belediye_*.db</code> dosyalarını değiştirilme tarihine göre sıralayıp en yeni 7 dosyayı korur, <code>all_backups[7:]</code> dilimindeki eski yedekleri otomatik siler.</span></div>
+  </div>
+
+  <!-- 3. BERAT ŞAHİNALP -->
+  <div class="page-break"></div>
+  <div class="member-header">
+    <h2>3. BERAT ŞAHİNALP — Arayüz (HTML5/CSS3/JS), Inline SVG İstatistik ve CSV/UX</h2>
+    <div class="role-line">Slayt 6 (Sunum Katmanı) ve Slayt 9 + Canlı Demo (Vatandaş Akışı) • Dosyalar: templates/*.html, style.css, app.js, SVG &amp; CSV</div>
+  </div>
+
+  <div class="box box-speech">
+    <h3>Akıcı Konuşma Metni (Özet Akış)</h3>
+    <p>
+      "Teşekkürler Elif. Ben Berat Şahinalp; saf HTML5/CSS3/JS arayüz geliştirme, inline SVG istatistik görselleştirme ve dışa
+      aktarım/UX sorumlusuyum. (Slayt 6 — Sunum Katmanı) Laboratuvarda internet kesilse bile tasarımın hiç bozulmaması için Bootstrap,
+      Tailwind veya dış font CDN'i kullanmadık. Tüm 7 sayfamız <code>templates/base.html</code> şablonundan kalıtım alıyor; kurumsal
+      lacivert-beyaz-altın tasarımımızı tek dosya <code>static/style.css</code> ile responsive olarak kodladık.
+    </p>
+    <p>
+      (Slayt 9) İkinci yarıda üç önemli arayüz ve raporlama modülü ekledik: Birincisi <code>create_request.html</code> formuna
+      <code>enctype="multipart/form-data"</code> ile saha fotoğrafı yükleme alanını ekleyip <code>track_request.html</code> ve
+      <code>admin_panel.html</code> ekranlarında görüntüledik. İkincisi yönetim paneline <strong>İstatistikler</strong> sekmesini ekleyip
+      SQLite <code>GROUP BY</code> sorgularıyla mahalle ve kategori yoğunluğunu harici JS kütüphanesi olmadan <strong>saf inline SVG</strong>
+      çubuk grafiklerle çizdik. Üçüncüsü <code>/panel/disa-aktar/csv</code> ile Excel'de Türkçe karakter bozulmadan açılan UTF-8 BOM'lu
+      CSV indirme ve <code>@media print</code> kurallı <strong>Başvuru Özetini Yazdır</strong> özelliğini tamamladık."
+    </p>
+  </div>
+
+  <div class="box box-handoff">
+    <strong>Geçiş Cümlesi (Muhammed Sefa'ya):</strong> "Arayüz, inline SVG istatistikler ve dışa aktarım modüllerimizin arkasındaki
+    OWASP güvenlik katmanını, algoritmaları ve 21/21 otomatik sızma testi sonuçlarımızı anlatması için sözü Muhammed Sefa Şimşek'e bırakıyorum."
+  </div>
+
+  <div class="box avoid-break">
+    <h3>Hocanın Berat'a Sorabileceği 5 Kritik Kod/Teori Sorusu ve Net Cevapları</h3>
+    <div class="qa-item"><span class="qa-q">S1: Grafikler için neden Chart.js kullanmadınız da saf inline SVG çizdiniz?</span><br><span class="qa-a">C: Hem harici CDN/JS bağımlılığını sıfırda tutmak hem de katı <code>Content-Security-Policy</code> (<code>style-src 'self'; script-src 'self'</code>) kuralını hiç gevşetmeden sunucu tarafında ölçeklenen net vektör grafikler üretmek için.</span></div>
+    <div class="qa-item"><span class="qa-q">S2: <code>track_request.html</code>'deki yazdırma butonunda neden <code>onclick="window.print()"</code> yazmadınız?</span><br><span class="qa-a">C: Katı CSP politikamız inline JavaScript'i engeller. Bu yüzden butona <code>data-print-summary</code> özniteliği verip olay dinleyicisini harici <code>static/app.js</code> içine bağladık; baskıda navigasyon ve uyarı bandı <code>@media print</code> ile gizlenir.</span></div>
+    <div class="qa-item"><span class="qa-q">S3: CSV dosyasının başına neden <code>\ufeff</code> (UTF-8 BOM) eklediniz?</span><br><span class="qa-a">C: Microsoft Excel, BOM olmayan UTF-8 CSV dosyalarını Windows-1254/ANSI sanıp Türkçe karakterleri (ğ, ş, ı, İ, ö, ü, ç) bozarak açar; <code>\ufeff</code> eklenince doğrudan UTF-8 olarak hatasız açar.</span></div>
+    <div class="qa-item"><span class="qa-q">S4: Jinja2 şablonları XSS saldırısını arayüzde nasıl önlüyor?</span><br><span class="qa-a">C: Jinja2 <code>.html</code> dosyalarında <code>{{ ... }}</code> ifadeleri varsayılan olarak auto-escaping uygular; <code>&lt;script&gt;</code> gibi etiketleri <code>&amp;lt;script&amp;gt;</code> metnine dönüştürerek tarayıcıda çalışmasını engeller.</span></div>
+    <div class="qa-item"><span class="qa-q">S5: Fotoğraf yükleme formunda <code>enctype="multipart/form-data"</code> unutulursa ne olur?</span><br><span class="qa-a">C: Tarayıcı yalnızca dosya adını metin olarak yollar, dosyanın ikili (binary) içeriği sunucuya ulaşmaz ve <code>request.files.get("photo")</code> boş döner.</span></div>
+  </div>
+
+  <!-- 4. MUHAMMED SEFA ŞİMŞEK -->
+  <div class="page-break"></div>
+  <div class="member-header">
+    <h2>4. MUHAMMED SEFA ŞİMŞEK — Güvenlik Mimarisi (OWASP), Algoritmalar ve 21/21 Test</h2>
+    <div class="role-line">Slayt 7, 8, 10 • Dosyalar: app.py (güvenlik fonksiyonları &amp; algoritmalar), tests/test_portal.py</div>
+  </div>
+
+  <div class="box box-speech">
+    <h3>Akıcı Konuşma Metni (Özet Akış)</h3>
+    <p>
+      "Teşekkürler Berat. Ben Muhammed Sefa Şimşek; güvenlik mimarisi (OWASP), temel algoritmalar ve otomatik doğrulama/sızma testi
+      sorumlusuyum. (Slayt 7) Sistemimizin kalbinde 4 temel algoritma çalışıyor: <code>secrets.randbelow</code> + indeksli DB çakışma
+      kontrolüyle O(1) takip kodu üretimi, parametreli çoklu arama, bellek içi sabit pencereli (Fixed-Window) IP rate-limiting ve
+      dosyanın ilk baytlarını inceleyen Magic-Byte görsel doğrulama algoritması.
+    </p>
+    <p>
+      (Slayt 8) Güvenlik katmanımızı OWASP Top 10 ile birebir eşleştirdik: Parolalar <code>PBKDF2-SHA256</code> + 16 bayt salt ile
+      hashleniyor; tüm POST formları zamanlama saldırısına dayanıklı <code>hmac.compare_digest</code> CSRF tokenıyla korunuyor;
+      5 hatalı girişte IP 5 dakika kilitlenip HTTP <code>429</code> dönüyor; Nginx/Render arkasında gerçek istemci IP'si için
+      <code>ProxyFix</code> devrede; <code>personel</code> rolü Audit Logs'a girmeye çalışırsa HTTP <code>403</code> alıyor; saha
+      fotoğraflarında sahte <code>shell.php.jpg</code> dosyaları magic-byte kontrolünden geçemiyor ve CSV çıktılarında formül
+      enjeksiyonu <code>sanitize_csv_cell()</code> ile engelleniyor.
+    </p>
+    <p>
+      (Slayt 10) Bu önlemlerin tamamını sözde bırakmadık: <code>tests/test_portal.py</code> içinde gerçek veritabanına dokunmadan
+      izole geçici SQLite üzerinde çalışan <strong>21 otomatik test</strong> (6 birim, 7 entegrasyon, 8 OWASP sızma testi) yazdık ve
+      tamamı <strong>21/21 (%100 OK)</strong> geçti."
+    </p>
+  </div>
+
+  <div class="box box-handoff">
+    <strong>Geçiş Cümlesi (Ali Eren'e — Kapanış &amp; Canlı Demo):</strong> "Güvenlik mimarimiz ve 21/21 test sonuçlarımızın ardından
+    canlı yayın dağıtım mimarimiz ve canlı demo akışı için sözü tekrar takım liderimiz Ali Eren Kocaman'a bırakıyorum."
+  </div>
+
+  <div class="box avoid-break">
+    <h3>Hocanın Muhammed Sefa'ya Sorabileceği 5 Kritik Kod/Teori Sorusu ve Net Cevapları</h3>
+    <div class="qa-item"><span class="qa-q">S1: CSRF doğrulamasında neden <code>==</code> yerine <code>hmac.compare_digest()</code> kullandınız?</span><br><span class="qa-a">C: Normal <code>==</code> ilk farklı karakterde durduğu için milisaniye farklarından zamanlama saldırısı (timing attack) sızıntısı verebilir; <code>hmac.compare_digest()</code> sabit sürede karşılaştırma yapar.</span></div>
+    <div class="qa-item"><span class="qa-q">S2: Bir saldırgan <code>shell.php</code> dosyasının adını <code>shell.jpg</code> yaparsa sisteminiz bunu nasıl yakalar?</span><br><span class="qa-a">C: <code>detect_magic_image_type()</code> uzantıya güvenmez, dosyanın ilk baytlarını okur (JPEG <code>FF D8 FF</code>, PNG <code>89 50 4E 47</code>, WEBP <code>RIFF....WEBP</code>). <code>&lt;?php</code> baytları eşleşmediği için dosya reddedilir; bu <code>test_18</code> sızma testiyle kanıtlanmıştır.</span></div>
+    <div class="qa-item"><span class="qa-q">S3: Render veya Nginx arkasında <code>ProxyFix</code> olmasa ne bozulurdu?</span><br><span class="qa-a">C: Gunicorn'a tüm istekler reverse proxy IP'sinden gelmiş gibi görünürdü; bir kullanıcının 5 hatalı girişi tüm kullanıcıları kilitlerdi. <code>ProxyFix(x_for=1, x_proto=1, x_host=1)</code> güvenilen proxy başlığından gerçek istemci IP'sini <code>request.remote_addr</code>'a yazar.</span></div>
+    <div class="qa-item"><span class="qa-q">S4: CSV Injection nedir, <code>sanitize_csv_cell()</code> nasıl önler?</span><br><span class="qa-a">C: Vatandaş alanına <code>=HYPERLINK(...)</code> veya <code>=CMD|...</code> yazılırsa Excel açılışta bunu formül gibi çalıştırabilir. <code>= + - @ \t \r</code> ile başlayan değerlerin başına tek tırnak (<code>'</code>) ekleyerek düz metne çeviriyoruz.</span></div>
+    <div class="qa-item"><span class="qa-q">S5: 21 otomatik testi çalıştırırken gerçek <code>belediye.db</code> bozulmuyor mu?</span><br><span class="qa-a">C: Hayır. <code>BasePortalTestCase.setUp()</code> her test öncesi <code>tempfile.TemporaryDirectory()</code> ile izole geçici SQLite veritabanı ve geçici upload klasörü açar, <code>tearDown()</code>'da tamamen temizler.</span></div>
+  </div>
+</div>
+</body>
+</html>

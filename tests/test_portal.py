@@ -1,6 +1,6 @@
 """
 Batman Belediyesi Yalın Kurumsal Web Portalı — Kapsamlı Otomatik Test ve Sızma Testi Paketi
-Sorumlu: Muhammed Sefa Şimşek (Doğrulama & Test) & Ali Eren Kocaman (Güvenlik Mimarisi)
+Sorumlu: Muhammed Sefa Şimşek (Güvenlik Mimarisi [OWASP], Algoritmalar ve Otomatik Doğrulama/Sızma Testi Sorumlusu)
 
 Çalıştırma komutu:
     python -m unittest discover -s tests -v
