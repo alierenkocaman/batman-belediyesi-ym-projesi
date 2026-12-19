@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Talep / Şikayet Oluştur — T.C. Batman Belediyesi{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1 class="page-title">Vatandaş Talep ve Şikayet Başvurusu</h1>
+</div>
+<p class="page-intro">
+  Üyelik veya giriş yapmanıza gerek olmadan mahalle ve konu seçerek talebinizi iletebilirsiniz.
+  Başvuru sonunda size özel benzersiz takip kodu üretilecektir.
+</p>
+
+{% if created_code %}
+  <div class="tracking-highlight">
+    <p><strong>Başvurunuz Kayıt Altına Alındı!</strong></p>
+    <div id="generated-tracking-code" class="tracking-code-display">{{ created_code }}</div>
+    <p>Bu kodu kullanarak başvurunuzun durumunu ve belediye yanıtını her an sorgulayabilirsiniz.</p>
+    <div class="mt-md">
+      <button type="button" class="btn btn-secondary btn-sm" data-copy-target="generated-tracking-code">Kodu Kopyala</button>
+      <a href="{{ url_for('track_request', kod=created_code) }}" class="btn btn-primary btn-sm">Başvuruyu Şimdi Sorgula</a>
+    </div>
+  </div>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="{{ url_for('create_request') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="citizen_name">Adınız ve Soyadınız *</label>
+        <input
+          type="text"
+          id="citizen_name"
+          name="citizen_name"
+          value="{{ form_data.citizen_name }}"
+          placeholder="Örn: Ahmet Yıldız"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="citizen_phone">İletişim Telefonu *</label>
+        <input
+          type="tel"
+          id="citizen_phone"
+          name="citizen_phone"
+          value="{{ form_data.citizen_phone }}"
+          placeholder="Örn: 0532 000 00 00"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="neighborhood">Mahalle Seçiniz *</label>
+        <select id="neighborhood" name="neighborhood" required>
+          <option value="">-- Mahalle Seçiniz --</option>
+          {% for n in neighborhoods %}
+            <option value="{{ n }}" {% if form_data.neighborhood == n %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Talep Kategorisi *</label>
+        <select id="category" name="category" required>
+          <option value="">-- Kategori Seçiniz --</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if form_data.category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="subject">Başvuru Konusu *</label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          value="{{ form_data.subject }}"
+          placeholder="Örn: Sokak aydınlatma direği arızası"
+          required
+        >
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="description">Detaylı Açıklama ve Adres Tarifi *</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          placeholder="Lütfen sokak adı, bina/park yakınlığı ve sorunun detayını yazınız..."
+          required
+        >{{ form_data.description }}</textarea>
+      </div>
+
+      <div class="form-group form-group-full">
+        <label for="photo">Saha Fotoğrafı Ekle (Opsiyonel — Maks. 2 MB)</label>
+        <input
+          type="file"
+          id="photo"
+          name="photo"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        >
+        <p class="field-hint">
+          Yalnızca gerçek <strong>.jpg, .jpeg, .png, .webp</strong> görselleri kabul edilir. Dosyalar yükleme sırasında içerik (magic-byte) ve boyut güvenlik kontrolünden geçirilir.
+        </p>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Başvuruyu Gönder ve Takip Kodu Al</button>
+  </form>
+</div>
+{% endblock %}

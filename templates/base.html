@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}T.C. Batman Belediyesi — Yalın Kurumsal Web Portalı{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Zorunlu Akademik Uyarı Bandı (Canlı Yayın Güvenliği) -->
+  <div class="academic-disclaimer-bar" role="note" aria-label="Akademik Proje Uyarısı">
+    <div class="container">
+      <strong>AKADEMİK DÖNEM PROJESİ DEMOSU:</strong> Bu web sitesi resmi Batman Belediyesi platformu DEĞİLDİR. Batman Üniversitesi Bilgisayar Mühendisliği Yazılım Mühendisliği dersi kapsamında geliştirilmiş eğitim amaçlı prototiptir.
+    </div>
+  </div>
+
+  <!-- Resmi Kurumsal Üst Bilgi Şeridi -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>T.C. Batman Belediyesi • Beyaz Masa: 153 • E-Belediye Hizmet Portalı</span>
+      <span>Batman Üniversitesi Bilgisayar Mühendisliği — Yazılım Mühendisliği Prototipi</span>
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık ve Ana Gezinme Menüsü -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <!-- Harici görsel bağımlılığı olmayan kurumsal inline SVG arma -->
+        <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#163b5e" stroke="#c99e32" stroke-width="3"></circle>
+          <path d="M18 44 L18 26 L32 16 L46 26 L46 44 Z" fill="none" stroke="#ffffff" stroke-width="2.5"></path>
+          <rect x="27" y="31" width="10" height="13" fill="#c99e32"></rect>
+          <circle cx="32" cy="23" r="2.5" fill="#c99e32"></circle>
+        </svg>
+        <div>
+          <span class="brand-title">T.C. BATMAN BELEDİYESİ</span>
+          <span class="brand-subtitle">Yalın Kurumsal Web Portalı ve Vatandaş Talep Sistemi</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Menü">
+        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Ana Sayfa</a>
+        <a class="nav-link {% if request.endpoint == 'announcements' %}active{% endif %}" href="{{ url_for('announcements') }}">Duyurular &amp; İhaleler</a>
+        <a class="nav-link {% if request.endpoint == 'create_request' %}active{% endif %}" href="{{ url_for('create_request') }}">Talep Oluştur</a>
+        <a class="nav-link {% if request.endpoint == 'track_request' %}active{% endif %}" href="{{ url_for('track_request') }}">Talep Sorgula</a>
+
+        {% if session.get('user_id') %}
+          <a class="nav-link nav-link-accent" href="{{ url_for('panel') }}">Yönetim Paneli</a>
+          <form class="logout-form" method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-nav-logout">Çıkış ({{ session.get('username') }})</button>
+          </form>
+        {% else %}
+          <a class="nav-link {% if request.endpoint == 'login' %}active{% endif %}" href="{{ url_for('login') }}">Personel Girişi</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="main-content">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Kurumsal Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 T.C. Batman Belediyesi — Yalın Kurumsal Web Portalı (Final Sürümü — Eğitim Amaçlı Prototip)</span>
+      <span>Geliştirme Ekibi: Ali Eren Kocaman, Elif İşcan, Berat Şahinalp, Muhammed Sefa Şimşek</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

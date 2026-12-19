@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Jüri Soru-Cevap Savunma Kartı — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9pt;
+      line-height: 1.42;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 180mm; margin: 0 auto; }
+    .page-break { page-break-before: always; break-before: page; }
+    .header {
+      background-color: #0f2a44;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-bottom: 3px solid #c99e32;
+      margin-bottom: 11px;
+      border-radius: 4px;
+    }
+    .header h1 { font-size: 12pt; margin: 0; }
+    .header p { font-size: 8.3pt; margin: 3px 0 0 0; color: #e2e8f0; }
+    .qa-card {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4e89;
+      border-radius: 4px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .qa-card.qa-new {
+      border-left-color: #c99e32;
+      background-color: #fffdf7;
+    }
+    .q-title {
+      font-weight: 700;
+      color: #0f2a44;
+      margin-bottom: 4px;
+      font-size: 9.3pt;
+    }
+    .new-tag {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 7.4pt;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .a-text {
+      margin: 0;
+      color: #1e293b;
+    }
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.2pt;
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- SAYFA 1 -->
+  <div class="header">
+    <h1>BATMAN BELEDİYESİ PORTALI — FİNAL JÜRİ SAVUNMA KARTI (1/3)</h1>
+    <p>Final Sunumu Hızlı Tekrar • 15 Kritik Teknik, Güvenlik ve Canlı Yayın Sorusu (Dr. Hafzullah İŞ &amp; Araş. Gör. Mine Onat • Aralık 2026)</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz?</div>
+    <p class="a-text">
+      Proje kapsamında amacımız gereksiz soyutlamalar arkasına saklanmadan tüm mimariyi ve güvenliği satır bazında açıklayabilmektir.
+      Flask + Python dahili <code>sqlite3</code> + saf CSS3 sayesinde kurulum yerel ortamda sıfır konfigürasyonla 10 saniyede tamamlanır,
+      harici CDN kesintilerinden etkilenmez ve sistemin her katmanı (SQL sorgusu, CSRF, rate-limit, magic-byte dosya kontrolü) doğrudan
+      kendi yazdığımız kodla denetlenir.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz?</div>
+    <p class="a-text">
+      Hiçbir SQL sorgusunda string birleştirme (f-string veya <code>+</code>) kullanmadık. <code>app.py</code> içindeki
+      <code>/duyurular</code> arama sorgusunda, <code>/talep-sorgula</code> sorgusunda ve tüm <code>INSERT/UPDATE/SELECT</code> işlemlerinde
+      SQLite yer tutucusu (<code>?</code>) ile parametreli sorgu kullandık; kategori ve mahalle alanlarını sunucu tarafında beyaz liste ile
+      doğruladık. Ayrıca <code>tests/test_portal.py</code> içinde <code>' OR 1=1 --</code> sızma testiyle doğrulandı.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var?</div>
+    <p class="a-text">
+      XSS için Jinja2 şablon motorunun varsayılan auto-escaping özelliği ve <code>app.py</code> içindeki <code>apply_security_headers()</code>
+      fonksiyonundaki katı <code>Content-Security-Policy</code> (<code>script-src 'self'</code>, <code>img-src 'self' data:</code>) başlığı
+      aktif çalışır. CSRF için her oturumda <code>generate_csrf_token()</code> ile 32 baytlık rastgele token üretilir ve her POST işleminde
+      <code>validate_csrf()</code> içinde zamanlama saldırısına dayanıklı <code>hmac.compare_digest()</code> ile doğrulanır; tokensız istekler
+      HTTP <code>403</code> ile reddedilir.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor?</div>
+    <p class="a-text">
+      Parolalar kesinlikle düz metin veya zayıf MD5/SHA1 ile tutulmuyor. <code>database.py</code> içinde
+      <code>generate_password_hash(..., method="pbkdf2:sha256", salt_length=16)</code> ile her kullanıcıya özel 16 baytlık rastgele tuz (salt)
+      eklenerek hashleniyor; girişte <code>app.py</code> içindeki <code>check_password_hash()</code> fonksiyonuyla doğrulanıyor.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız?</div>
+    <p class="a-text">
+      <code>app.py</code> dosyasında sabit pencereli (Fixed-Window) IP bazlı rate-limiting algoritması (<code>is_ip_blocked</code> ve
+      <code>record_failed_login</code>) geliştirdik. Aynı IP adresinden 300 saniye içinde 5 hatalı giriş yapılırsa IP 5 dakika kilitlenir,
+      sistem HTTP <code>429 Too Many Requests</code> döndürür ve olayı <code>audit_logs</code> tablosuna <code>RATE_LIMIT_BLOCK</code> olarak yazar.
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SAYFA 2 -->
+  <div class="header">
+    <h1>BATMAN BELEDİYESİ PORTALI — FİNAL JÜRİ SAVUNMA KARTI (2/3)</h1>
+    <p>RBAC, Algoritmalar, Proje Yönetimi, Bütçe Hesabı ve İkinci Yarı Modülleri</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız?</div>
+    <p class="a-text">
+      Sistemde <code>admin</code> ve <code>personel</code> olmak üzere iki rol vardır ve <code>@login_required</code> ile
+      <code>@admin_required</code> dekoratörleriyle korunur. Her iki rol de talep yanıtlayıp istatistikleri görebilir, CSV dışa aktarabilir ve
+      duyuru ekleyebilir; ancak <code>/panel?sekme=denetim</code> üzerindeki Güvenlik Denetim Kayıtları (<code>audit_logs</code>) yalnızca
+      <code>admin</code> rolüne açıktır; <code>personel</code> doğrudan URL yazsa dahi sunucu HTTP <code>403 Forbidden</code> döndürür.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor?</div>
+    <p class="a-text">
+      <code>app.py</code> içindeki <code>generate_unique_tracking_code()</code> fonksiyonu kriptografik olarak güvenli
+      <code>secrets.randbelow(9000) + 1000</code> ile <code>BTM-2026-XXXX</code> formatında kod üretir ve veritabanındaki
+      indeksli <code>tracking_code</code> (<code>UNIQUE</code>) sütununda sorgulama yapar; çakışma olursa döngü yeni kod üretir,
+      25 deneme dolarsa 6 haneli yedek koda geçer.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz?</div>
+    <p class="a-text">
+      Kamu projelerinde veri güvenliği ve gereksinimlerin (SRS) baştan net olması gerekir; öte yandan dönem projesi iki teslime
+      bölündüğü için ilk yarıda çalışan çekirdek prototipi, ikinci yarıda ise saha fotoğrafı, grafikler, CSV, otomatik testler ve canlı
+      yayın altyapısını artımlı sprintlerle eklemek en verimli yöntem olmuştur.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız?</div>
+    <p class="a-text">
+      14 haftalık dönemde 4 ekip üyesinin haftalık ortalama 10 saat çalışmasıyla toplam 560 adam-saat (yaklaşık 3,5 adam-ay) iş gücü
+      hesapladık. Açık kaynak yığın (Python, Flask, SQLite, Gunicorn, Nginx) sayesinde yazılım lisans maliyeti 0 TL; geliştirme emeği
+      (123.200 TL), donanım amortismanı (7.200 TL) ve test/dokümantasyon giderleriyle (1.600 TL) toplam 132.000 TL bütçe belirlendi.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönettiniz?</div>
+    <p class="a-text">
+      Haftada iki kez kısa senkronizasyon toplantısı yapıp kritik mimari kararları yazılı tutanaklara (Toplantı #1, #2, #3) bağladık.
+      Teknik anlaşmazlıklarda performans, güvenlik ve sadelik kriterleriyle Takım Lideri hakemlik etti; 48 saati aşan gecikmelerde
+      çapraz modül desteği uygulandı.
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SAYFA 3 -->
+  <div class="header">
+    <h1>BATMAN BELEDİYESİ PORTALI — FİNAL JÜRİ SAVUNMA KARTI (3/3)</h1>
+    <p>Veritabanı Migrasyonu, 2. Yarı Çıktıları ve Yeni Final Güvenlik / Canlı Yayın Soruları (11–15)</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">11. Veritabanı yoksa veya eski sürümden güncelleniyorsa sistem nasıl ayağa kalkıyor?</div>
+    <p class="a-text">
+      <code>app.py</code> başlarken <code>init_db()</code> fonksiyonunu otomatik çağırır. <code>belediye.db</code> yoksa tüm tabloları ve
+      gerçekçi Batman demo kayıtlarını oluşturur; mevcut ilk yarı veritabanı varsa <code>PRAGMA table_info(requests)</code> ile kontrol edip
+      veri kaybı olmadan <code>ALTER TABLE requests ADD COLUMN photo_filename</code> migrasyonunu otomatik uygular. Ayrıca
+      <code>scripts/backup_db.py</code> çevrimiçi <code>sqlite3.Connection.backup()</code> ile son 7 yedeği tutar.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">12. İlk yarıda söz verdiğiniz ikinci yarı modüllerinin tamamı hayata geçirildi mi?</div>
+    <p class="a-text">
+      Evet, %100 tamamlandı: (1) FR-12 güvenli saha fotoğrafı yükleme ve talep/panel ekranında gösterim, (2) SQLite <code>GROUP BY</code> ile
+      harici JS kütüphanesi olmadan saf inline SVG mahalle/kategori yoğunluk grafikleri, (3) UTF-8 BOM'lu ve CSV Injection korumalı dışa aktarım +
+      yazdırılabilir başvuru özeti, (4) kapsamlı <code>unittest</code> + sızma testi paketi, (5) <code>backup_db.py</code> yedekleme betiği ve
+      (6) Gunicorn + Systemd + Nginx canlı yayın paketi ile akademik uyarı bandı ve <code>robots.txt</code> koruması.
+    </p>
+  </div>
+
+  <div class="qa-card qa-new">
+    <div class="q-title">13. Dosya yüklemede yalnızca uzantı kontrolü neden yetmez? Magic-byte doğrulamasını nasıl yaptınız? <span class="new-tag">FİNAL YENİ</span></div>
+    <p class="a-text">
+      Bir saldırgan <code>shell.php</code> dosyasının adını <code>shell.jpg</code> yaparak basit uzantı kontrolünü aşabilir. Bu nedenle
+      <code>app.py</code> içindeki <code>validate_and_save_photo()</code> fonksiyonu üç aşamalı savunma uygular: (1) 2 MB
+      (<code>MAX_CONTENT_LENGTH</code>) boyut sınırı ve <code>.jpg/.jpeg/.png/.webp</code> uzantı beyaz listesi, (2) dosya içeriğinin ilk
+      baytlarından (JPEG: <code>FF D8 FF</code>, PNG: <code>89 50 4E 47</code>, WEBP: <code>RIFF....WEBP</code>) gerçek görsel imzası doğrulaması
+      (<code>detect_magic_image_type</code>), (3) orijinal dosya adını tamamen yok edip <code>secrets.token_hex(12)</code> + güvenli uzantı ile
+      yeniden adlandırma. Sahte <code>shell.php.jpg</code> denemesi otomatik sızma testimizde reddedilmektedir.
+    </p>
+  </div>
+
+  <div class="qa-card qa-new">
+    <div class="q-title">14. CSV Injection (Formül Enjeksiyonu) nedir ve dışa aktarımda nasıl önlediniz? <span class="new-tag">FİNAL YENİ</span></div>
+    <p class="a-text">
+      Kötü niyetli bir vatandaş adını veya talep konusunu <code>=CMD|' /C calc'!A0</code> veya <code>=HYPERLINK(...)</code> şeklinde girerse,
+      belediye personeli CSV raporunu Microsoft Excel'de açtığında Excel bu metni formül sanıp çalıştırabilir. <code>app.py</code> içindeki
+      <code>sanitize_csv_cell()</code> fonksiyonu <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code> veya
+      <code>\r</code> ile başlayan her hücrenin başına güvenli tek tırnak (<code>'</code>) ekleyerek formül çalışmasını engeller; ayrıca
+      UTF-8 BOM (<code>\ufeff</code>) ile Türkçe karakterleri korur ve işlemi <code>audit_logs</code> tablosuna <code>CSV_EXPORT</code> olarak kaydeder.
+    </p>
+  </div>
+
+  <div class="qa-card qa-new">
+    <div class="q-title">15. Nginx arkasında canlı yayına alınca rate-limiter neden bozulabilir ve ProxyFix bunu nasıl çözer? <span class="new-tag">FİNAL YENİ</span></div>
+    <p class="a-text">
+      Nginx reverse proxy arkasında çalışan Gunicorn uygulamasına gelen tüm TCP bağlantıları <code>127.0.0.1</code> üzerinden ulaşır.
+      Önlem alınmazsa rate-limiter tüm vatandaşları tek IP (<code>127.0.0.1</code>) sanıp bir kişinin hatasında tüm belediye personelini
+      kilitleyebilir; öte yandan ham <code>X-Forwarded-For</code> başlığına körü körüne güvenmek de IP sahteciliğine yol açar. Canlı ortamda
+      <code>BEHIND_PROXY=1</code> tanımlandığında <code>werkzeug.middleware.proxy_fix.ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)</code>
+      devreye girer ve yalnızca güvenilen Nginx proxy'sinin eklediği son gerçek istemci IP'sini <code>request.remote_addr</code> alanına aktarır;
+      böylece rate-limiter ve <code>audit_logs</code> gerçek istemci IP'siyle güvenle çalışır.
+    </p>
+  </div>
+</div>
+</body>
+</html>

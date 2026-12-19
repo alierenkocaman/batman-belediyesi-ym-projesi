@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>2. Dönem İş Akışı Raporu (Final) — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.8pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 174mm; margin: 0 auto; }
+    .header-box {
+      border-bottom: 3px solid #0f2a44;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header-box h1 { font-size: 13.5pt; color: #0f2a44; margin: 4px 0 0 0; }
+    .meta-table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 8.9pt;
+    }
+    .meta-table td, .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    .meta-table td.lbl, .data-table th {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 10.8pt;
+      color: #1d4e89;
+      border-left: 4px solid #c99e32;
+      padding-left: 8px;
+      margin: 12px 0 6px 0;
+    }
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .sign-box {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: center;
+      min-height: 74px;
+      font-size: 8.4pt;
+    }
+    .sign-line {
+      margin-top: 28px;
+      border-top: 1px dashed #64748b;
+      padding-top: 4px;
+      color: #475569;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 8.2pt;
+      display: inline-block;
+    }
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.3pt;
+    }
+    ul { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-box">
+    <div>
+      <div style="font-size: 8.8pt; color: #475569; font-weight: 600;">T.C. BATMAN ÜNİVERSİTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
+      <h1>2. DÖNEM İŞ AKIŞI RAPORU (30 KASIM – 19 ARALIK 2026 FİNAL TESLİMİ)</h1>
+    </div>
+    <div style="font-size: 8.6pt; text-align: right; color: #334155;">
+      <strong>Rapor No:</strong> İAR-02 (FİNAL)<br>
+      <strong>Tarih:</strong> 19 Aralık 2026
+    </div>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td class="lbl" style="width: 130px;">Proje Adı</td>
+      <td>Batman Belediyesi Yalın Kurumsal Web Portalı ve Vatandaş Talep Sistemi</td>
+      <td class="lbl" style="width: 115px;">Ders / Lab</td>
+      <td>Yazılım Mühendisliği</td>
+    </tr>
+    <tr>
+      <td class="lbl">Dönem Aralığı</td>
+      <td>30 Kasım 2026 – 19 Aralık 2026 (İkinci Yarı &amp; Canlı Yayın Hazırlığı)</td>
+      <td class="lbl">Öğretim Üyesi</td>
+      <td>Dr. Hafzullah İŞ / Araş. Gör. Mine Onat</td>
+    </tr>
+    <tr>
+      <td class="lbl">Canlı Demo / Local</td>
+      <td><code>https://belediye.alierenkocaman.tr</code> &nbsp;|&nbsp; <code>http://127.0.0.1:5000</code></td>
+      <td class="lbl">Genel İlerleme</td>
+      <td><span class="badge-ok">%100 TAMAMLANDI</span></td>
+    </tr>
+  </table>
+
+  <h2>1. Kişi Bazlı Tamamlanan Final Görevleri ve İlerleme Durumu</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 135px;">Ekip Üyesi</th>
+        <th style="width: 135px;">Sorumluluk Alanı</th>
+        <th>30 Kasım – 19 Aralık 2026 Tarihleri Arasında Tamamlanan Final Çıktıları</th>
+        <th style="width: 72px;">Final %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ali Eren Kocaman</strong></td>
+        <td>Takım Lideri, Backend, Güvenlik Mimarisi &amp; Canlı Dağıtım</td>
+        <td>FR-12 güvenli saha fotoğrafı yükleme (2 MB sınır, uzantı beyaz listesi, JPEG/PNG/WEBP magic-byte kontrolü, <code>secrets.token_hex(12)</code> adlandırma), CSV Injection korumalı <code>/panel/disa-aktar/csv</code> uç noktası, <code>/robots.txt</code>, <code>ProxyFix</code>, <code>FLASK_SECRET_KEY</code>, <code>SESSION_COOKIE_SECURE</code>, <code>wsgi.py</code>, <code>deploy/belediye-portal.service</code> ve <code>deploy/nginx-belediye.conf</code> canlı yayın altyapısı.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Elif İşcan</strong></td>
+        <td>Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama &amp; Final Sunumu</td>
+        <td>SRS FR-01..12 ve NFR-01..08 final kapanış doğrulaması, Kullanıcı Kabul Testi (UAT) onay matrisi, Final Araştırma &amp; Uygulama Raporu, 2. Dönem İş Akışı Raporu, Toplantı #3 Tutanağı, 12 slaytlık Final Sunumu ve 15 soruluk Final Jüri Savunma Kartı.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Berat Şahinalp</strong></td>
+        <td>Arayüz Tasarımı (Saf HTML5/CSS3/JS), İstatistik Görselleştirme &amp; UX</td>
+        <td>Tüm sayfalarda sabit amber renkli Akademik Uyarı Bandı ve <code>noindex, nofollow</code> meta etiketi, <code>/panel</code> içine harici CDN/JS kütüphanesi olmadan saf inline SVG mahalle ve kategori yoğunluk grafikleri, talep ve panelde fotoğraf önizleme kartları, <code>@media print</code> uyumlu "Başvuru Özetini Yazdır" deneyimi.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Muhammed Sefa Şimşek</strong></td>
+        <td>Veritabanı (SQLite), Algoritmalar, Otomatik Test Paketi &amp; Yedekleme</td>
+        <td>Mevcut <code>belediye.db</code> için veri kayıpsız <code>photo_filename</code> migrasyonu ve mahalle/kategori indeksleri, SQLite <code>GROUP BY</code> yoğunluk sorguları, izole geçici DB üzerinde çalışan 21 maddelik <code>tests/test_portal.py</code> (Birim + Entegrasyon + Sızma Testleri) ve son 7 yedeği koruyan <code>scripts/backup_db.py</code> çevrimiçi yedekleme betiği.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. İkinci Yarıda Karşılaşılan Teknik Zorluklar ve Mühendislik Çözümleri</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 36%;">Karşılaşılan Zorluk</th>
+        <th>Uygulanan Mühendislik Çözümü ve Doğrulama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nginx Reverse Proxy arkasında IP Rate-Limiter'ın herkesi <code>127.0.0.1</code> görmesi</strong></td>
+        <td><code>BEHIND_PROXY=1</code> ortam değişkeni aktifken <code>werkzeug.middleware.proxy_fix.ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)</code> eklendi; ham <code>X-Forwarded-For</code> başlığına doğrudan güvenilmeden gerçek istemci IP'sinin yalnızca güvenilen Nginx katmanından çözülmesi sağlandı.</td>
+      </tr>
+      <tr>
+        <td><strong>Sahte uzantılı zararlı dosyaların (örn. <code>shell.php.jpg</code>) yüklenme riski</strong></td>
+        <td>Yalnızca dosya uzantısına bakmak yerine dosyanın ilk baytlarından (JPEG <code>FF D8 FF</code>, PNG <code>89 50 4E 47</code>, WEBP <code>RIFF....WEBP</code>) magic-byte doğrulaması (<code>detect_magic_image_type</code>) yazıldı, 2 MB üst sınır uygulandı ve tüm geçerli dosyalar <code>secrets.token_hex(12)</code> ile yeniden adlandırıldı.</td>
+      </tr>
+      <tr>
+        <td><strong>Excel'de açılan CSV raporlarında Formül Enjeksiyonu (CSV Injection) ve Türkçe karakter bozulması</strong></td>
+        <td>Çıktı başına UTF-8 BOM (<code>\ufeff</code>) eklendi; <code>sanitize_csv_cell()</code> ile <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code> ile başlayan tüm hücrelerin önüne tek tırnak (<code>'</code>) konuldu ve her indirme <code>audit_logs</code> tablosuna <code>CSV_EXPORT</code> olarak kaydedildi.</td>
+      </tr>
+      <tr>
+        <td><strong>Katı CSP (<code>style-src 'self'</code>) altında grafik çizimi</strong></td>
+        <td>Harici grafik kütüphanesi veya inline <code>style</code> özniteliği yerine sunucu tarafında ölçeklenen saf inline SVG (<code>&lt;rect&gt;</code>, <code>&lt;text&gt;</code>) yatay çubuk grafikler geliştirilerek CSP politikası gevşetilmeden istatistik görselleştirme sağlandı.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Final Teslimi Öncesi Kapanış ve Doğrulama Özeti</h2>
+  <ul>
+    <li><strong>Veritabanı Geriye Dönük Uyumluluk:</strong> İlk yarıda oluşturulan <code>CIKTI_ALINACAKLAR/</code> arşivi korunmuş, mevcut <code>belediye.db</code> şeması <code>ALTER TABLE</code> kontrolüyle veri kaybı olmadan yükseltilmiştir.</li>
+    <li><strong>Otomatik Test ve Sızma Doğrulaması:</strong> <code>python -m unittest discover -s tests -v</code> komutu ile tüm birim, entegrasyon ve OWASP güvenlik testleri (SQLi, XSS, CSRF 403, Brute-Force 429, Magic-Byte, RBAC 403) %100 başarıyla geçmiştir.</li>
+    <li><strong>Yedekleme ve Canlı Yayın Hazırlığı:</strong> <code>python scripts/backup_db.py</code> ile <code>backups/</code> klasöründe çevrimiçi SQLite yedeği alınmış, Gunicorn + Systemd + Nginx yapılandırma şablonları <code>deploy/</code> altında paketlenmiştir.</li>
+  </ul>
+
+  <h2>4. Ekip Üyesi Final Onay ve Islak İmza Alanı</h2>
+  <div class="sign-grid">
+    <div class="sign-box">
+      <strong>Ali Eren Kocaman</strong><br>Takım Lideri &amp; Güvenlik
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Elif İşcan</strong><br>SRS, Raporlama &amp; Sunum
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Berat Şahinalp</strong><br>Arayüz, SVG Grafik &amp; UX
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Muhammed Sefa Şimşek</strong><br>DB, Test &amp; Yedekleme
+      <div class="sign-line">İmza</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

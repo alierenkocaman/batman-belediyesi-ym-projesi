@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Talep Durumu Sorgulama — T.C. Batman Belediyesi{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1 class="page-title">Başvuru ve Talep Durumu Sorgulama</h1>
+</div>
+<p class="page-intro">
+  Size verilen takip kodunu girerek başvurunuzun güncel aşamasını ve ilgili müdürlük yanıtını görüntüleyebilirsiniz.
+  (Örnek demo kodları: <code>BTM-2026-4821</code>, <code>BTM-2026-3190</code>, <code>BTM-2026-5504</code>)
+</p>
+
+<form method="post" action="{{ url_for('track_request') }}" class="filter-bar">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="filter-field">
+    <label for="tracking_code">Takip Kodu</label>
+    <input
+      type="text"
+      id="tracking_code"
+      name="tracking_code"
+      value="{{ tracking_code }}"
+      placeholder="Örn: BTM-2026-4821"
+      required
+    >
+  </div>
+  <div>
+    <button type="submit" class="btn btn-primary">Sorgula</button>
+  </div>
+</form>
+
+{% if searched %}
+  {% if req_item %}
+    <div class="card printable-summary">
+      <div class="print-only-header">
+        <strong>T.C. BATMAN BELEDİYESİ — VATANDAŞ BAŞVURU ÖZETİ (AKADEMİK PROTOTİP)</strong><br>
+        <span>Belge Takip Kodu: {{ req_item.tracking_code }} • Oluşturma: {{ req_item.created_at }}</span>
+      </div>
+
+      <div class="card-meta">
+        <span><strong>Takip Kodu:</strong> {{ req_item.tracking_code }}</span>
+        <span><strong>Son Güncelleme:</strong> {{ req_item.updated_at }}</span>
+      </div>
+      <h2 class="card-title">{{ req_item.subject }}</h2>
+      <p class="card-text">
+        <strong>Başvuru Sahibi:</strong> {{ req_item.citizen_name }} •
+        <strong>Mahalle:</strong> {{ req_item.neighborhood }} •
+        <strong>Kategori:</strong> {{ req_item.category }}
+      </p>
+      <p class="card-text"><strong>Başvuru Detayı:</strong> {{ req_item.description }}</p>
+
+      {% if req_item.photo_filename %}
+        <div class="request-photo-box">
+          <div class="request-photo-label"><strong>Eklenen Saha Fotoğrafı:</strong></div>
+          <a href="{{ url_for('static', filename='uploads/' + req_item.photo_filename) }}" target="_blank" rel="noopener noreferrer">
+            <img
+              src="{{ url_for('static', filename='uploads/' + req_item.photo_filename) }}"
+              alt="Başvuruya ait saha fotoğrafı ({{ req_item.tracking_code }})"
+              class="request-photo-img"
+            >
+          </a>
+        </div>
+      {% endif %}
+
+      <!-- Durum İlerleme Adımları -->
+      <div class="status-steps" aria-label="Talep Aşamaları">
+        <div class="status-step {% if req_item.status in ['Alındı', 'İnceleniyor', 'Çözüldü'] %}active{% endif %}">
+          1. Başvuru Alındı
+        </div>
+        <div class="status-step {% if req_item.status in ['İnceleniyor', 'Çözüldü'] %}active{% endif %}">
+          2. İnceleniyor
+        </div>
+        <div class="status-step {% if req_item.status == 'Çözüldü' %}active{% endif %}">
+          3. Çözüldü
+        </div>
+      </div>
+
+      <div class="response-box">
+        <strong>Güncel Durum:</strong>
+        {% if req_item.status == 'Alındı' %}
+          <span class="badge badge-status-alindi">Alındı</span>
+        {% elif req_item.status == 'İnceleniyor' %}
+          <span class="badge badge-status-inceleniyor">İnceleniyor</span>
+        {% else %}
+          <span class="badge badge-status-cozuldu">Çözüldü</span>
+        {% endif %}
+        <p class="mt-sm"><strong>Belediye Yanıtı:</strong> {{ req_item.response_note }}</p>
+        {% if req_item.updated_by %}
+          <p class="mt-sm"><strong>İşlem Yapan Birim/Personel:</strong> {{ req_item.updated_by }}</p>
+        {% endif %}
+      </div>
+
+      <div class="summary-actions no-print mt-md">
+        <button type="button" class="btn btn-secondary btn-sm" data-print-summary>Başvuru Özetini Yazdır</button>
+        <a href="{{ url_for('create_request') }}" class="btn btn-primary btn-sm">Yeni Başvuru Oluştur</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-warning">
+      <strong>{{ tracking_code }}</strong> koduna ait bir başvuru bulunamadı. Lütfen kodu kontrol edip tekrar deneyiniz.
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

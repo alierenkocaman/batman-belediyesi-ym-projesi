@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}Yönetim Paneli — T.C. Batman Belediyesi{% endblock %}
+
+{% block content %}
+<div class="panel-header-bar">
+  <div>
+    <h1 class="page-title">Kurumsal Yönetim Paneli</h1>
+    <p class="page-intro">
+      Aktif Kullanıcı: <strong>{{ session.get('full_name') }}</strong> ({{ session.get('department') }})
+      {% if session.get('role') == 'admin' %}
+        <span class="badge badge-role-admin">Sistem Yöneticisi (Admin)</span>
+      {% else %}
+        <span class="badge badge-role-personel">Belediye Personeli</span>
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+<!-- Panel Sekme Gezinmesi (RBAC: Audit Logs sadece admin rolüne gösterilir) -->
+<div class="tabs-nav">
+  <a class="tab-link {% if active_tab == 'talepler' %}active{% endif %}" href="{{ url_for('panel', sekme='talepler') }}">
+    Vatandaş Talepleri ({{ panel_summary.total }})
+  </a>
+  <a class="tab-link {% if active_tab == 'istatistikler' %}active{% endif %}" href="{{ url_for('panel', sekme='istatistikler') }}">
+    İstatistikler
+  </a>
+  <a class="tab-link {% if active_tab == 'duyurular' %}active{% endif %}" href="{{ url_for('panel', sekme='duyurular') }}">
+    Duyuru &amp; İhale Yayınla
+  </a>
+  {% if session.get('role') == 'admin' %}
+    <a class="tab-link {% if active_tab == 'denetim' %}active{% endif %}" href="{{ url_for('panel', sekme='denetim') }}">
+      Güvenlik Denetim Kayıtları (Audit Logs)
+    </a>
+  {% endif %}
+</div>
+
+{% if active_tab == 'talepler' %}
+  <form method="get" action="{{ url_for('panel') }}" class="filter-bar">
+    <input type="hidden" name="sekme" value="talepler">
+    <div class="filter-field">
+      <label for="durum">Talep Durumuna Göre Filtrele</label>
+      <select id="durum" name="durum">
+        <option value="">Tüm Durumlar</option>
+        {% for st in statuses %}
+          <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary">Filtrele</button>
+      <a href="{{ url_for('panel', sekme='talepler') }}" class="btn btn-secondary">Sıfırla</a>
+      <a href="{{ url_for('export_requests_csv') }}" class="btn btn-gold">CSV Dışa Aktar</a>
+    </div>
+  </form>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Takip Kodu</th>
+          <th>Vatandaş &amp; Mahalle</th>
+          <th>Kategori &amp; Konu</th>
+          <th>Mevcut Durum</th>
+          <th>Durum Güncelle ve Yanıt Ekle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in requests_list %}
+          <tr>
+            <td>
+              <strong>{{ req.tracking_code }}</strong><br>
+              <small>{{ req.created_at }}</small>
+            </td>
+            <td>
+              {{ req.citizen_name }}<br>
+              <small>{{ req.citizen_phone }}</small><br>
+              <small>{{ req.neighborhood }}</small>
+            </td>
+            <td>
+              <span class="badge badge-duyuru">{{ req.category }}</span><br>
+              <strong>{{ req.subject }}</strong><br>
+              <small>{{ req.description }}</small>
+              {% if req.photo_filename %}
+                <div class="panel-photo-wrap">
+                  <a href="{{ url_for('static', filename='uploads/' + req.photo_filename) }}" target="_blank" rel="noopener noreferrer">
+                    <img
+                      src="{{ url_for('static', filename='uploads/' + req.photo_filename) }}"
+                      alt="Saha fotoğrafı ({{ req.tracking_code }})"
+                      class="panel-photo-thumb"
+                    >
+                    <small class="photo-link-caption">Saha fotoğrafını büyüt</small>
+                  </a>
+                </div>
+              {% endif %}
+            </td>
+            <td>
+              {% if req.status == 'Alındı' %}
+                <span class="badge badge-status-alindi">Alındı</span>
+              {% elif req.status == 'İnceleniyor' %}
+                <span class="badge badge-status-inceleniyor">İnceleniyor</span>
+              {% else %}
+                <span class="badge badge-status-cozuldu">Çözüldü</span>
+              {% endif %}
+              <br><small>Güncelleyen: {{ req.updated_by or '-' }}</small>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('update_request', req_id=req.id) }}" class="inline-update-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <select name="status" aria-label="Yeni Durum">
+                  {% for st in statuses %}
+                    <option value="{{ st }}" {% if req.status == st %}selected{% endif %}>{{ st }}</option>
+                  {% endfor %}
+                </select>
+                <textarea name="response_note" rows="2" required placeholder="Vatandaşa verilecek resmi yanıt...">{{ req.response_note }}</textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Güncelle</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif active_tab == 'istatistikler' %}
+  <div class="panel-header-bar">
+    <p class="page-intro">
+      SQLite <code>GROUP BY</code> sorguları ile canlı üretilen mahalle/kategori yoğunluk ve çözüm oranı istatistikleri (harici grafik kütüphanesi olmadan saf inline SVG).
+    </p>
+    <a href="{{ url_for('export_requests_csv') }}" class="btn btn-gold btn-sm">Tüm Talepleri CSV İndir</a>
+  </div>
+
+  <section class="stats-grid stats-grid-4" aria-label="Özet İstatistikler">
+    <div class="stat-card">
+      <div class="stat-value">{{ panel_summary.total }}</div>
+      <div class="stat-label">Toplam Başvuru</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ panel_summary.solved }}</div>
+      <div class="stat-label">Çözüldü</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ panel_summary.in_progress }}</div>
+      <div class="stat-label">İnceleniyor</div>
+    </div>
+    <div class="stat-card stat-card-gold">
+      <div class="stat-value">%{{ panel_summary.resolution_rate }}</div>
+      <div class="stat-label">Genel Çözüm Oranı</div>
+    </div>
+  </section>
+
+  <div class="charts-grid">
+    <!-- Mahalle Bazlı Yoğunluk Grafiği (Saf Inline SVG) -->
+    <div class="card chart-card">
+      <h2 class="card-title">Mahallelere Göre Talep Yoğunluğu</h2>
+      {% if neighborhood_stats %}
+        {% set n_height = 30 + (neighborhood_stats|length * 36) %}
+        <svg class="svg-chart" viewBox="0 0 600 {{ n_height }}" role="img" aria-label="Mahallelere göre talep dağılımı grafiği">
+          {% for item in neighborhood_stats %}
+            {% set y_pos = 14 + (loop.index0 * 36) %}
+            <text x="4" y="{{ y_pos + 16 }}" font-size="12" fill="#1e293b" font-weight="600">{{ item.label }}</text>
+            <rect x="190" y="{{ y_pos + 2 }}" width="340" height="20" rx="4" fill="#e2e8f0"></rect>
+            <rect x="190" y="{{ y_pos + 2 }}" width="{{ item.bar_width }}" height="20" rx="4" fill="#1d4e89"></rect>
+            <text x="540" y="{{ y_pos + 16 }}" font-size="12" fill="#0f2a44" font-weight="700">{{ item.total }} ({{ item.solved }} ç.)</text>
+          {% endfor %}
+        </svg>
+      {% else %}
+        <p class="card-text">Henüz talep kaydı bulunmamaktadır.</p>
+      {% endif %}
+    </div>
+
+    <!-- Kategori Bazlı Yoğunluk Grafiği (Saf Inline SVG) -->
+    <div class="card chart-card">
+      <h2 class="card-title">Kategorilere Göre Talep Dağılımı</h2>
+      {% if category_stats %}
+        {% set c_height = 30 + (category_stats|length * 36) %}
+        <svg class="svg-chart" viewBox="0 0 600 {{ c_height }}" role="img" aria-label="Kategorilere göre talep dağılımı grafiği">
+          {% for item in category_stats %}
+            {% set y_pos = 14 + (loop.index0 * 36) %}
+            <text x="4" y="{{ y_pos + 16 }}" font-size="12" fill="#1e293b" font-weight="600">{{ item.label }}</text>
+            <rect x="160" y="{{ y_pos + 2 }}" width="340" height="20" rx="4" fill="#e2e8f0"></rect>
+            <rect x="160" y="{{ y_pos + 2 }}" width="{{ item.bar_width }}" height="20" rx="4" fill="#0f2a44"></rect>
+            <text x="510" y="{{ y_pos + 16 }}" font-size="12" fill="#0f2a44" font-weight="700">{{ item.total }} ({{ item.solved }} ç.)</text>
+          {% endfor %}
+        </svg>
+      {% else %}
+        <p class="card-text">Henüz kategori kaydı bulunmamaktadır.</p>
+      {% endif %}
+    </div>
+  </div>
+
+{% elif active_tab == 'duyurular' %}
+  <div class="card mb-md">
+    <h2 class="card-title">Yeni Kurumsal Duyuru / İhale Yayınla</h2>
+    <form method="post" action="{{ url_for('add_announcement') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="title">Yayın Başlığı *</label>
+          <input type="text" id="title" name="title" placeholder="Örn: Tilmerç Parkı Bakım İhalesi" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Kategori *</label>
+          <select id="category" name="category" required>
+            {% for cat in announcement_categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group form-group-full">
+          <label for="summary">Kısa Özet *</label>
+          <input type="text" id="summary" name="summary" placeholder="Ana sayfada görünecek 1-2 cümlelik özet" required>
+        </div>
+        <div class="form-group form-group-full">
+          <label for="content">Detaylı İçerik *</label>
+          <textarea id="content" name="content" rows="4" placeholder="Duyuru veya ihale şartname detayları..." required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Yayınla</button>
+    </form>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tarih</th>
+          <th>Kategori</th>
+          <th>Başlık</th>
+          <th>Yayınlayan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ann in announcements_list %}
+          <tr>
+            <td>{{ ann.created_at }}</td>
+            <td>{{ ann.category }}</td>
+            <td><strong>{{ ann.title }}</strong><br><small>{{ ann.summary }}</small></td>
+            <td>{{ ann.published_by }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif active_tab == 'denetim' and session.get('role') == 'admin' %}
+  <div class="alert alert-info">
+    <strong>RBAC Güvenlik Politikası:</strong> Bu bölüm yalnızca <code>admin</code> rolüne sahip sistem yöneticileri
+    tarafından görüntülenebilir. Tüm giriş denemeleri, rate-limit engellemeleri ve veri değişiklikleri kayıt altındadır.
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Zaman Damgası</th>
+          <th>Kullanıcı</th>
+          <th>Rol</th>
+          <th>İşlem Türü</th>
+          <th>Hedef</th>
+          <th>IP Adresi</th>
+          <th>Detay</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in audit_logs %}
+          <tr>
+            <td>{{ log.created_at }}</td>
+            <td><strong>{{ log.actor_username }}</strong></td>
+            <td>{{ log.actor_role }}</td>
+            <td><code>{{ log.action_type }}</code></td>
+            <td>{{ log.target_ref }}</td>
+            <td>{{ log.ip_address }}</td>
+            <td>{{ log.details }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

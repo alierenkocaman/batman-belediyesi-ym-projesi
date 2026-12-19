@@ -1,0 +1,25 @@
+[Unit]
+Description=Batman Belediyesi Yalin Kurumsal Web Portali (Gunicorn WSGI)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/batman-belediyesi-ym-projesi
+Environment="PATH=/opt/batman-belediyesi-ym-projesi/venv/bin"
+Environment="BEHIND_PROXY=1"
+Environment="SESSION_COOKIE_SECURE=1"
+Environment="FLASK_SECRET_KEY=BURAYA_EN_AZ_64_KARAKTERLIK_RASTGELE_HEX_ANAHTAR_YAZIN"
+ExecStart=/opt/batman-belediyesi-ym-projesi/venv/bin/gunicorn -w 2 -b 127.0.0.1:5050 --access-logfile - --error-logfile - wsgi:app
+Restart=always
+RestartSec=3
+
+# Sistem seviyesi güvenlik sertleştirme (Systemd Hardening)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/batman-belediyesi-ym-projesi
+
+[Install]
+WantedBy=multi-user.target

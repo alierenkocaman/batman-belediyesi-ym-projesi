@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>2 Haftalık İş Akışı Raporu — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 10pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 170mm; margin: 0 auto; }
+    .header-box {
+      border-bottom: 3px solid #0f2a44;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header-box h1 { font-size: 14pt; color: #0f2a44; margin: 4px 0 0 0; }
+    .meta-table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 9pt;
+    }
+    .meta-table td, .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    .meta-table td.lbl, .data-table th {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 11pt;
+      color: #1d4e89;
+      border-left: 4px solid #c99e32;
+      padding-left: 8px;
+      margin: 12px 0 6px 0;
+    }
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      page-break-inside: avoid;
+    }
+    .sign-box {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: center;
+      min-height: 70px;
+      font-size: 8.5pt;
+    }
+    .sign-line {
+      margin-top: 28px;
+      border-top: 1px dashed #64748b;
+      padding-top: 4px;
+      color: #475569;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 8.2pt;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-box">
+    <div>
+      <div style="font-size: 9pt; color: #475569; font-weight: 600;">T.C. BATMAN ÜNİVERSİTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
+      <h1>1. DÖNEM İŞ AKIŞI RAPORU (SON 2 HAFTA (16–29 KASIM) İLK YARI İLERLEME)</h1>
+    </div>
+    <div style="font-size: 8.8pt; text-align: right; color: #334155;">
+      <strong>Rapor No:</strong> İAR-01<br>
+      <strong>Tarih:</strong> 29 Kasım 2026
+    </div>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td class="lbl" style="width: 130px;">Proje Adı</td>
+      <td>Batman Belediyesi Yalın Kurumsal Web Portalı ve Vatandaş Talep Sistemi</td>
+      <td class="lbl" style="width: 115px;">Ders / Lab</td>
+      <td>Yazılım Mühendisliği</td>
+    </tr>
+    <tr>
+      <td class="lbl">Dönem Aralığı</td>
+      <td>16 Kasım 2026 – 29 Kasım 2026 (İlk Yarı Teslim)</td>
+      <td class="lbl">Öğretim Üyesi</td>
+      <td>Dr. Hafzullah İŞ / Araş. Gör. Mine Onat</td>
+    </tr>
+  </table>
+
+  <h2>1. Kişi Bazlı Tamamlanan Görevler ve İlerleme Durumu</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 135px;">Ekip Üyesi</th>
+        <th style="width: 130px;">Sorumluluk</th>
+        <th>Son 2 Haftada (16–29 Kasım) Tamamlanan Çıktılar</th>
+        <th style="width: 75px;">İlk Yarı %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ali Eren Kocaman</strong></td>
+        <td>Takım Lideri, Backend &amp; Güvenlik</td>
+        <td>Flask uygulama mimarisi (<code>app.py</code>), PBKDF2-SHA256 parola doğrulama, CSRF koruma, sabit pencereli IP rate-limiting, RBAC ve <code>audit_logs</code> mekanizması.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Elif İşcan</strong></td>
+        <td>Sistem Çözümleme (SRS) &amp; Raporlama</td>
+        <td>Mevcut belediye siteleri analizi, FR-01..12 ve NFR-01..08 dokümantasyonu, Use-Case &amp; İş Akışı diyagramları, maliyet/bütçe tablosu, rapor ve toplantı tutanakları.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Berat Şahinalp</strong></td>
+        <td>Arayüz (HTML/CSS/JS) &amp; UX</td>
+        <td>Harici CDN olmadan saf CSS3 kurumsal tasarım (<code>static/style.css</code>), 7 adet responsive Jinja2 şablonu ve kopyalama yardımcısı (<code>app.js</code>).</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+      <tr>
+        <td><strong>Muhammed Sefa Şimşek</strong></td>
+        <td>Veritabanı (SQLite), Algoritma &amp; Test</td>
+        <td>4 tablolu SQLite şeması (<code>database.py</code>), gerçekçi Batman demo verileri, benzersiz takip kodu üretim algoritması ve rota/güvenlik test senaryoları.</td>
+        <td><span class="badge-ok">%100</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Karşılaşılan Teknik / Koordinasyon Zorlukları ve Çözümleri</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Karşılaşılan Zorluk</th>
+        <th>Uygulanan Mühendislik Çözümü</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Laboratuvar bilgisayarlarında internet kısıtı nedeniyle harici CSS/ikon kütüphanelerinin çalışmama riski</td>
+        <td>Bootstrap/Tailwind yerine tek dosya saf CSS3 yazıldı; arma ve tüm rapor diyagramları çevrimdışı çalışan inline SVG olarak üretildi.</td>
+      </tr>
+      <tr>
+        <td>Harici Redis/veritabanı olmadan brute-force koruması gereksinimi</td>
+        <td><code>app.py</code> içinde bellek içi sabit pencereli (Fixed-Window) IP sayacı tasarlanarak 5 hatalı girişte 5 dakika engelleme sağlandı.</td>
+      </tr>
+      <tr>
+        <td>Kayıt olmadan yapılan vatandaş başvurularında takip kodu çakışması ihtimali</td>
+        <td><code>secrets.randbelow</code> ile üretilen <code>BTM-2026-XXXX</code> kodunun <code>requests</code> tablosunda <code>UNIQUE</code> kontrolü döngüyle doğrulandı.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Gelecek 2 Haftanın (İkinci Yarı Başlangıcı) Planı</h2>
+  <ul>
+    <li><strong>Ali Eren Kocaman:</strong> Dosya/fotoğraf yükleme uç noktası için güvenli MIME/uzantı kontrolü ve oturum zaman aşımı iyileştirmeleri.</li>
+    <li><strong>Elif İşcan:</strong> İkinci yarı SRS güncellemesi, Kullanıcı Kabul Testi (UAT) senaryo matrisi ve İş Akışı Raporu 2'nin hazırlanması.</li>
+    <li><strong>Berat Şahinalp:</strong> Mahalle bazlı talep yoğunluk grafiği görünümü ve yazdırma dostu başvuru özeti ekranının eklenmesi.</li>
+    <li><strong>Muhammed Sefa Şimşek:</strong> Otomatik <code>unittest</code> test paketinin yazılması, CSV/PDF dışa aktarım ve otomatik günlük SQLite yedekleme betiği.</li>
+  </ul>
+
+  <h2>4. Ekip Üyesi Onay ve İmza Alanı</h2>
+  <div class="sign-grid">
+    <div class="sign-box">
+      <strong>Ali Eren Kocaman</strong><br>Takım Lideri
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Elif İşcan</strong><br>SRS &amp; Raporlama
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Berat Şahinalp</strong><br>Arayüz &amp; UX
+      <div class="sign-line">İmza</div>
+    </div>
+    <div class="sign-box">
+      <strong>Muhammed Sefa Şimşek</strong><br>Veritabanı &amp; Test
+      <div class="sign-line">İmza</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

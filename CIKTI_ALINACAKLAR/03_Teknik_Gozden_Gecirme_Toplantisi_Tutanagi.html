@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Teknik Gözden Geçirme Toplantı Tutanakları — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.8pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 170mm; margin: 0 auto; }
+    .page-break { page-break-before: always; break-before: page; }
+    .title-bar {
+      border-bottom: 3px solid #0f2a44;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .title-bar h1 { font-size: 13.5pt; color: #0f2a44; margin: 4px 0 0 0; }
+    table.t-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 9pt;
+    }
+    table.t-table th, table.t-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.t-table th, td.lbl {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 10.8pt;
+      color: #1d4e89;
+      border-left: 4px solid #c99e32;
+      padding-left: 8px;
+      margin: 12px 0 6px 0;
+    }
+    .sign-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .sign-cell {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: center;
+      font-size: 8.5pt;
+      min-height: 64px;
+    }
+    .sign-line {
+      margin-top: 24px;
+      border-top: 1px dashed #64748b;
+      padding-top: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- TOPLANTI 1 -->
+  <section>
+    <div class="title-bar">
+      <div style="font-size: 8.8pt; color: #475569; font-weight: 600;">T.C. BATMAN ÜNİVERSİTESİ — YAZILIM MÜHENDİSLİĞİ DÖNEM PROJESİ</div>
+      <h1>TEKNİK GÖZDEN GEÇİRME TOPLANTISI TUTANAĞI — TOPLANTI #1</h1>
+    </div>
+
+    <table class="t-table">
+      <tr>
+        <td class="lbl" style="width: 130px;">Toplantı Tarihi</td>
+        <td>18 Kasım 2026, Saat: 14:00 – 15:10</td>
+        <td class="lbl" style="width: 110px;">Yer</td>
+        <td>Mühendislik Fak. Bilgisayar Lab-2</td>
+      </tr>
+      <tr>
+        <td class="lbl">Toplantı Konusu</td>
+        <td colspan="3">Proje Konusu Seçimi, Görev Paylaşımı, Yaşam Döngüsü Modeli ve SRS Onayı</td>
+      </tr>
+      <tr>
+        <td class="lbl">Katılımcılar</td>
+        <td colspan="3">Ali Eren Kocaman (Lider), Elif İşcan, Berat Şahinalp, Muhammed Sefa Şimşek (Tam Katılım)</td>
+      </tr>
+    </table>
+
+    <h2>Gündem ve Teknik Değerlendirmeler</h2>
+    <ol>
+      <li>Batman Belediyesi için geliştirilecek web portalının kapsamı ve teknoloji yığını tartışıldı. Ağır framework ve harici CDN yerine Python/Flask + SQLite3 + Saf HTML5/CSS3 yalın yığının seçilmesine karar verildi.</li>
+      <li>Elif İşcan tarafından hazırlanan Fonksiyonel (FR-01..12) ve Fonksiyonel Olmayan (NFR-01..08) gereksinimler gözden geçirildi.</li>
+      <li>İlk yarıda çalışır halde sunulacak temel modüller ve ikinci yarıya bırakılacak ek özellikler ayrıştırıldı.</li>
+    </ol>
+
+    <h2>Alınan Kararlar ve Eylem Maddeleri</h2>
+    <table class="t-table">
+      <thead>
+        <tr>
+          <th style="width: 65px;">Karar</th>
+          <th>Açıklama</th>
+          <th style="width: 135px;">Sorumlu</th>
+          <th style="width: 85px;">Hedef Tarih</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>K-01</strong></td><td>Artımlı/Yinelemeli + Çevik hibrit model ile 2 haftalık sprintler uygulanacak.</td><td>Tüm Ekip</td><td>18.11.2026</td></tr>
+        <tr><td><strong>K-02</strong></td><td>Vatandaş talepleri girişsiz olacak; takip kodu <code>BTM-2026-XXXX</code> formatında üretilecek.</td><td>M. Sefa Şimşek</td><td>22.11.2026</td></tr>
+        <tr><td><strong>K-03</strong></td><td>Kurumsal renk paleti koyu lacivert (<code>#0F2A44</code>), beyaz ve açık gri olarak sabitlendi.</td><td>Berat Şahinalp</td><td>23.11.2026</td></tr>
+        <tr><td><strong>K-04</strong></td><td>SRS dokümanı, bütçe/risk tabloları ve Gantt çizelgesi onaylanarak rapora alınacak.</td><td>Elif İşcan</td><td>25.11.2026</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sign-row">
+      <div class="sign-cell"><strong>Ali Eren Kocaman</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>Elif İşcan</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>Berat Şahinalp</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>M. Sefa Şimşek</strong><div class="sign-line">İmza</div></div>
+    </div>
+  </section>
+
+  <!-- TOPLANTI 2 -->
+  <section class="page-break">
+    <div class="title-bar">
+      <div style="font-size: 8.8pt; color: #475569; font-weight: 600;">T.C. BATMAN ÜNİVERSİTESİ — YAZILIM MÜHENDİSLİĞİ DÖNEM PROJESİ</div>
+      <h1>TEKNİK GÖZDEN GEÇİRME TOPLANTISI TUTANAĞI — TOPLANTI #2</h1>
+    </div>
+
+    <table class="t-table">
+      <tr>
+        <td class="lbl" style="width: 130px;">Toplantı Tarihi</td>
+        <td>27 Kasım 2026, Saat: 16:30 – 17:45</td>
+        <td class="lbl" style="width: 110px;">Yer</td>
+        <td>Batman Üniversitesi Kütüphane Çalışma Salonu</td>
+      </tr>
+      <tr>
+        <td class="lbl">Toplantı Konusu</td>
+        <td colspan="3">Veritabanı ER Şeması, Güvenlik Prosedürleri (OWASP) ve İlk Yarı Prototip Kod İncelemesi</td>
+      </tr>
+      <tr>
+        <td class="lbl">Katılımcılar</td>
+        <td colspan="3">Ali Eren Kocaman (Lider), Elif İşcan, Berat Şahinalp, Muhammed Sefa Şimşek (Tam Katılım)</td>
+      </tr>
+    </table>
+
+    <h2>Gündem ve Teknik Gözden Geçirme Bulguları</h2>
+    <ol>
+      <li><strong>Veritabanı İncelemesi:</strong> <code>users</code>, <code>announcements</code>, <code>requests</code> ve <code>audit_logs</code> tablolarının sütun tipleri, <code>CHECK</code> kısıtları ve indeksleri incelendi; tüm sorguların <code>?</code> parametreli olduğu doğrulandı.</li>
+      <li><strong>Güvenlik Kod İncelemesi:</strong> <code>app.py</code> içindeki CSRF token doğrulaması (<code>hmac.compare_digest</code>), sabit pencereli IP rate-limiting (5 deneme / 300 sn) ve RBAC (<code>@admin_required</code>) mekanizmaları test edildi.</li>
+      <li><strong>Arayüz &amp; Çıktı İncelemesi:</strong> İnternetsiz ortamda tüm sayfaların ve yazdırma raporlarındaki inline SVG diyagramların hatasız görüntülendiği onaylandı.</li>
+    </ol>
+
+    <h2>Alınan Kararlar ve Eylem Maddeleri</h2>
+    <table class="t-table">
+      <thead>
+        <tr>
+          <th style="width: 65px;">Karar</th>
+          <th>Açıklama</th>
+          <th style="width: 135px;">Sorumlu</th>
+          <th style="width: 85px;">Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>K-05</strong></td><td>Yönetim panelindeki Audit Logs sekmesi yalnızca <code>admin</code> rolüne açık bırakıldı.</td><td>Ali Eren Kocaman</td><td>Tamamlandı</td></tr>
+        <tr><td><strong>K-06</strong></td><td>Rota, talep oluşturma, rate-limit ve panel güncelleme doğrulama testleri tamamlanacak.</td><td>M. Sefa Şimşek</td><td>Tamamlandı</td></tr>
+        <tr><td><strong>K-07</strong></td><td>Tüm belgeler A4 yazdırılabilir HTML ve Word (.docx) olarak <code>CIKTI_ALINACAKLAR/</code> içine toplanacak.</td><td>Elif İşcan</td><td>Tamamlandı</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sign-row">
+      <div class="sign-cell"><strong>Ali Eren Kocaman</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>Elif İşcan</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>Berat Şahinalp</strong><div class="sign-line">İmza</div></div>
+      <div class="sign-cell"><strong>M. Sefa Şimşek</strong><div class="sign-line">İmza</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

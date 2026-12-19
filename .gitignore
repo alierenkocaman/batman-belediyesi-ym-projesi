@@ -1,0 +1,30 @@
+# Python önbellek ve sanal ortam dosyaları
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+
+# Çalışma anı veritabanı ve otomatik yedekler
+belediye.db
+belediye.db-journal
+belediye.db-wal
+belediye.db-shm
+backups/
+
+# Kullanıcı tarafından yüklenen saha fotoğrafları (klasör .gitkeep ile korunur)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Gizli anahtarlar ve yerel ortam değişkenleri
+.env
+.env.*
+.local_secret_key
+.secret_key
+
+# IDE ve işletim sistemi geçici dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

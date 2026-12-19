@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Teknik Gözden Geçirme Toplantı Tutanağı #3 (Final) — Batman Belediyesi Portalı</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.6pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 174mm; margin: 0 auto; }
+    .title-bar {
+      border-bottom: 3px solid #0f2a44;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .title-bar h1 { font-size: 13pt; color: #0f2a44; margin: 4px 0 0 0; }
+    table.t-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 8.9pt;
+    }
+    table.t-table th, table.t-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.t-table th, td.lbl {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 10.6pt;
+      color: #1d4e89;
+      border-left: 4px solid #c99e32;
+      padding-left: 8px;
+      margin: 12px 0 6px 0;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 8.1pt;
+      display: inline-block;
+    }
+    .decision-box {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0f2a44;
+      padding: 9px 12px;
+      margin: 10px 0 12px 0;
+      font-size: 9.2pt;
+    }
+    .sign-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .sign-cell {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: center;
+      font-size: 8.4pt;
+      min-height: 70px;
+    }
+    .sign-line {
+      margin-top: 26px;
+      border-top: 1px dashed #64748b;
+      padding-top: 4px;
+      color: #475569;
+    }
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.2pt;
+    }
+    ol { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 5px; }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title-bar">
+    <div>
+      <div style="font-size: 8.6pt; color: #475569; font-weight: 600;">T.C. BATMAN ÜNİVERSİTESİ — YAZILIM MÜHENDİSLİĞİ DÖNEM PROJESİ</div>
+      <h1>TEKNİK GÖZDEN GEÇİRME TOPLANTISI TUTANAĞI — TOPLANTI #3 (FİNAL)</h1>
+    </div>
+    <div style="font-size: 8.4pt; text-align: right; color: #334155;">
+      <strong>Tutanak No:</strong> TGGT-03<br>
+      <strong>Tarih:</strong> 18 Aralık 2026
+    </div>
+  </div>
+
+  <table class="t-table">
+    <tr>
+      <td class="lbl" style="width: 130px;">Toplantı Tarihi</td>
+      <td>18 Aralık 2026, Saat: 15:00 – 16:30</td>
+      <td class="lbl" style="width: 110px;">Yer</td>
+      <td>Mühendislik Fak. Bilgisayar Lab-2</td>
+    </tr>
+    <tr>
+      <td class="lbl">Toplantı Konusu</td>
+      <td colspan="3">Final Kod İnceleme (Code Review), Otomatik Sızma Testi Onayı, Yedekleme Doğrulaması ve Canlı Yayın (Production) Kararı</td>
+    </tr>
+    <tr>
+      <td class="lbl">Katılımcılar</td>
+      <td colspan="3">Ali Eren Kocaman (Takım Lideri), Elif İşcan, Berat Şahinalp, Muhammed Sefa Şimşek (Tam Katılım)</td>
+    </tr>
+  </table>
+
+  <h2>1. Gündem ve Final Teknik Gözden Geçirme Bulguları</h2>
+  <ol>
+    <li><strong>İkinci Yarı Modülleri Kod İncelemesi:</strong> <code>app.py</code>, <code>database.py</code>, <code>templates/*.html</code> ve <code>static/style.css</code> değişiklikleri ekipçe satır bazında incelendi. Mevcut ilk yarı veritabanına <code>PRAGMA table_info</code> + <code>ALTER TABLE</code> ile sorunsuz <code>photo_filename</code> migrasyonu yapıldığı, harici CDN/JS kütüphanesi eklenmediği doğrulandı.</li>
+    <li><strong>Dosya Yükleme ve CSV Güvenliği Denetimi:</strong> Saha fotoğrafı yüklemede 2 MB sınır (<code>MAX_CONTENT_LENGTH</code>), uzantı beyaz listesi, JPEG/PNG/WEBP magic-byte doğrulaması ve <code>secrets.token_hex(12)</code> adlandırması onaylandı. CSV dışa aktarımında UTF-8 BOM (<code>\ufeff</code>), CSV Injection sterilizasyonu (<code>= + - @ \t \r</code>) ve <code>CSV_EXPORT</code> audit kaydı doğrulandı.</li>
+    <li><strong>Otomatik Test ve Sızma Testi Onayı:</strong> Muhammed Sefa Şimşek tarafından hazırlanan <code>tests/test_portal.py</code> paketi (21 test: 6 birim, 7 entegrasyon, 8 güvenlik/sızma testi) çalıştırılarak <strong>21/21 (%100)</strong> başarı sonucu gözlemlendi. SQLi (<code>' OR 1=1 --</code>), XSS (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>), CSRF 403, 5 hatalı girişte 429, sahte <code>.php.jpg</code> reddi ve <code>personel</code> rolüne Audit Log 403 engeli onaylandı.</li>
+    <li><strong>Canlı Yayın ve Akademik Etik Kontrolleri:</strong> Tüm sayfalarda en üstte sabit amber uyarı bandı, <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> ve <code>/robots.txt</code> (<code>Disallow: /</code>) doğrulandı. <code>wsgi.py</code>, <code>BEHIND_PROXY=1</code> (<code>ProxyFix</code>), <code>SESSION_COOKIE_SECURE=1</code>, <code>deploy/belediye-portal.service</code> ve <code>deploy/nginx-belediye.conf</code> (<code>belediye.alierenkocaman.tr</code>) şablonları incelendi.</li>
+    <li><strong>Veritabanı Yedekleme ve Geri Yükleme Kontrolü:</strong> <code>scripts/backup_db.py</code> çalıştırılarak <code>sqlite3.Connection.backup()</code> ile tutarlı yedeğin <code>backups/</code> klasörüne alındığı ve 7 günlük rotasyon mantığının doğru çalıştığı teyit edildi.</li>
+  </ol>
+
+  <h2>2. Alınan Final Kararları ve Onay Durumu</h2>
+  <table class="t-table">
+    <thead>
+      <tr>
+        <th style="width: 65px;">Karar</th>
+        <th>Karar Açıklaması</th>
+        <th style="width: 135px;">Sorumlu</th>
+        <th style="width: 90px;">Durum</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>K-08</strong></td><td>FR-12 saha fotoğrafı yükleme (magic-byte + 2 MB), inline SVG istatistikler ve CSV Injection korumalı dışa aktarım final sürüme onaylandı.</td><td>Ali Eren Kocaman &amp; Berat Şahinalp</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-09</strong></td><td>21 maddelik otomatik test ve sızma testi paketi (%100 geçiş) ve 7 yedek rotasyonlu <code>backup_db.py</code> kabul edildi.</td><td>M. Sefa Şimşek</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-10</strong></td><td><code>belediye.alierenkocaman.tr</code> üzerinde akademik uyarı bandı ve <code>noindex</code> korumasıyla Gunicorn + Nginx canlı yayın kararı alındı.</td><td>Ali Eren Kocaman</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+      <tr><td><strong>K-11</strong></td><td>İlk yarı <code>CIKTI_ALINACAKLAR/</code> arşivi bozulmadan tüm final belgeleri ve 12 slaytlık sunum <code>FINAL_TESLIM_PAKETI/</code> altında teslim edilecek.</td><td>Elif İşcan</td><td><span class="badge-ok">ONAYLANDI</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="decision-box">
+    <strong>Nihai Yayın ve Teslim Kararı (GO / NO-GO):</strong> Tüm fonksiyonel (FR-01..12) ve fonksiyonel olmayan (NFR-01..08) gereksinimlerin,
+    21 otomatik doğrulama/sızma testinin, yedekleme betiğinin ve canlı yayın güvenlik tedbirlerinin eksiksiz tamamlandığı görülerek
+    ekip oy birliğiyle <strong>FİNAL TESLİM VE CANLI YAYIN ONAYI (GO)</strong> vermiştir.
+  </div>
+
+  <h2>3. Ekip Üyesi Final Onay ve Islak İmza Alanı</h2>
+  <div class="sign-row">
+    <div class="sign-cell"><strong>Ali Eren Kocaman</strong><br>Takım Lideri<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>Elif İşcan</strong><br>SRS &amp; Raporlama<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>Berat Şahinalp</strong><br>Arayüz &amp; UX<div class="sign-line">İmza</div></div>
+    <div class="sign-cell"><strong>M. Sefa Şimşek</strong><br>DB &amp; Test<div class="sign-line">İmza</div></div>
+  </div>
+</div>
+</body>
+</html>

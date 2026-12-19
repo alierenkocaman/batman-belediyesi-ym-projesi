@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Batman Belediyesi Yalın Kurumsal Web Portalı — Final Araştırma ve Uygulama Raporu</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.52;
+      font-size: 10pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .document-wrap {
+      max-width: 174mm;
+      margin: 0 auto;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Kapak Sayfası */
+    .cover-page {
+      border: 2px solid #0f2a44;
+      padding: 20mm 15mm;
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-top {
+      border-bottom: 3px solid #c99e32;
+      padding-bottom: 12px;
+    }
+
+    .cover-univ {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #0f2a44;
+      letter-spacing: 0.6px;
+    }
+
+    .cover-dept {
+      font-size: 11.5pt;
+      font-weight: 600;
+      color: #1d4e89;
+      margin-top: 4px;
+    }
+
+    .cover-course {
+      font-size: 10pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .cover-title-box {
+      background-color: #f4f7fb;
+      border-top: 4px solid #0f2a44;
+      border-bottom: 4px solid #0f2a44;
+      padding: 20px 16px;
+      margin: 18px 0;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background-color: #0f2a44;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-title {
+      font-size: 17.5pt;
+      font-weight: 800;
+      color: #0f2a44;
+      margin: 0 0 8px 0;
+    }
+
+    .cover-subtitle {
+      font-size: 10.5pt;
+      color: #334155;
+      margin: 0;
+    }
+
+    .cover-demo-box {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 8.8pt;
+      margin: 10px 0 14px 0;
+      text-align: center;
+    }
+
+    .cover-team-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 9.2pt;
+      margin: 10px 0;
+    }
+
+    .cover-team-table th,
+    .cover-team-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+    }
+
+    .cover-team-table th {
+      background-color: #0f2a44;
+      color: #ffffff;
+    }
+
+    .cover-bottom {
+      border-top: 2px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 10pt;
+      color: #1e293b;
+    }
+
+    /* Başlıklar ve Tipografi */
+    h1.chapter-title {
+      font-size: 14pt;
+      color: #0f2a44;
+      border-bottom: 2.5px solid #0f2a44;
+      padding-bottom: 5px;
+      margin: 12px 0 10px 0;
+    }
+
+    h2.section-title {
+      font-size: 11.4pt;
+      color: #1d4e89;
+      margin: 13px 0 6px 0;
+      border-left: 4px solid #c99e32;
+      padding-left: 8px;
+    }
+
+    h3.sub-title {
+      font-size: 10.2pt;
+      color: #0f2a44;
+      margin: 10px 0 4px 0;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.6pt;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .pill-done {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    /* Tablolar */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 13px 0;
+      font-size: 8.8pt;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5.5px 7.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background-color: #eef3f9;
+      color: #0f2a44;
+      font-weight: 700;
+    }
+
+    table.data-table tr.total-row td {
+      background-color: #0f2a44;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Kod ve Sözde Kod Kutuları */
+    pre.code-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4e89;
+      padding: 8px 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      margin: 6px 0 11px 0;
+    }
+
+    .info-callout {
+      background-color: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #0f2a44;
+      padding: 9px 11px;
+      margin: 8px 0 12px 0;
+      font-size: 9.2pt;
+    }
+
+    .warn-callout {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #92400e;
+      color: #78350f;
+      padding: 9px 11px;
+      margin: 8px 0 12px 0;
+      font-size: 9.2pt;
+    }
+
+    /* SVG Kutuları */
+    .svg-box {
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      padding: 8px;
+      margin: 9px 0 13px 0;
+      text-align: center;
+    }
+
+    .svg-caption {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+      margin-top: 10px;
+    }
+
+    .toc-table td {
+      padding: 7px 4px;
+      border-bottom: 1px dotted #94a3b8;
+    }
+
+    .toc-table td.toc-status {
+      text-align: right;
+      font-weight: 700;
+      width: 125px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px 0;
+    }
+
+    .kpi-card {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #0f2a44;
+      border-radius: 4px;
+      padding: 8px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .kpi-val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #0f2a44;
+    }
+
+    .kpi-lbl {
+      font-size: 8.2pt;
+      color: #475569;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="document-wrap">
+  <!-- KAPAK SAYFASI -->
+  <section class="cover-page">
+    <div class="cover-top">
+      <div class="cover-univ">T.C. BATMAN ÜNİVERSİTESİ</div>
+      <div class="cover-dept">MÜHENDİSLİK-MİMARLIK FAKÜLTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
+      <div class="cover-course">Yazılım Mühendisliği Dersi Laboratuvar ve Dönem Projesi (2026–2027 Güz Dönemi)</div>
+    </div>
+
+    <div class="cover-title-box">
+      <div class="cover-badge">FİNAL ARAŞTIRMA VE UYGULAMA RAPORU (CANLI YAYIN SÜRÜMÜ)</div>
+      <h1 class="cover-title">BATMAN BELEDİYESİ YALIN KURUMSAL WEB PORTALI VE VATANDAŞ TALEP SİSTEMİ</h1>
+      <p class="cover-subtitle">
+        Planlama, Sistem Çözümleme (SRS), Mimari/Veritabanı/Güvenlik Tasarımı, Tamamlanan Gerçekleştirim,
+        Otomatik Doğrulama &amp; Sızma Testleri ve Production Kurulum/Bakım Altyapısı
+      </p>
+    </div>
+
+    <div class="cover-demo-box">
+      <strong>Canlı Demo Alanı:</strong> <code>https://belediye.alierenkocaman.tr</code> &nbsp;|&nbsp;
+      <strong>Yerel Çalışma Adresi:</strong> <code>http://127.0.0.1:5000</code><br>
+      <em>Not: Bu uygulama eğitim amaçlı akademik prototiptir; resmi Batman Belediyesi web sitesi değildir.</em>
+    </div>
+
+    <div>
+      <table class="cover-team-table">
+        <thead>
+          <tr>
+            <th>Ekip Üyesi</th>
+            <th>Ekip İçi Rol ve Final Sorumluluk Alanı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ali Eren Kocaman</strong></td>
+            <td>Takım Lideri, Backend Geliştirme, Güvenlik Mimarisi ve Canlı Dağıtım (Deployment)</td>
+          </tr>
+          <tr>
+            <td><strong>Elif İşcan</strong></td>
+            <td>Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama ve Final Sunumu</td>
+          </tr>
+          <tr>
+            <td><strong>Berat Şahinalp</strong></td>
+            <td>Arayüz Tasarımı (Saf HTML5/CSS3/JS), İstatistik Görselleştirme ve UX</td>
+          </tr>
+          <tr>
+            <td><strong>Muhammed Sefa Şimşek</strong></td>
+            <td>Veritabanı (SQLite), Algoritmalar, Otomatik Test Paketi ve Yedekleme Betiği</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cover-bottom">
+      <p style="text-align: center;"><strong>Ders Sorumlusu:</strong> Dr. Hafzullah İŞ &nbsp;|&nbsp; <strong>Lab Asistanı:</strong> Araş. Gör. Mine Onat</p>
+      <p style="text-align: center; margin-top: 6px;"><strong>Final Teslim Tarihi:</strong> Aralık 2026 — Batman</p>
+    </div>
+  </section>
+
+  <!-- İÇİNDEKİLER -->
+  <section class="page-break">
+    <h1 class="chapter-title">İçindekiler ve Final Yaşam Döngüsü Durumu</h1>
+    <p>
+      Bu belge, Batman Üniversitesi Bilgisayar Mühendisliği Bölümü Yazılım Mühendisliği dersi kapsamında geliştirilen
+      <strong>Batman Belediyesi Yalın Kurumsal Web Portalı ve Vatandaş Talep Sistemi</strong> projesinin nihai
+      (Final &amp; Production) araştırma ve uygulama raporudur. Yazılım yaşam döngüsünün <strong>6 aşamasının tamamı</strong>
+      %100 tamamlanmış, otomatik birim/entegrasyon/sızma testlerinden geçmiş ve Linux canlı yayın (Gunicorn + Systemd + Nginx)
+      altyapısı ile paketlenmiştir.
+    </p>
+
+    <table class="toc-table">
+      <tr><td><strong>1. BÖLÜM — Planlama</strong> (Amaç, Hibrit Yaşam Döngüsü, 560 Adam-Saat / 132.000 TL Bütçe, Risk, Final Gantt)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+      <tr><td><strong>2. BÖLÜM — Sistem Çözümleme / SRS</strong> (Roller, FR-01..12 Tamamı, NFR-01..08, Use-Case, İş Akışı)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+      <tr><td><strong>3. BÖLÜM — Tasarım, Algoritmalar ve Güvenlik</strong> (3 Katman, Güncel ER, 4 Algoritma, OWASP + CSV/ProxyFix)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+      <tr><td><strong>4. BÖLÜM — Gerçekleştirim</strong> (Tüm Modüller, Fotoğraf, SVG Grafikler, CSV, Akademik Bant &amp; noindex)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+      <tr><td><strong>5. BÖLÜM — Yazılım Doğrulama ve Geçerleme</strong> (<code>tests/test_portal.py</code> 21/21 Gerçek Test Sonuçları &amp; UAT)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+      <tr><td><strong>6. BÖLÜM — Kurulum, Yedekleme ve Bakım</strong> (Gunicorn + Systemd + Nginx Şeması, <code>backup_db.py</code> &amp; SLA)</td><td class="toc-status"><span class="status-pill pill-done">TAMAMLANDI</span></td></tr>
+    </table>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-val">6 / 6</div><div class="kpi-lbl">Yaşam Döngüsü Adımı</div></div>
+      <div class="kpi-card"><div class="kpi-val">12 / 12</div><div class="kpi-lbl">Fonksiyonel Gereksinim</div></div>
+      <div class="kpi-card"><div class="kpi-val">21 / 21</div><div class="kpi-lbl">Otomatik &amp; Sızma Testi</div></div>
+      <div class="kpi-card"><div class="kpi-val">0 TL</div><div class="kpi-lbl">Yazılım Lisans Maliyeti</div></div>
+    </div>
+
+    <div class="info-callout">
+      <strong>Proje Özeti:</strong> Harici CDN, Bootstrap, Tailwind veya ağır ORM bağımlılığı olmadan Python 3 + Flask + dahili
+      SQLite3 + Saf HTML5/CSS3 ile geliştirilen portal; vatandaşların üyeliksiz talep ve saha fotoğrafı göndermesini,
+      <code>BTM-2026-XXXX</code> koduyla sonuç izleyip yazdırabilmesini, personelin talepleri yönetip saf inline SVG grafiklerle
+      mahalle/kategori yoğunluk analizi ve CSV Injection korumalı rapor dışa aktarımı yapmasını, sistem yöneticisinin ise
+      değişmez denetim kayıtlarını (<em>Audit Logs</em>) izlemesini sağlamaktadır.
+    </div>
+  </section>
+
+  <!-- 1. BÖLÜM: PLANLAMA -->
+  <section class="page-break">
+    <h1 class="chapter-title">1. BÖLÜM — PLANLAMA <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <h2 class="section-title">1.1. Proje Amacı, Yalın Yaklaşım ve Nihai Kapsam</h2>
+    <p>
+      Yerel yönetimlerde vatandaşların dijital hizmetlere hızlı erişimi şeffaf belediyeciliğin temelidir. Ağır CMS platformlarının
+      yarattığı yüksek donanım ihtiyacı, karmaşık üyelik engelleri ve dış kütüphane kaynaklı güvenlik açıklarını aşmak amacıyla
+      <strong>yalın, bağımsız, çevrimdışı ortamda dahi çalışan ve güvenliği çekirdekte barındıran</strong> bir belediye portalı
+      geliştirilmiştir. Sistem hem yerel makinede <code>python app.py</code> ile sıfır konfigürasyonla çalışmakta hem de
+      Linux sunucuda <code>Gunicorn + Systemd + Nginx</code> arkasında <code>https://belediye.alierenkocaman.tr</code>
+      adresinde canlı olarak yayınlanabilmektedir.
+    </p>
+
+    <h2 class="section-title">1.2. Yazılım Yaşam Döngüsü ve Ekip Yönetimi</h2>
+    <p>
+      Projede <strong>Artımlı/Yinelemeli + Çevik (Incremental &amp; Agile) Hibrit Model</strong> uygulanmıştır. İlk 7 haftada
+      planlama, SRS, güvenlik mimarisi ve çekirdek çalışan prototip teslim edilmiş; 8–14. haftalarda ise FR-12 saha fotoğrafı,
+      inline SVG istatistikler, CSV dışa aktarım, 21 maddelik otomatik doğrulama/sızma testi paketi, çevrimiçi SQLite yedekleme
+      ve canlı dağıtım katmanı tamamlanarak 3 teknik gözden geçirme toplantısı ve 2 dönem iş akışı raporuyla süreç belgelenmiştir.
+    </p>
+
+    <h2 class="section-title">1.3. Mali Kaynaklar, İnsan Kaynakları ve Bütçe Planı</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th>Maliyet Kalemi</th>
+          <th>Kaynak / Birim Hesabı</th>
+          <th>Miktar</th>
+          <th>Birim Maliyet (TL)</th>
+          <th>Toplam (TL)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>İnsan Kaynağı (Geliştirme İş Gücü)</strong></td>
+          <td>4 Mühendis × 14 Hafta × 10 Saat (560 Adam-Saat ≈ 3,5 Adam-Ay)</td>
+          <td>560 saat</td>
+          <td>220 TL/saat</td>
+          <td>123.200 TL</td>
+        </tr>
+        <tr>
+          <td><strong>Yazılım ve Sunucu Lisansları</strong></td>
+          <td>Python 3, Flask, SQLite3, Gunicorn, Nginx, Ubuntu (Tamamı Açık Kaynak)</td>
+          <td>1 paket</td>
+          <td>0 TL</td>
+          <td>0 TL</td>
+        </tr>
+        <tr>
+          <td><strong>Donanım Amortisman ve Enerji</strong></td>
+          <td>4 Adet Geliştirme Dizüstü Bilgisayarı (3,5 ay dönem payı + elektrik)</td>
+          <td>4 birim</td>
+          <td>1.800 TL</td>
+          <td>7.200 TL</td>
+        </tr>
+        <tr>
+          <td><strong>Test, Dokümantasyon ve Demo Altyapısı</strong></td>
+          <td>Localhost + Linux test ortamı, çıktı/baskı ve arşiv giderleri</td>
+          <td>1 dönem</td>
+          <td>1.600 TL</td>
+          <td>1.600 TL</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="4">TOPLAM PROJE MALİYETİ (İÇ GELİŞTİRME DEĞERİ DAHİL — PLANLANAN VE GERÇEKLEŞEN UYUMLU)</td>
+          <td>132.000 TL</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">1.4. Risk Analizi ve Gerçekleşen Kapanış Durumu</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 55px;">Kod</th>
+          <th>Tanımlanan Risk</th>
+          <th style="width: 95px;">Etki</th>
+          <th>Uygulanan Mühendislik Çözümü ve Kapanış Durumu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>R-01</strong></td><td>SQL Injection / XSS / CSV Injection güvenlik açığı</td><td>Kritik</td><td>Parametreli SQL (<code>?</code>), Jinja2 auto-escape, CSP ve <code>sanitize_csv_cell()</code> uygulandı; testle doğrulandı.</td></tr>
+        <tr><td><strong>R-02</strong></td><td>Sahte uzantılı zararlı dosya yüklenmesi (RCE/XSS)</td><td>Kritik</td><td>2 MB limit + uzantı beyaz listesi + JPEG/PNG/WEBP magic-byte kontrolü + <code>secrets.token_hex(12)</code> adlandırma eklendi.</td></tr>
+        <tr><td><strong>R-03</strong></td><td>İnternetsiz laboratuvar ortamında stil/grafik bozulması</td><td>Yüksek</td><td>Harici CDN/JS sıfır; tüm CSS, istatistik grafikleri ve rapor diyagramları yerel/inline SVG olarak üretildi.</td></tr>
+        <tr><td><strong>R-04</strong></td><td>Nginx proxy arkasında Brute-Force rate-limiter yanılması</td><td>Yüksek</td><td><code>BEHIND_PROXY=1</code> için <code>ProxyFix(x_for=1, x_proto=1, x_host=1)</code> ile gerçek istemci IP çözümü sağlandı.</td></tr>
+        <tr><td><strong>R-05</strong></td><td>Canlı demo sitesinin resmi belediye sitesiyle karıştırılması</td><td>Yüksek</td><td>En üstte sabit amber Akademik Uyarı Bandı, <code>noindex, nofollow</code> meta ve <code>/robots.txt</code> eklendi.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">1.5. Proje Zaman Çizelgesi (14 Haftalık Tamamlanmış Final Gantt Şeması)</h2>
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Final Gantt Zaman Çizelgesi">
+        <rect x="0" y="0" width="820" height="330" fill="#ffffff"/>
+        <rect x="10" y="10" width="800" height="34" fill="#0f2a44" rx="4"/>
+        <text x="22" y="32" fill="#ffffff" font-size="12" font-weight="bold">İş Paketi / Faz (Tüm Fazlar %100 Tamamlandı)</text>
+        <text x="242" y="32" fill="#ffffff" font-size="10" font-weight="bold">H1</text>
+        <text x="282" y="32" fill="#ffffff" font-size="10" font-weight="bold">H2</text>
+        <text x="322" y="32" fill="#ffffff" font-size="10" font-weight="bold">H3</text>
+        <text x="362" y="32" fill="#ffffff" font-size="10" font-weight="bold">H4</text>
+        <text x="402" y="32" fill="#ffffff" font-size="10" font-weight="bold">H5</text>
+        <text x="442" y="32" fill="#ffffff" font-size="10" font-weight="bold">H6</text>
+        <text x="482" y="32" fill="#ffffff" font-size="10" font-weight="bold">H7</text>
+        <text x="522" y="32" fill="#ffd966" font-size="10" font-weight="bold">H8</text>
+        <text x="562" y="32" fill="#ffd966" font-size="10" font-weight="bold">H9</text>
+        <text x="600" y="32" fill="#ffd966" font-size="10" font-weight="bold">H10</text>
+        <text x="640" y="32" fill="#ffd966" font-size="10" font-weight="bold">H11</text>
+        <text x="680" y="32" fill="#ffd966" font-size="10" font-weight="bold">H12</text>
+        <text x="720" y="32" fill="#ffd966" font-size="10" font-weight="bold">H13</text>
+        <text x="760" y="32" fill="#ffd966" font-size="10" font-weight="bold">H14</text>
+
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="230" y1="44" x2="230" y2="285"/>
+          <line x1="270" y1="44" x2="270" y2="285"/>
+          <line x1="310" y1="44" x2="310" y2="285"/>
+          <line x1="350" y1="44" x2="350" y2="285"/>
+          <line x1="390" y1="44" x2="390" y2="285"/>
+          <line x1="430" y1="44" x2="430" y2="285"/>
+          <line x1="470" y1="44" x2="470" y2="285"/>
+          <line x1="550" y1="44" x2="550" y2="285"/>
+          <line x1="590" y1="44" x2="590" y2="285"/>
+          <line x1="630" y1="44" x2="630" y2="285"/>
+          <line x1="670" y1="44" x2="670" y2="285"/>
+          <line x1="710" y1="44" x2="710" y2="285"/>
+          <line x1="750" y1="44" x2="750" y2="285"/>
+          <line x1="790" y1="44" x2="790" y2="285"/>
+        </g>
+
+        <line x1="510" y1="44" x2="510" y2="295" stroke="#c99e32" stroke-width="2.5" stroke-dasharray="5,4"/>
+        <text x="310" y="310" fill="#166534" font-size="10.2" font-weight="bold">İLK YARI TESLİMİ (H1–H7) ✓</text>
+        <text x="570" y="310" fill="#166534" font-size="10.2" font-weight="bold">İKİNCİ YARI &amp; FİNAL TESLİMİ (H8–H14) ✓</text>
+
+        <text x="16" y="72" fill="#1e293b" font-size="10.2" font-weight="600">1. Planlama ve Ekip Kurulumu</text>
+        <rect x="232" y="57" width="76" height="20" rx="3" fill="#16a34a"/>
+        <text x="247" y="71" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="106" fill="#1e293b" font-size="10.2" font-weight="600">2. Sistem Çözümleme (SRS)</text>
+        <rect x="272" y="91" width="116" height="20" rx="3" fill="#16a34a"/>
+        <text x="307" y="105" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="140" fill="#1e293b" font-size="10.2" font-weight="600">3. Mimari, DB &amp; Güvenlik Tas.</text>
+        <rect x="352" y="125" width="76" height="20" rx="3" fill="#16a34a"/>
+        <text x="367" y="139" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="174" fill="#1e293b" font-size="10.2" font-weight="600">4. İlk Yarı Çekirdek Prototip</text>
+        <rect x="392" y="159" width="116" height="20" rx="3" fill="#16a34a"/>
+        <text x="425" y="173" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="208" fill="#1e293b" font-size="10.2" font-weight="600">5. 2. Yarı Modüller (Foto/SVG/CSV)</text>
+        <rect x="512" y="193" width="116" height="20" rx="3" fill="#16a34a"/>
+        <text x="546" y="207" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="242" fill="#1e293b" font-size="10.2" font-weight="600">6. Doğrulama &amp; Sızma Testleri</text>
+        <rect x="592" y="227" width="116" height="20" rx="3" fill="#16a34a"/>
+        <text x="626" y="241" fill="#ffffff" font-size="9" font-weight="bold">Tamam</text>
+
+        <text x="16" y="276" fill="#1e293b" font-size="10.2" font-weight="600">7. Canlı Yayın, Yedekleme &amp; Final</text>
+        <rect x="712" y="261" width="76" height="20" rx="3" fill="#15803d"/>
+        <text x="723" y="275" fill="#ffffff" font-size="9" font-weight="bold">Tamam ✓</text>
+      </svg>
+      <div class="svg-caption">Şekil 1.1: 14 Haftalık Tamamlanmış Final Proje Gantt Zaman Çizelgesi (Tüm İş Paketleri %100 Yeşil)</div>
+    </div>
+  </section>
+
+  <!-- 2. BÖLÜM: SİSTEM ÇÖZÜMLEME / SRS -->
+  <section class="page-break">
+    <h1 class="chapter-title">2. BÖLÜM — SİSTEM ÇÖZÜMLEME / SRS <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <h2 class="section-title">2.1. Kullanıcı Rolleri ve Yetki Kapsamı</h2>
+    <ul>
+      <li><strong>Vatandaş (Anonim / Girişsiz):</strong> Ana sayfa istatistiklerini ve duyuruları görüntüler, arama/filtreleme yapar, isteğe bağlı saha fotoğrafıyla talep oluşturur, takip koduyla sonuç sorgular ve <code>@media print</code> başvuru özetini yazdırır.</li>
+      <li><strong>Belediye Personeli (<code>personel</code>):</strong> Güvenli giriş yaptıktan sonra talepleri listeler, fotoğrafları inceler, durum/yanıt günceller, inline SVG mahalle/kategori istatistiklerini görür, CSV dışa aktarır ve yeni duyuru yayınlar (Audit Logs'a erişemez — HTTP 403).</li>
+      <li><strong>Sistem Yöneticisi (<code>admin</code>):</strong> Personel yetkilerinin tamamına ek olarak yalnızca kendisine açık olan <em>Güvenlik Denetim Kayıtları (Audit Logs)</em> sekmesini görüntüler.</li>
+    </ul>
+
+    <h2 class="section-title">2.2. Fonksiyonel Gereksinimler (FR-01 .. FR-12 — Tamamı Tamamlandı)</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 65px;">Kod</th>
+          <th>Gereksinim Açıklaması</th>
+          <th style="width: 110px;">Final Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>FR-01</strong></td><td>Ana sayfada toplam başvuru, çözülen talep ve aktif duyuru sayıları gösterilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-02</strong></td><td>Duyurular sayfasında kategori (Duyuru, İhale, Etkinlik, Acil) filtresi sunulmalıdır.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-03</strong></td><td>Duyurular başlık, özet ve içerik alanlarında anahtar kelime ile aranabilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-04</strong></td><td>Vatandaş giriş yapmadan mahalle ve kategori seçerek talep/şikayet oluşturabilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-05</strong></td><td>Sistem her başarılı başvuru için benzersiz <code>BTM-YIL-XXXX</code> takip kodu üretmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-06</strong></td><td>Vatandaş takip kodunu girerek durum, yanıt ve saha fotoğrafını sorgulayıp özet yazdırabilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-07</strong></td><td>Personel ve yöneticiler PBKDF2-SHA256 + rate-limit korumalı kurumsal giriş yapabilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-08</strong></td><td>Yetkili kullanıcılar yönetim panelinde talepleri duruma göre filtreleyip SVG istatistikleri görebilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-09</strong></td><td>Personel ve yönetici talep durumunu güncelleyip vatandaşa resmi yanıt notu ekleyebilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-10</strong></td><td>Personel ve yönetici yeni kurumsal duyuru/ihale yayınlayabilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-11</strong></td><td>Sistem yöneticisi (<code>admin</code>) güvenlik denetim kayıtlarını (Audit Logs) izleyebilmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+        <tr><td><strong>FR-12</strong></td><td>Magic-byte doğrulamalı saha fotoğrafı yükleme (maks. 2 MB), inline SVG yoğunluk grafikleri ve CSV Injection korumalı UTF-8 BOM dışa aktarım desteklenmelidir.</td><td><span class="status-pill pill-done">Tamamlandı</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">2.3. Fonksiyonel Olmayan Gereksinimler (NFR-01 .. NFR-08)</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 70px;">Kod</th>
+          <th style="width: 105px;">Kategori</th>
+          <th>Ölçülebilir Hedef ve Final Doğrulama Kriteri</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>NFR-01</strong></td><td>Performans</td><td>Yerel sunucuda sayfa yanıt süreleri &lt; 150 ms; indeksli SQLite sorguları (<code>tracking_code</code>, <code>neighborhood</code>, <code>category</code>).</td></tr>
+        <tr><td><strong>NFR-02</strong></td><td>Güvenlik</td><td>PBKDF2-SHA256 + 16 bayt salt parola hashleme ve <code>FLASK_SECRET_KEY</code> ortam değişkeni desteği.</td></tr>
+        <tr><td><strong>NFR-03</strong></td><td>Güvenlik</td><td>Tüm POST formlarında <code>hmac.compare_digest</code> CSRF token doğrulaması (eksikse HTTP 403).</td></tr>
+        <tr><td><strong>NFR-04</strong></td><td>Güvenlik</td><td>IP başına 5 hatalı girişte 300 sn rate-limit (HTTP 429) ve Nginx arkasında <code>ProxyFix</code> desteği.</td></tr>
+        <tr><td><strong>NFR-05</strong></td><td>Güvenlik</td><td><code>HttpOnly</code>, <code>SameSite=Lax</code>, canlı HTTPS ortamda <code>SESSION_COOKIE_SECURE=1</code> ve katı CSP başlıkları.</td></tr>
+        <tr><td><strong>NFR-06</strong></td><td>Erişilebilirlik</td><td>Harici CDN/JS kütüphanesi olmadan saf HTML5/CSS3 + responsive düzen + <code>@media print</code> yazdırma desteği.</td></tr>
+        <tr><td><strong>NFR-07</strong></td><td>Taşınabilirlik</td><td>Localde <code>python app.py</code> ile sıfır konfigürasyon; Linux'ta <code>Gunicorn + Systemd + Nginx</code> ile canlı çalışma.</td></tr>
+        <tr><td><strong>NFR-08</strong></td><td>Etik &amp; Bakım</td><td>Sabit Akademik Uyarı Bandı, <code>noindex, nofollow</code>, <code>/robots.txt</code> ve 7 yedek rotasyonlu <code>backup_db.py</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">2.4. Sistem Use-Case ve Uçtan Uca İş Akışı Diyagramları</h2>
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 800 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Final Use-Case Diyagramı">
+        <rect x="0" y="0" width="800" height="390" fill="#ffffff"/>
+        <rect x="195" y="14" width="410" height="362" rx="8" fill="#f8fafc" stroke="#0f2a44" stroke-width="2"/>
+        <text x="400" y="33" text-anchor="middle" fill="#0f2a44" font-size="11.5" font-weight="bold">Batman Belediyesi Web Portalı Sistemi (Final Kapsam)</text>
+
+        <!-- Aktör 1: Vatandaş -->
+        <circle cx="80" cy="150" r="14" fill="#ffffff" stroke="#0f2a44" stroke-width="2"/>
+        <line x1="80" y1="164" x2="80" y2="201" stroke="#0f2a44" stroke-width="2"/>
+        <line x1="56" y1="178" x2="104" y2="178" stroke="#0f2a44" stroke-width="2"/>
+        <line x1="80" y1="201" x2="62" y2="229" stroke="#0f2a44" stroke-width="2"/>
+        <line x1="80" y1="201" x2="98" y2="229" stroke="#0f2a44" stroke-width="2"/>
+        <text x="80" y="247" text-anchor="middle" fill="#0f2a44" font-size="11" font-weight="bold">Vatandaş</text>
+
+        <!-- Aktör 2: Belediye Personeli -->
+        <circle cx="715" cy="90" r="13" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+        <line x1="715" y1="103" x2="715" y2="137" stroke="#1d4e89" stroke-width="2"/>
+        <line x1="693" y1="116" x2="737" y2="116" stroke="#1d4e89" stroke-width="2"/>
+        <line x1="715" y1="137" x2="699" y2="161" stroke="#1d4e89" stroke-width="2"/>
+        <line x1="715" y1="137" x2="731" y2="161" stroke="#1d4e89" stroke-width="2"/>
+        <text x="715" y="178" text-anchor="middle" fill="#1d4e89" font-size="10.5" font-weight="bold">Belediye Personeli</text>
+
+        <!-- Aktör 3: Sistem Yöneticisi -->
+        <circle cx="715" cy="250" r="13" fill="#ffffff" stroke="#92400e" stroke-width="2"/>
+        <line x1="715" y1="263" x2="715" y2="297" stroke="#92400e" stroke-width="2"/>
+        <line x1="693" y1="276" x2="737" y2="276" stroke="#92400e" stroke-width="2"/>
+        <line x1="715" y1="297" x2="699" y2="321" stroke="#92400e" stroke-width="2"/>
+        <line x1="715" y1="297" x2="731" y2="321" stroke="#92400e" stroke-width="2"/>
+        <text x="715" y="338" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="bold">Sistem Yöneticisi</text>
+
+        <g fill="#ffffff" stroke="#1d4e89" stroke-width="1.4">
+          <ellipse cx="400" cy="60" rx="158" ry="15"/>
+          <ellipse cx="400" cy="100" rx="158" ry="15"/>
+          <ellipse cx="400" cy="140" rx="158" ry="15"/>
+          <ellipse cx="400" cy="180" rx="158" ry="15"/>
+          <ellipse cx="400" cy="220" rx="158" ry="15"/>
+          <ellipse cx="400" cy="260" rx="158" ry="15"/>
+          <ellipse cx="400" cy="300" rx="158" ry="15" stroke="#166534" fill="#f0fdf4"/>
+          <ellipse cx="400" cy="342" rx="158" ry="15" stroke="#92400e" fill="#fffbeb"/>
+        </g>
+
+        <g font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="middle">
+          <text x="400" y="64">UC-01: Duyuru &amp; İhale Arama / Filtreleme</text>
+          <text x="400" y="104">UC-02: Fotoğraflı Talep / Şikayet Oluşturma (FR-12)</text>
+          <text x="400" y="144">UC-03: Takip Kodu Sorgulama &amp; Özet Yazdırma</text>
+          <text x="400" y="184">UC-04: Güvenli Kurumsal Giriş (Rate-Limit + ProxyFix)</text>
+          <text x="400" y="224">UC-05: Talep Durumu, Fotoğraf İnceleme &amp; Yanıt</text>
+          <text x="400" y="264">UC-06: Yeni Duyuru / İhale Yayınlama</text>
+          <text x="400" y="304" fill="#166534">UC-07: SVG İstatistik Grafikleri &amp; Güvenli CSV Dışa Aktarım</text>
+          <text x="400" y="346" fill="#92400e">UC-08: Güvenlik Denetim Kayıtlarını (Audit Logs) İzleme</text>
+        </g>
+
+        <g stroke="#475569" stroke-width="1.2">
+          <line x1="104" y1="170" x2="242" y2="60"/>
+          <line x1="104" y1="178" x2="242" y2="100"/>
+          <line x1="104" y1="186" x2="242" y2="140"/>
+        </g>
+        <g stroke="#1d4e89" stroke-width="1.2">
+          <line x1="690" y1="120" x2="558" y2="180"/>
+          <line x1="690" y1="128" x2="558" y2="220"/>
+          <line x1="690" y1="136" x2="558" y2="260"/>
+          <line x1="690" y1="144" x2="558" y2="300"/>
+        </g>
+        <g stroke="#92400e" stroke-width="1.2">
+          <line x1="690" y1="270" x2="558" y2="180"/>
+          <line x1="690" y1="278" x2="558" y2="220"/>
+          <line x1="690" y1="286" x2="558" y2="260"/>
+          <line x1="690" y1="294" x2="558" y2="300"/>
+          <line x1="690" y1="302" x2="558" y2="342"/>
+        </g>
+      </svg>
+      <div class="svg-caption">Şekil 2.1: Rol Bazlı Güncel Final Use-Case Diyagramı (UC-01 .. UC-08)</div>
+    </div>
+
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 820 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Talep İş Akışı">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a44"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="820" height="198" fill="#ffffff"/>
+        <rect x="20" y="16" width="225" height="58" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="1.8"/>
+        <text x="132" y="40" text-anchor="middle" fill="#0f2a44" font-size="10.2" font-weight="bold">1. Başvuru &amp; Fotoğraf (Vatandaş)</text>
+        <text x="132" y="57" text-anchor="middle" fill="#334155" font-size="8.8">Mahalle, Kategori, Saha Foto + CSRF</text>
+
+        <rect x="298" y="16" width="225" height="58" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="1.8"/>
+        <text x="410" y="40" text-anchor="middle" fill="#0f2a44" font-size="10.2" font-weight="bold">2. Magic-Byte &amp; Beyaz Liste</text>
+        <text x="410" y="57" text-anchor="middle" fill="#334155" font-size="8.8">2 MB + FF D8 FF / 89 50 / WEBP + Token Ad</text>
+
+        <rect x="576" y="16" width="225" height="58" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="1.8"/>
+        <text x="688" y="40" text-anchor="middle" fill="#0f2a44" font-size="10.2" font-weight="bold">3. Takip Kodu &amp; SQLite Kayıt</text>
+        <text x="688" y="57" text-anchor="middle" fill="#334155" font-size="8.8">BTM-2026-XXXX + photo_filename</text>
+
+        <rect x="576" y="118" width="225" height="58" rx="6" fill="#fffbeb" stroke="#c99e32" stroke-width="1.8"/>
+        <text x="688" y="142" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="bold">4. Panel İnceleme &amp; SVG Analiz</text>
+        <text x="688" y="159" text-anchor="middle" fill="#334155" font-size="8.8">Fotoğraf Gör + İstatistik + CSV Dışa Aktar</text>
+
+        <rect x="298" y="118" width="225" height="58" rx="6" fill="#fffbeb" stroke="#c99e32" stroke-width="1.8"/>
+        <text x="410" y="142" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="bold">5. Çözüm Yanıtı &amp; Audit Log</text>
+        <text x="410" y="159" text-anchor="middle" fill="#334155" font-size="8.8">Durum: Çözüldü + Değişmez Kayıt</text>
+
+        <rect x="20" y="118" width="225" height="58" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.8"/>
+        <text x="132" y="142" text-anchor="middle" fill="#166534" font-size="10.2" font-weight="bold">6. Vatandaş Takip &amp; Yazdırma</text>
+        <text x="132" y="159" text-anchor="middle" fill="#1e293b" font-size="8.8">/talep-sorgula + @media print Özeti</text>
+
+        <line x1="245" y1="45" x2="292" y2="45" stroke="#0f2a44" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="523" y1="45" x2="570" y2="45" stroke="#0f2a44" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="688" y1="74" x2="688" y2="112" stroke="#0f2a44" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="576" y1="147" x2="529" y2="147" stroke="#0f2a44" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="298" y1="147" x2="251" y2="147" stroke="#0f2a44" stroke-width="2" marker-end="url(#arrow)"/>
+      </svg>
+      <div class="svg-caption">Şekil 2.2: Fotoğraf Yükleme, SVG Analiz ve Yazdırılabilir Özet Dahil Uçtan Uca İş Akışı</div>
+    </div>
+  </section>
+
+  <!-- 3. BÖLÜM: TASARIM, ALGORİTMALAR VE GÜVENLİK -->
+  <section class="page-break">
+    <h1 class="chapter-title">3. BÖLÜM — TASARIM, ALGORİTMALAR VE GÜVENLİK <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <h2 class="section-title">3.1. 3 Katmanlı Yazılım Mimarisi</h2>
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 800 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 Katmanlı Mimari">
+        <defs>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4e89"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="800" height="245" fill="#ffffff"/>
+        <rect x="30" y="14" width="740" height="58" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="2"/>
+        <text x="48" y="37" fill="#0f2a44" font-size="11.2" font-weight="bold">1. SUNUM KATMANI (Presentation Layer — templates/ &amp; static/)</text>
+        <text x="48" y="56" fill="#334155" font-size="9.2">Akademik Bant + noindex • Jinja2 Auto-Escape • Saf CSS3 + @media print • Inline SVG Grafikler • Minimal app.js</text>
+
+        <rect x="30" y="92" width="740" height="64" rx="6" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+        <text x="48" y="116" fill="#ffd966" font-size="11.2" font-weight="bold">2. UYGULAMA VE GÜVENLİK KATMANI (app.py &amp; wsgi.py)</text>
+        <text x="48" y="136" fill="#ffffff" font-size="9.2">ProxyFix • CSRF (HMAC) • RBAC (@admin_required) • IP Rate-Limiter • Magic-Byte Görsel Doğrulama • CSV Injection Koruması</text>
+
+        <rect x="30" y="176" width="740" height="54" rx="6" fill="#f8fafc" stroke="#166534" stroke-width="2"/>
+        <text x="48" y="199" fill="#166534" font-size="11.2" font-weight="bold">3. VERİ ERİŞİM VE DEPOLAMA KATMANI (database.py, belediye.db, static/uploads/)</text>
+        <text x="48" y="217" fill="#334155" font-size="9.2">Dahili SQLite3 • Parametreli SQL (?) • Güvenli ALTER TABLE Migrasyonu • GROUP BY İstatistik • backup_db.py</text>
+
+        <line x1="400" y1="72" x2="400" y2="90" stroke="#1d4e89" stroke-width="2" marker-end="url(#arr-b)"/>
+        <line x1="400" y1="156" x2="400" y2="174" stroke="#1d4e89" stroke-width="2" marker-end="url(#arr-b)"/>
+      </svg>
+      <div class="svg-caption">Şekil 3.1: Üç Katmanlı Final Yazılım ve Güvenlik Mimarisi</div>
+    </div>
+
+    <h2 class="section-title">3.2. Güncel Veritabanı ER Diyagramı (<code>photo_filename</code> Sütunu Dahil)</h2>
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Güncel ER Diyagramı">
+        <rect x="0" y="0" width="820" height="350" fill="#ffffff"/>
+
+        <rect x="25" y="14" width="340" height="140" rx="5" fill="#ffffff" stroke="#0f2a44" stroke-width="2"/>
+        <rect x="25" y="14" width="340" height="26" fill="#0f2a44"/>
+        <text x="38" y="31" fill="#ffffff" font-size="10.3" font-weight="bold">users (Yetkili Kullanıcılar)</text>
+        <text x="38" y="55" fill="#1e293b" font-size="9">PK id (INTEGER AUTOINCREMENT)</text>
+        <text x="38" y="71" fill="#1e293b" font-size="9">UQ username (TEXT NOT NULL)</text>
+        <text x="38" y="87" fill="#1e293b" font-size="9">   password_hash (TEXT — PBKDF2-SHA256)</text>
+        <text x="38" y="103" fill="#1e293b" font-size="9">   full_name, department (TEXT)</text>
+        <text x="38" y="119" fill="#1e293b" font-size="9">   role (TEXT: 'admin' | 'personel')</text>
+        <text x="38" y="135" fill="#64748b" font-size="8.8">   created_at (TEXT)</text>
+
+        <rect x="455" y="14" width="340" height="140" rx="5" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+        <rect x="455" y="14" width="340" height="26" fill="#1d4e89"/>
+        <text x="468" y="31" fill="#ffffff" font-size="10.3" font-weight="bold">announcements (Duyurular ve İhaleler)</text>
+        <text x="468" y="55" fill="#1e293b" font-size="9">PK id (INTEGER AUTOINCREMENT)</text>
+        <text x="468" y="71" fill="#1e293b" font-size="9">   title (TEXT NOT NULL)</text>
+        <text x="468" y="87" fill="#1e293b" font-size="9">   category (Duyuru | İhale | Etkinlik | Acil)</text>
+        <text x="468" y="103" fill="#1e293b" font-size="9">   summary, content (TEXT NOT NULL)</text>
+        <text x="468" y="119" fill="#1e293b" font-size="9">   published_by (TEXT — users.full_name)</text>
+        <text x="468" y="135" fill="#64748b" font-size="8.8">   created_at (TEXT)</text>
+
+        <rect x="25" y="182" width="340" height="154" rx="5" fill="#ffffff" stroke="#92400e" stroke-width="2"/>
+        <rect x="25" y="182" width="340" height="26" fill="#92400e"/>
+        <text x="38" y="199" fill="#ffffff" font-size="10.3" font-weight="bold">audit_logs (Güvenlik Denetim Kayıtları)</text>
+        <text x="38" y="223" fill="#1e293b" font-size="9">PK id (INTEGER AUTOINCREMENT)</text>
+        <text x="38" y="239" fill="#1e293b" font-size="9">   actor_username, actor_role (TEXT)</text>
+        <text x="38" y="255" fill="#1e293b" font-size="9">   action_type (LOGIN, RATE_LIMIT, CSV_EXPORT...)</text>
+        <text x="38" y="271" fill="#1e293b" font-size="9">   target_ref, ip_address (TEXT — ProxyFix IP)</text>
+        <text x="38" y="287" fill="#1e293b" font-size="9">   details, created_at (TEXT)</text>
+        <text x="38" y="307" fill="#92400e" font-size="8.6" font-weight="bold">RBAC: Sadece 'admin' erişir (personel → HTTP 403)</text>
+
+        <rect x="455" y="182" width="340" height="154" rx="5" fill="#ffffff" stroke="#166534" stroke-width="2"/>
+        <rect x="455" y="182" width="340" height="26" fill="#166534"/>
+        <text x="468" y="199" fill="#ffffff" font-size="10.3" font-weight="bold">requests (Vatandaş Talep ve Şikayetleri)</text>
+        <text x="468" y="223" fill="#1e293b" font-size="9">PK id (INTEGER AUTOINCREMENT)</text>
+        <text x="468" y="239" fill="#1e293b" font-size="9">UQ tracking_code (TEXT: BTM-2026-XXXX)</text>
+        <text x="468" y="255" fill="#1e293b" font-size="9">   citizen_name, citizen_phone, neighborhood (IDX)</text>
+        <text x="468" y="271" fill="#1e293b" font-size="9">   category (IDX), subject, description (TEXT)</text>
+        <text x="468" y="287" fill="#1e293b" font-size="9">   status (Alındı | İnceleniyor | Çözüldü), response_note</text>
+        <text x="468" y="304" fill="#166534" font-size="9" font-weight="bold">★  photo_filename (TEXT DEFAULT '' — FR-12 Migrasyon)</text>
+        <text x="468" y="321" fill="#64748b" font-size="8.8">   updated_by, created_at, updated_at (TEXT)</text>
+
+        <line x1="365" y1="84" x2="455" y2="84" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="410" y="78" text-anchor="middle" fill="#0f2a44" font-size="8.5" font-weight="bold">1 : N</text>
+        <line x1="195" y1="154" x2="195" y2="182" stroke="#92400e" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="213" y="172" fill="#92400e" font-size="8.5" font-weight="bold">1 : N</text>
+        <line x1="365" y1="128" x2="455" y2="236" stroke="#166534" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="412" y="172" fill="#166534" font-size="8.5" font-weight="bold">1 : N</text>
+      </svg>
+      <div class="svg-caption">Şekil 3.2: Güncel SQLite ER Diyagramı (FR-12 <code>photo_filename</code> Sütunu ve Yeni İndeksler Dahil)</div>
+    </div>
+
+    <h2 class="section-title">3.3. Sistemdeki 4 Temel Algoritma (Sözde Kod)</h2>
+    <h3 class="sub-title">Algoritma 1 — Çakışma Kontrollü Benzersiz Takip Kodu Üretimi</h3>
+    <pre class="code-box">ALGORİTMA TakipKoduUret(veritabani):
+  yil ← GuncelYil()
+  TEKRARLA 25 kez:
+    aday_kod ← "BTM-" + yil + "-" + (secrets.randbelow(9000) + 1000)
+    EĞER veritabani.Sorgula("SELECT 1 FROM requests WHERE tracking_code = ?", aday_kod) BOŞ İSE:
+      DÖNDÜR aday_kod
+  DÖNDÜR "BTM-" + yil + "-" + (secrets.randbelow(900000) + 100000)</pre>
+
+    <h3 class="sub-title">Algoritma 2 — Çoklu Filtreli Parametreli Arama</h3>
+    <pre class="code-box">ALGORİTMA DuyuruAra(kategori, arama_kelimesi):
+  sql ← "SELECT * FROM announcements WHERE 1=1"; parametreler ← []
+  EĞER kategori ∈ {"Duyuru", "İhale", "Etkinlik", "Acil"} İSE:
+    sql ← sql + " AND category = ?"; parametreler.ekle(kategori)
+  EĞER arama_kelimesi BOŞ DEĞİL İSE:
+    sql ← sql + " AND (title LIKE ? OR summary LIKE ? OR content LIKE ?)"
+    desen ← "%" + arama_kelimesi + "%"; parametreler.ekle(desen, desen, desen)
+  DÖNDÜR veritabani.Calistir(sql + " ORDER BY created_at DESC", parametreler)</pre>
+
+    <h3 class="sub-title">Algoritma 3 — Sabit Pencereli (Fixed-Window) IP Rate-Limiting</h3>
+    <pre class="code-box">ALGORİTMA HataKaydetVeKontrolEt(ip_adresi): // ProxyFix ile gerçek istemci IP'si
+  pencere ← 300 sn; esik ← 5 deneme; kilit ← 300 sn
+  kayit ← LOGIN_ATTEMPTS[ip_adresi]
+  EĞER kayit YOK VEYA (simdi - kayit.pencere_baslangici &gt; pencere) İSE:
+    LOGIN_ATTEMPTS[ip_adresi] ← {sayac: 1, pencere_baslangici: simdi, kilit_bitis: 0}; DÖNDÜR (FALSE, 4)
+  kayit.sayac ← kayit.sayac + 1
+  EĞER kayit.sayac &gt;= esik İSE:
+    kayit.kilit_bitis ← simdi + kilit; DÖNDÜR (TRUE, 0) // HTTP 429 + RATE_LIMIT_BLOCK
+  DÖNDÜR (FALSE, esik - kayit.sayac)</pre>
+
+    <h3 class="sub-title">Algoritma 4 — Magic-Byte Tabanlı Güvenli Saha Fotoğrafı Doğrulama (FR-12)</h3>
+    <pre class="code-box">ALGORİTMA GuvenliFotografKaydet(dosya):
+  uzanti ← KucukHarfUzanti(dosya.ad)
+  EĞER uzanti ∉ {".jpg", ".jpeg", ".png", ".webp"} İSE: DÖNDÜR HATA("Geçersiz uzantı")
+  baytlar ← dosya.Oku(2_097_153) // Maksimum 2 MB + 1 bayt taşma kontrolü
+  EĞER Uzunluk(baytlar) == 0 VEYA Uzunluk(baytlar) &gt; 2_097_152 İSE: DÖNDÜR HATA("Boyut sınırı")
+  EĞER baytlar[0:3] == 0xFFD8FF VE uzanti ∈ {".jpg",".jpeg"} İSE: gercek_tip ← ".jpg"
+  DEĞİLSE EĞER baytlar[0:4] == 0x89504E47 VE uzanti == ".png" İSE: gercek_tip ← ".png"
+  DEĞİLSE EĞER baytlar[0:4] == "RIFF" VE baytlar[8:12] == "WEBP" VE uzanti == ".webp" İSE: gercek_tip ← ".webp"
+  DEĞİLSE: DÖNDÜR HATA("Magic-byte uyumsuz — sahte dosya reddedildi")
+  yeni_ad ← secrets.token_hex(12) + gercek_tip
+  Kaydet("static/uploads/" + yeni_ad, baytlar); DÖNDÜR yeni_ad</pre>
+
+    <h2 class="section-title">3.4. Güncel Güvenlik Prosedürleri (OWASP Top 10 + CSV Injection &amp; ProxyFix)</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 170px;">Tehdit / OWASP Kategorisi</th>
+          <th>Uygulanan Savunma Mekanizması</th>
+          <th style="width: 175px;">Koddaki Karşılığı</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>A01: Broken Access Control</strong></td><td>RBAC (<code>admin</code>/<code>personel</code>); <code>personel</code> Audit Logs denemesinde HTTP 403</td><td><code>app.py</code>: <code>@login_required</code>, <code>@admin_required</code>, <code>panel()</code></td></tr>
+        <tr><td><strong>A02: Cryptographic Failures</strong></td><td>PBKDF2-SHA256 + 16 bayt salt; ortam değişkenli <code>FLASK_SECRET_KEY</code></td><td><code>database.py</code> &amp; <code>_load_or_create_secret_key()</code></td></tr>
+        <tr><td><strong>A03: Injection (SQLi, XSS, CSV)</strong></td><td><code>?</code> parametreli SQL, Jinja2 auto-escape ve CSV formül ön eki (<code>'</code>) sterilizasyonu</td><td><code>app.py</code>: <code>sanitize_csv_cell()</code>, tüm sorgular</td></tr>
+        <tr><td><strong>A04: Insecure File Upload</strong></td><td>2 MB limit, uzantı beyaz listesi, magic-byte kontrolü, <code>secrets.token_hex(12)</code> adlandırma</td><td><code>app.py</code>: <code>detect_magic_image_type()</code>, <code>validate_and_save_photo()</code></td></tr>
+        <tr><td><strong>A05: Security Misconfiguration</strong></td><td>Katı CSP (<code>img-src 'self' data:</code>), DENY, nosniff, <code>SESSION_COOKIE_SECURE</code>, <code>ProxyFix</code></td><td><code>app.py</code>: <code>apply_security_headers()</code>, <code>ProxyFix</code></td></tr>
+        <tr><td><strong>A07: Auth &amp; Brute-Force</strong></td><td>Sabit pencereli IP rate-limit (5/300 sn → 429) ve sabit zamanlı HMAC CSRF doğrulaması</td><td><code>app.py</code>: <code>record_failed_login()</code>, <code>validate_csrf()</code></td></tr>
+        <tr><td><strong>A09: Logging &amp; Monitoring</strong></td><td>Giriş, kilit, talep/duyuru değişimi ve <code>CSV_EXPORT</code> kayıtlarının değişmez günlüğü</td><td><code>app.py</code>: <code>log_audit_event()</code> → <code>audit_logs</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. BÖLÜM: GERÇEKLEŞTİRİM -->
+  <section class="page-break">
+    <h1 class="chapter-title">4. BÖLÜM — GERÇEKLEŞTİRİM <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <p>
+      İlk yarıda teslim edilen çekirdek portalın üzerine ikinci yarıda söz verilen tüm modüller, canlı yayın güvenlik önlemleri
+      ve üretim yapılandırmaları eksiksiz olarak geliştirilmiştir. İlk yarı arşivi (<code>CIKTI_ALINACAKLAR/</code>) ve mevcut
+      veritabanı yapısı korunmuştur.
+    </p>
+
+    <h2 class="section-title">4.1. Tamamlanan Uygulama Modülleri ve Dosya Yapısı</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 195px;">Dosya / Dizin</th>
+          <th>Sorumlu</th>
+          <th>Final Sürüm İşlevi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>app.py</code> &amp; <code>wsgi.py</code></td><td>Ali Eren Kocaman</td><td>Ana Flask uygulaması, RBAC, CSRF, Rate-Limit, Magic-Byte upload, CSV dışa aktarım, <code>/robots.txt</code>, <code>ProxyFix</code> ve Gunicorn giriş noktası.</td></tr>
+        <tr><td><code>database.py</code></td><td>M. Sefa Şimşek</td><td>4 tablolu SQLite şeması, veri kayıpsız <code>photo_filename</code> migrasyonu, yeni indeksler ve otomatik Batman demo verileri.</td></tr>
+        <tr><td><code>templates/*.html</code> &amp; <code>static/</code></td><td>Berat Şahinalp</td><td>Akademik uyarı bandı, <code>noindex</code>, fotoğraf yükleme/görüntüleme, saf inline SVG grafikler, <code>@media print</code> özet ve minimal Vanilla JS.</td></tr>
+        <tr><td><code>tests/test_portal.py</code></td><td>M. Sefa Şimşek</td><td>İzole geçici DB üzerinde çalışan 21 adet birim, entegrasyon ve OWASP sızma testi.</td></tr>
+        <tr><td><code>scripts/backup_db.py</code></td><td>M. Sefa Şimşek</td><td><code>sqlite3.Connection.backup()</code> ile çevrimiçi yedekleme ve son 7 yedek rotasyonu.</td></tr>
+        <tr><td><code>deploy/*</code></td><td>Ali Eren Kocaman</td><td><code>belediye-portal.service</code> (systemd) ve <code>nginx-belediye.conf</code> (<code>belediye.alierenkocaman.tr</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">4.2. Akademik Etik Uyarı Bandı ve Arama Motoru Koruması (Canlı Yayın Güvenliği)</h2>
+    <div class="warn-callout">
+      <strong>Canlı Yayın Etik ve Hukuki Koruma Politikası:</strong> Prototip kamuya açık alan adında
+      (<code>belediye.alierenkocaman.tr</code>) demo amaçlı yayınlandığından, gerçek vatandaşların resmi Batman Belediyesi
+      platformuyla karıştırmaması için 3 katmanlı koruma uygulanmıştır:
+      <ol style="margin-top: 6px; margin-bottom: 0;">
+        <li><code>templates/base.html</code> en üstüne tüm sayfalarda sabit (<code>position: sticky</code>) amber renkli (<code>#FEF3C7</code> / <code>#92400E</code>) <strong>Akademik Dönem Projesi Demosu</strong> uyarı şeridi eklendi.</li>
+        <li>Tüm HTML sayfalarının <code>&lt;head&gt;</code> bölümüne <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> etiketi ve Nginx yapılandırmasına <code>X-Robots-Tag: noindex, nofollow</code> başlığı eklendi.</li>
+        <li><code>app.py</code> içine <code>/robots.txt</code> rotası (<code>User-agent: *\nDisallow: /\n</code>) eklenerek arama motoru tarayıcılarının siteyi indekslemesi engellendi.</li>
+      </ol>
+    </div>
+
+    <!-- 5. BÖLÜM: DOĞRULAMA VE GEÇERLEME -->
+    <h1 class="chapter-title" style="margin-top: 18px;">5. BÖLÜM — YAZILIM DOĞRULAMA VE GEÇERLEME <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <p>
+      Sistemin doğruluğu ve siber dayanıklılığı, Python <code>unittest</code> ve Flask <code>test_client()</code> ile yazılan
+      <code>tests/test_portal.py</code> paketi üzerinden gerçek çalışma ortamında doğrulanmıştır. Test paketi çalıştırıldığında
+      <strong>21 testin 21'i (%100)</strong> sıfır hata ile geçmiştir (<code>Ran 21 tests in 98.926s — OK</code>; sürenin büyük kısmı
+      her izole testte PBKDF2-SHA256 kriptografik hash üretiminden kaynaklanmaktadır).
+    </p>
+
+    <h2 class="section-title">5.1. Otomatik Test ve Sızma Testi Gerçek Sonuç Tablosu (21 / 21 Geçti)</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 110px;">Kategori</th>
+          <th style="width: 55px;">Adet</th>
+          <th>Doğrulanan Test Senaryoları (<code>tests/test_portal.py</code>)</th>
+          <th style="width: 75px;">Sonuç</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Birim Testleri (UnitTests)</strong></td>
+          <td>6 / 6</td>
+          <td>Benzersiz takip kodu üretimi (<code>BTM-YIL-XXXX</code>), PBKDF2-SHA256 parola hash doğrulaması, 5 denemede kilitlenen sabit pencereli rate-limiter, CSV Injection sterilizasyonu (<code>= + - @ \t \r</code>), JPEG/PNG/WEBP magic-byte algılama ve eski DB'ye <code>photo_filename</code> migrasyonu.</td>
+          <td><span class="status-pill pill-done">GEÇTİ</span></td>
+        </tr>
+        <tr>
+          <td><strong>Entegrasyon Testleri (IntegrationTests)</strong></td>
+          <td>7 / 7</td>
+          <td>Tüm genel sayfalar (<code>200 OK</code> + Akademik Bant + <code>noindex</code>), <code>/robots.txt</code> doğrulaması, PNG/JPEG/WEBP fotoğraflı talep oluşturma ve takip ekranı (<code>Başvuru Özetini Yazdır</code>), admin paneli talep güncelleme ve inline SVG grafikler, duyuru ekleme/arama, UTF-8 BOM'lu CSV dışa aktarım ve <code>CSV_EXPORT</code> audit kaydı.</td>
+          <td><span class="status-pill pill-done">GEÇTİ</span></td>
+        </tr>
+        <tr>
+          <td><strong>Güvenlik / Sızma Testleri (SecurityTests)</strong></td>
+          <td>8 / 8</td>
+          <td>SQLi payload (<code>' OR 1=1 --</code>) engeli, XSS payload (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>) HTML kaçışı, CSRF tokensız POST → <code>403</code>, 5 hatalı giriş → <code>429</code>, sahte <code>shell.php.jpg</code> yükleme reddi (magic-byte), &gt;2 MB dosya → <code>413</code>, <code>personel</code> rolünün Audit Logs erişimi → <code>403</code>, CSP &amp; güvenlik başlıkları.</td>
+          <td><span class="status-pill pill-done">GEÇTİ</span></td>
+        </tr>
+        <tr class="total-row">
+          <td>TOPLAM</td>
+          <td>21 / 21</td>
+          <td><code>python -m unittest discover -s tests -v</code> — Başarı Oranı: %100 (0 Hata, 0 Başarısız)</td>
+          <td>OK</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">5.2. Kullanıcı Kabul Testi (UAT) Onay Tablosu</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 65px;">UAT</th>
+          <th>Senaryo</th>
+          <th>Beklenen Sonuç</th>
+          <th style="width: 85px;">Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>UAT-01</strong></td><td>Vatandaşın saha fotoğrafıyla talep oluşturup takip kodu alması</td><td>Fotoğraf <code>static/uploads/</code> içine rastgele isimle kaydolur, kod kopyalanabilir.</td><td><span class="status-pill pill-done">Onaylandı</span></td></tr>
+        <tr><td><strong>UAT-02</strong></td><td>Vatandaşın takip koduyla sorgulayıp "Başvuru Özetini Yazdır" basması</td><td>Temiz A4 yazdırma çıktısı üretilir, navigasyon/uyarı bandı baskıda gizlenir.</td><td><span class="status-pill pill-done">Onaylandı</span></td></tr>
+        <tr><td><strong>UAT-03</strong></td><td>Personelin panelde SVG istatistikleri görüp CSV indirmesi</td><td>Grafikler internetsiz görünür; Excel'de Türkçe karakterler bozulmaz, formül çalışmaz.</td><td><span class="status-pill pill-done">Onaylandı</span></td></tr>
+        <tr><td><strong>UAT-04</strong></td><td>Personel ve Admin rollerinin yetki ayrımı</td><td>Admin Audit Logs'u görür; Personel <code>?sekme=denetim</code> URL'sinde 403 alır.</td><td><span class="status-pill pill-done">Onaylandı</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. BÖLÜM: KURULUM, YEDEKLEME VE BAKIM -->
+  <section class="page-break">
+    <h1 class="chapter-title">6. BÖLÜM — KURULUM, YEDEKLEME VE BAKIM <span class="status-pill pill-done">TAMAMLANDI</span></h1>
+
+    <h2 class="section-title">6.1. Canlı Yayın (Production) Dağıtım Mimarisi (Gunicorn + Systemd + Nginx)</h2>
+    <p>
+      Uygulama yerel geliştirme ortamında <code>python app.py</code> komutuyla anında çalışırken, canlı Linux (Ubuntu) sunucu
+      ortamında doğrudan Flask geliştirme sunucusu yerine <strong>Nginx Reverse Proxy (HTTPS/TLS) → Gunicorn WSGI (2 worker,
+      127.0.0.1:5050) → Systemd Servis Yönetimi</strong> mimarisiyle yayınlanacak biçimde yapılandırılmıştır.
+    </p>
+
+    <div class="svg-box avoid-break">
+      <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production Dağıtım Mimarisi">
+        <defs>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a44"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="820" height="225" fill="#ffffff"/>
+
+        <!-- İstemci -->
+        <rect x="16" y="48" width="150" height="82" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="2"/>
+        <text x="91" y="75" text-anchor="middle" fill="#0f2a44" font-size="10.2" font-weight="bold">Vatandaş / Personel</text>
+        <text x="91" y="93" text-anchor="middle" fill="#334155" font-size="8.6">HTTPS (443)</text>
+        <text x="91" y="109" text-anchor="middle" fill="#1d4e89" font-size="8.2">belediye.alierenkocaman.tr</text>
+
+        <!-- Nginx -->
+        <rect x="206" y="34" width="180" height="110" rx="6" fill="#0f2a44" stroke="#c99e32" stroke-width="2"/>
+        <text x="296" y="58" text-anchor="middle" fill="#ffd966" font-size="10.5" font-weight="bold">Nginx Reverse Proxy</text>
+        <text x="296" y="76" text-anchor="middle" fill="#ffffff" font-size="8.5">TLS / Certbot • 5M Limit</text>
+        <text x="296" y="92" text-anchor="middle" fill="#ffffff" font-size="8.5">X-Forwarded-For / Proto</text>
+        <text x="296" y="108" text-anchor="middle" fill="#cbd5e1" font-size="8.3">/static/ 7 Gün Önbellek</text>
+        <text x="296" y="125" text-anchor="middle" fill="#cbd5e1" font-size="8.3">X-Robots-Tag: noindex</text>
+
+        <!-- Systemd + Gunicorn -->
+        <rect x="426" y="34" width="185" height="110" rx="6" fill="#fffbeb" stroke="#c99e32" stroke-width="2"/>
+        <text x="518" y="58" text-anchor="middle" fill="#92400e" font-size="10.3" font-weight="bold">Systemd + Gunicorn</text>
+        <text x="518" y="76" text-anchor="middle" fill="#1e293b" font-size="8.5">gunicorn -w 2 127.0.0.1:5050</text>
+        <text x="518" y="92" text-anchor="middle" fill="#1e293b" font-size="8.5">BEHIND_PROXY=1 (ProxyFix)</text>
+        <text x="518" y="108" text-anchor="middle" fill="#1e293b" font-size="8.5">SESSION_COOKIE_SECURE=1</text>
+        <text x="518" y="125" text-anchor="middle" fill="#1e293b" font-size="8.3">FLASK_SECRET_KEY (Env)</text>
+
+        <!-- SQLite + Backup -->
+        <rect x="650" y="24" width="154" height="72" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+        <text x="727" y="48" text-anchor="middle" fill="#166534" font-size="10" font-weight="bold">SQLite (belediye.db)</text>
+        <text x="727" y="65" text-anchor="middle" fill="#1e293b" font-size="8.4">static/uploads/ (2 MB)</text>
+        <text x="727" y="81" text-anchor="middle" fill="#1e293b" font-size="8.2">audit_logs &amp; requests</text>
+
+        <rect x="650" y="122" width="154" height="76" rx="6" fill="#f0f9ff" stroke="#1d4e89" stroke-width="1.8"/>
+        <text x="727" y="145" text-anchor="middle" fill="#1d4e89" font-size="9.6" font-weight="bold">Cron: backup_db.py</text>
+        <text x="727" y="162" text-anchor="middle" fill="#334155" font-size="8.3">Her Gün 23:59 Online</text>
+        <text x="727" y="178" text-anchor="middle" fill="#334155" font-size="8.3">backups/ (Son 7 Yedek)</text>
+
+        <!-- Oklar -->
+        <line x1="166" y1="89" x2="200" y2="89" stroke="#0f2a44" stroke-width="2" marker-end="url(#arr-p)"/>
+        <line x1="386" y1="89" x2="420" y2="89" stroke="#0f2a44" stroke-width="2" marker-end="url(#arr-p)"/>
+        <line x1="611" y1="62" x2="644" y2="62" stroke="#0f2a44" stroke-width="2" marker-end="url(#arr-p)"/>
+        <line x1="727" y1="96" x2="727" y2="117" stroke="#1d4e89" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-p)"/>
+
+        <text x="410" y="210" text-anchor="middle" fill="#475569" font-size="8.8">
+          Hazır Yapılandırma Dosyaları: wsgi.py • deploy/belediye-portal.service • deploy/nginx-belediye.conf • scripts/backup_db.py
+        </text>
+      </svg>
+      <div class="svg-caption">Şekil 6.1: Linux Canlı Yayın (Production) ve Günlük Yedekleme Dağıtım Mimarisi</div>
+    </div>
+
+    <h2 class="section-title">6.2. Günlük Yedekleme Politikası (<code>scripts/backup_db.py</code> &amp; Cron)</h2>
+    <p>
+      SQLite veritabanının aktif çalışma anında kopyalanırken bozulmaması için dosya kopyalama (<code>cp</code>) yerine Python'un
+      yerleşik <code>sqlite3.Connection.backup()</code> çevrimiçi yedekleme API'si kullanılmıştır. Betik <code>backups/belediye_YYYYMMDD_HHMMSS.db</code>
+      formatında yedek üretir ve disk dolmasını önlemek için en son <strong>7 yedeği</strong> koruyup eskileri otomatik siler.
+      Gerçekleştirilen doğrulama çalıştırmasında <code>backups/belediye_20261219_234017.db (56.0 KB)</code> yedeği başarıyla alınmıştır.
+    </p>
+    <pre class="code-box"># Ubuntu Cron Zamanlayıcısı (Her gün saat 23:59'da otomatik çevrimiçi yedekleme)
+59 23 * * * /opt/batman-belediyesi-ym-projesi/venv/bin/python /opt/batman-belediyesi-ym-projesi/scripts/backup_db.py &gt;&gt; /var/log/belediye-backup.log 2&gt;&amp;1</pre>
+
+    <h2 class="section-title">6.3. Bakım, İzleme ve Hizmet Düzeyi (SLA) Politikası</h2>
+    <table class="data-table avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 140px;">Öncelik / Olay</th>
+          <th>Örnek Durum</th>
+          <th style="width: 115px;">Müdahale (SLA)</th>
+          <th>Sorumlu ve Aksiyon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>P1 — Kritik Güvenlik</strong></td><td>Ardışık <code>RATE_LIMIT_BLOCK</code>, yetkisiz erişim girişimi veya servis kesintisi</td><td>&lt; 2 Saat</td><td>Sistem Yöneticisi: <code>audit_logs</code> &amp; Nginx log incelemesi, IP engelleme, gerekirse <code>backups/</code> geri yükleme.</td></tr>
+        <tr><td><strong>P2 — Yüksek İşlevsel</strong></td><td>Fotoğraf yükleme, talep kaydı veya CSV dışa aktarım hatası</td><td>&lt; 24 Saat</td><td>Backend Sorumlusu: <code>unittest</code> ile hata yeniden üretimi, yama ve Gunicorn yeniden başlatma.</td></tr>
+        <tr><td><strong>P3 — Normal İyileştirme</strong></td><td>Yeni mahalle ekleme, rapor metni veya arayüz düzenlemesi</td><td>&lt; 72 Saat</td><td>Arayüz / DB Sorumlusu: Planlı sürüm güncellemesi ve regresyon testlerinin çalıştırılması.</td></tr>
+        <tr><td><strong>Rutin Bakım</strong></td><td>Haftalık yedek bütünlük kontrolü ve <code>audit_logs</code> gözden geçirmesi</td><td>Haftalık</td><td>Veritabanı Sorumlusu: <code>backup_db.py</code> çıktısı ve disk alanı doğrulaması.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-callout">
+      <strong>Sonuç:</strong> Batman Belediyesi Yalın Kurumsal Web Portalı, Yazılım Mühendisliği dersinin tüm kuramsal ve
+      uygulamalı yaşam döngüsü adımlarını eksiksiz yerine getirmiş; güvenlikten ödün vermeden yalın, test edilmiş, belgelenmiş
+      ve canlı yayına hazır bir mühendislik ürünü olarak teslim edilmiştir.
+    </div>
+  </section>
+</div>
+</body>
+</html>

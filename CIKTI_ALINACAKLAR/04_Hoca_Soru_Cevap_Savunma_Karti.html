@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hoca / Jüri Soru-Cevap Savunma Kartı</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .wrap { max-width: 178mm; margin: 0 auto; }
+    .page-break { page-break-before: always; break-before: page; }
+    .header {
+      background-color: #0f2a44;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-bottom: 3px solid #c99e32;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .header h1 { font-size: 12.5pt; margin: 0; }
+    .header p { font-size: 8.5pt; margin: 3px 0 0 0; color: #e2e8f0; }
+    .qa-card {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4e89;
+      border-radius: 4px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      page-break-inside: avoid;
+    }
+    .q-title {
+      font-weight: 700;
+      color: #0f2a44;
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+    .a-text {
+      margin: 0;
+      color: #1e293b;
+    }
+    code {
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.4pt;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>BATMAN BELEDİYESİ PORTALI — HOCA / LAB JÜRİSİ SAVUNMA KARTI (1/2)</h1>
+    <p>Sunum Öncesi Hızlı Tekrar • 12 Kritik Teknik &amp; Mühendislik Sorusu (Dr. Hafzullah İŞ &amp; Araş. Gör. Mine Onat)</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">1. Neden Django/React yerine Flask, SQLite ve saf HTML/CSS seçtiniz?</div>
+    <p class="a-text">
+      Proje kapsamında amacımız gereksiz soyutlamalar arkasına saklanmadan tüm mimariyi ve güvenliği satır bazında açıklayabilmektir.
+      Flask + Python dahili <code>sqlite3</code> + saf CSS3 sayesinde kurulum internet gerektirmeden 10 saniyede tamamlanır ve
+      sistemin her katmanı (SQL sorgusu, CSRF, rate-limit) doğrudan kendi yazdığımız kodla denetlenir.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">2. SQL Injection saldırısını kodunuzda tam olarak nasıl ve nerede önlediniz?</div>
+    <p class="a-text">
+      Hiçbir SQL sorgusunda string birleştirme (f-string veya <code>+</code>) kullanmadık. <code>app.py</code> içindeki
+      <code>/duyurular</code> arama sorgusunda ve tüm <code>INSERT/UPDATE/SELECT</code> işlemlerinde SQLite yer tutucusu
+      (<code>?</code>) ile parametreli sorgu kullandık; kategori gibi alanları da sunucu tarafında beyaz liste (<code>ANNOUNCEMENT_CATEGORIES</code>) ile doğruladık.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">3. XSS (Cross-Site Scripting) ve CSRF saldırılarına karşı hangi önlemler var?</div>
+    <p class="a-text">
+      XSS için Jinja2 şablon motorunun varsayılan auto-escaping özelliği ve <code>app.py</code> içindeki <code>apply_security_headers()</code>
+      fonksiyonundaki katı <code>Content-Security-Policy</code> başlığı aktif çalışır. CSRF için her oturumda <code>generate_csrf_token()</code>
+      ile 32 baytlık rastgele token üretilir ve her POST işleminde <code>validate_csrf()</code> içinde <code>hmac.compare_digest()</code> ile doğrulanır.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">4. Kullanıcı şifreleri veritabanında nasıl saklanıyor ve nasıl doğrulanıyor?</div>
+    <p class="a-text">
+      Parolalar kesinlikle düz metin veya zayıf MD5/SHA1 ile tutulmuyor. <code>database.py</code> içinde
+      <code>generate_password_hash(..., method="pbkdf2:sha256", salt_length=16)</code> ile her kullanıcıya özel tuz (salt) eklenerek
+      hashleniyor; girişte <code>app.py</code> içindeki <code>check_password_hash()</code> fonksiyonuyla doğrulanıyor.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">5. Kaba kuvvet (Brute-Force) saldırılarına karşı nasıl bir algoritma yazdınız?</div>
+    <p class="a-text">
+      <code>app.py</code> dosyasında sabit pencereli (Fixed-Window) IP bazlı rate-limiting algoritması (<code>is_ip_blocked</code> ve
+      <code>record_failed_login</code>) geliştirdik. Aynı IP adresinden 300 saniye içinde 5 hatalı giriş yapılırsa IP 5 dakika kilitlenir,
+      sistem HTTP <code>429</code> döndürür ve olayı <code>audit_logs</code> tablosuna <code>RATE_LIMIT_BLOCK</code> olarak yazar.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">6. Rol Tabanlı Erişim Kontrolünü (RBAC) ve Audit Log yapısını nasıl kurguladınız?</div>
+    <p class="a-text">
+      Sistemde <code>admin</code> ve <code>personel</code> olmak üzere iki rol vardır ve <code>@login_required</code> ile
+      <code>@admin_required</code> dekoratörleriyle korunur. Her iki rol de talep yanıtlayıp duyuru ekleyebilir; ancak
+      <code>/panel?sekme=denetim</code> üzerindeki Güvenlik Denetim Kayıtları (<code>audit_logs</code>) yalnızca <code>admin</code> rolüne açıktır.
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="header">
+    <h1>BATMAN BELEDİYESİ PORTALI — HOCA / LAB JÜRİSİ SAVUNMA KARTI (2/2)</h1>
+    <p>Algoritmalar, Proje Yönetimi, Bütçe Hesabı ve İkinci Yarı Planı</p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">7. Vatandaş takip kodu üretirken çakışma olursa ne oluyor?</div>
+    <p class="a-text">
+      <code>app.py</code> içindeki <code>generate_unique_tracking_code()</code> fonksiyonu kriptografik olarak güvenli
+      <code>secrets.randbelow(9000) + 1000</code> ile <code>BTM-2026-XXXX</code> formatında kod üretir ve veritabanındaki
+      indeksli <code>tracking_code</code> (<code>UNIQUE</code>) sütununda sorgulama yapar; çakışma olursa döngü yeni kod üretir.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">8. Neden Artımlı/Yinelemeli + Çevik hibrit yaşam döngüsü modelini seçtiniz?</div>
+    <p class="a-text">
+      Kamu projelerinde veri güvenliği ve gereksinimlerin (SRS) baştan net olması gerekir; öte yandan laboratuvar dersinde ilk yarıda
+      çalışan bir prototip teslim etmemiz gerekiyor. Hibrit model sayesinde analiz/tasarımı baştan sağlam kurup geliştirmeyi
+      2 haftalık çalışan artımlara böldük.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">9. Maliyet ve adam-ay hesabını raporda neye göre yaptınız?</div>
+    <p class="a-text">
+      14 haftalık dönemde 4 ekip üyesinin haftalık ortalama 10 saat çalışmasıyla toplam 560 adam-saat (yaklaşık 3,5 adam-ay) iş gücü
+      hesapladık. Açık kaynak araçlar seçildiği için yazılım lisans maliyeti 0 TL; geliştirici saatlik emeği, donanım amortismanı ve
+      test/dokümantasyon giderleriyle toplam 132.000 TL bütçe çıkardık.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">10. 4 kişilik ekipte anlaşmazlık veya gecikme krizi çıkarsa nasıl yönetiyorsunuz?</div>
+    <p class="a-text">
+      Haftada iki kez kısa senkronizasyon toplantısı yapıp kararları toplantı tutanağına bağlıyoruz. Teknik fikir ayrılıklarında
+      performans, güvenlik ve basitlik kriterleriyle Takım Lideri hakemlik eder; bir üye 48 saatten fazla gecikirse en yakın modül
+      sorumlusu çapraz destek vererek takvimi korur.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">11. Demo yaparken veritabanı yoksa veya sıfırlanırsa sistem nasıl ayağa kalkıyor?</div>
+    <p class="a-text">
+      <code>app.py</code> başlarken <code>init_db()</code> fonksiyonunu otomatik çağırır. Eğer <code>belediye.db</code> yoksa
+      tabloları oluşturur ve Batman mahallelerine ait 6 duyuru, 5 örnek takip kodlu talep, <code>admin</code> ve
+      <code>personel</code> hesaplarını otomatik olarak yükler.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="q-title">12. Bu ilk yarı teslimiyse ikinci yarıda projeye neler ekleyeceksiniz?</div>
+    <p class="a-text">
+      İkinci yarıda vatandaşların taleplerine saha fotoğrafı yükleyebilmesi (uzantı ve boyut doğrulamalı), yönetici panelinden
+      CSV/PDF rapor dışa aktarımı, mahalle bazlı yoğunluk istatistikleri, otomatik <code>unittest</code>/sızma test paketi ve
+      günlük otomatik <code>belediye.db</code> yedekleme politikası eklenecektir.
+    </p>
+  </div>
+</div>
+</body>
+</html>

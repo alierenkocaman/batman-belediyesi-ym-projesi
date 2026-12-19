@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa — T.C. Batman Belediyesi{% endblock %}
+
+{% block content %}
+<section class="hero-box">
+  <div>
+    <h1>Batman Belediyesi Dijital Beyaz Masa ve Kurumsal Duyuru Portalı</h1>
+    <p>
+      Şeffaf, hızlı ve erişilebilir belediyecilik anlayışıyla ihale ve duyuruları takip edin;
+      üyelik gerektirmeden mahalle bazlı talep/şikayet oluşturup takip kodunuzla anlık sonuç alın.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('create_request') }}" class="btn btn-gold">Yeni Talep / Şikayet Oluştur</a>
+      <a href="{{ url_for('announcements') }}" class="btn btn-outline-light">Tüm Duyuru ve İhaleler</a>
+    </div>
+  </div>
+
+  <!-- Hızlı Takip Kodu Sorgulama Kutusu -->
+  <div class="quick-track-card">
+    <h2>Başvuru Durumu Sorgula</h2>
+    <p>Başvuru sonrası size verilen takip kodunu girerek belediye yanıtını görüntüleyin.</p>
+    <form method="get" action="{{ url_for('track_request') }}">
+      <div class="form-group">
+        <label for="quick-code">Takip Kodu</label>
+        <input
+          type="text"
+          id="quick-code"
+          name="kod"
+          placeholder="Örn: BTM-2026-4821"
+          required
+        >
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Durumu Sorgula</button>
+    </form>
+  </div>
+</section>
+
+<!-- Özet İstatistik Kartları -->
+<section class="stats-grid" aria-label="Portal İstatistikleri">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_requests }}</div>
+    <div class="stat-label">Toplam Vatandaş Başvurusu</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.solved_requests }}</div>
+    <div class="stat-label">Çözüme Kavuşturulan Talep</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.active_announcements }}</div>
+    <div class="stat-label">Yayındaki Duyuru ve İhale</div>
+  </div>
+</section>
+
+<!-- Son Duyurular ve İhaleler -->
+<section>
+  <div class="section-header">
+    <h2>Son Duyurular, İhaleler ve Etkinlikler</h2>
+    <a href="{{ url_for('announcements') }}" class="btn btn-secondary btn-sm">Tümünü Görüntüle</a>
+  </div>
+
+  <div class="cards-grid">
+    {% for item in latest_announcements %}
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-{{ item.category|lower|replace('i̇', 'i')|replace('ı', 'i')|replace('İ', 'i') }}">
+            {{ item.category }}
+          </span>
+          <span>{{ item.created_at }}</span>
+        </div>
+        <h3 class="card-title">{{ item.title }}</h3>
+        <p class="card-text">{{ item.summary }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

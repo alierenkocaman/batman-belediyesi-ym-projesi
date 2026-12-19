@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Duyurular ve İhaleler — T.C. Batman Belediyesi{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h1 class="page-title">Kurumsal Duyurular, İhaleler ve Etkinlikler</h1>
+</div>
+<p class="page-intro">
+  Kategori seçerek veya anahtar kelime yazarak Batman Belediyesi resmi duyuru ve ihale arşivinde arama yapabilirsiniz.
+</p>
+
+<!-- SQLite parametreli LIKE ve kategori filtresi formu -->
+<form method="get" action="{{ url_for('announcements') }}" class="filter-bar">
+  <div class="filter-field">
+    <label for="kategori">Kategori Filtresi</label>
+    <select id="kategori" name="kategori">
+      <option value="">Tüm Kategoriler</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="q">Anahtar Kelime Ara</label>
+    <input
+      type="text"
+      id="q"
+      name="q"
+      value="{{ search_query }}"
+      placeholder="Örn: Gültepe, su kesintisi, asfalt..."
+    >
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <a href="{{ url_for('announcements') }}" class="btn btn-secondary">Temizle</a>
+  </div>
+</form>
+
+{% if announcements %}
+  <div class="cards-grid">
+    {% for item in announcements %}
+      <article class="card">
+        <div class="card-meta">
+          {% if item.category == 'Duyuru' %}
+            <span class="badge badge-duyuru">Duyuru</span>
+          {% elif item.category == 'İhale' %}
+            <span class="badge badge-ihale">İhale</span>
+          {% elif item.category == 'Etkinlik' %}
+            <span class="badge badge-etkinlik">Etkinlik</span>
+          {% else %}
+            <span class="badge badge-acil">Acil</span>
+          {% endif %}
+          <span>{{ item.created_at }} • {{ item.published_by }}</span>
+        </div>
+        <h2 class="card-title">{{ item.title }}</h2>
+        <p class="card-text"><strong>Özet:</strong> {{ item.summary }}</p>
+        <p class="card-text">{{ item.content }}</p>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <p>Seçilen kriterlere uygun duyuru veya ihale kaydı bulunamadı.</p>
+  </div>
+{% endif %}
+{% endblock %}

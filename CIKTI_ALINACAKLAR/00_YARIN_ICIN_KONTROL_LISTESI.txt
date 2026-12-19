@@ -1,0 +1,49 @@
+BATMAN BELEDİYESİ YALIN KURUMSAL WEB PORTALI
+YARIN SABAH ÇIKTI ALMA VE LABORATUVAR SUNUM KONTROL LİSTESİ
+========================================================================
+
+1. YAZDIRILACAK DOSYALAR (Chrome ile aç -> Ctrl+P -> PDF/Yazıcı, Kenar Boşluğu: Varsayılan):
+   * ÖNEMLİ: Chrome yazdırma ayarlarında 'Arka plan grafikleri' seçeneğini mutlaka açın.
+   [ ] 01_Arastirma_Uygulama_Raporu_Ilk_Yari.html  --> Yaklaşık 8–9 sayfa (Kapak + İçindekiler + 6 Bölüm + 5 SVG Diyagram)
+   [ ] 02_Is_Akisi_Raporu_1.html                     --> 1 sayfa (4 ekip üyesi ıslak imza atacak)
+   [ ] 03_Teknik_Gozden_Gecirme_Toplantisi_Tutanagi.html --> 2 sayfa (Toplantı 1 ve 2, 4 ekip üyesi imzalayacak)
+   [ ] 04_Hoca_Soru_Cevap_Savunma_Karti.html         --> 2 sayfa (Sunum öncesi okumak için; hocaya verilmez, elde tutulur)
+
+2. WORD (.DOCX) DÜZENLEME YEDEĞİ:
+   [ ] Aynı klasörde 01_Arastirma_Uygulama_Raporu_Ilk_Yari.docx ve 02_Is_Akisi_Raporu_1.docx hazırdır.
+   [ ] Küçük metin veya isim düzeltmesi gerekirse Word ile açıp düzenleyebilirsiniz.
+
+3. İMZALARI UNUTMAYIN:
+   [ ] Sabah laboratuvara girmeden önce İş Akışı Raporu ve 2 Toplantı Tutanağı'nın altındaki imza kutularını 4 kişi imzalayın.
+
+4. UYGULAMAYI LABORATUVARDA ÇALIŞTIRMA ADIMLARI:
+   [ ] Proje klasöründe terminal açın:
+       cd batman-belediyesi-ym-projesi
+       pip install -r requirements.txt   (internet yoksa zaten kuruluysa gerek yok)
+       python app.py
+   [ ] Tarayıcıda http://127.0.0.1:5000 adresini açın.
+
+5. DEMO HESAPLARI VE ÖRNEK TAKİP KODLARI:
+   - Admin Girişi    : Kullanıcı adı: admin     | Parola: Batman2026!Admin
+   - Personel Girişi : Kullanıcı adı: personel  | Parola: Batman2026!Pers
+   - Örnek Kodlar    : BTM-2026-4821 (İnceleniyor), BTM-2026-3190 (Çözüldü), BTM-2026-5504 (Alındı)
+
+6. CANLI SUNUM AKIŞI (ÖNERİLEN 3 DAKİKALIK DEMO):
+   - Ana sayfa istatistiklerini ve Batman duyurularını gösterin.
+   - /duyurular sayfasında "İhale" filtresi + "Gültepe" araması yapın.
+   - /talep-olustur ile yeni bir mahalle talebi oluşturup üretilen BTM-2026-XXXX kodunu kopyalayın.
+   - /talep-sorgula üzerinden bu kodu sorgulayın.
+   - /giris ekranında "admin" hesabıyla giriş yapıp talebin durumunu "Çözüldü" yapın ve "Güvenlik Denetim Kayıtları (Audit Logs)" sekmesini gösterin.
+
+7. GÜVENLİK SORUSU GELİRSE GÖSTERİLECEK DOSYA:
+   - app.py (CSRF, Fixed-Window Rate-Limit, RBAC, Security Headers, Audit Log)
+   - database.py (PBKDF2-SHA256 hashleme, parametreli SQLite sorguları)
+
+8. YEDEK ÖNLEM:
+   - Tüm proje klasörünü bir USB belleğe de kopyalayın.
+
+9. BAŞVURU KONTROLÜ:
+   - belediye.db dosyasının proje kök klasöründe mevcut olduğunu kontrol edin.
+
+10. SAVUNMA KARTINI OKUMA:
+   - 04_Hoca_Soru_Cevap_Savunma_Karti.html içindeki 12 soruyu sunumdan 15 dakika önce ekipçe okuyun.

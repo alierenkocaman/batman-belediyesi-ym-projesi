@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Sunumu — Batman Belediyesi Yalın Kurumsal Web Portalı (12 Slayt)</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0f2a44;
+      --navy-deep: #091b2d;
+      --blue: #1d4e89;
+      --gold: #c99e32;
+      --bg-slide: #ffffff;
+      --muted: #475569;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --green: #166534;
+      --green-bg: #dcfce7;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b1929;
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg-slide);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 56px 26px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide.slide-cover {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--blue) 100%);
+      color: #ffffff;
+    }
+
+    .slide-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 65%, var(--gold) 100%);
+    }
+
+    .slide-cover .slide-top-accent {
+      background: linear-gradient(90deg, var(--gold) 0%, #f5d061 50%, var(--gold) 100%);
+    }
+
+    .slide-header {
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .slide-kicker {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.18;
+      margin-top: 2px;
+    }
+
+    .slide-badge {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-left: 4px solid var(--gold);
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+
+    .box-gold {
+      border-top-color: var(--gold);
+      background: #fffdf5;
+    }
+
+    .box-green {
+      border-top-color: #16a34a;
+      background: #f4fdf7;
+    }
+
+    .box-dark {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-top: 4px solid var(--gold);
+    }
+
+    .box h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .box-dark h3 {
+      color: #ffd966;
+    }
+
+    .box p, .box li {
+      font-size: 0.96rem;
+      line-height: 1.48;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    table.s-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    table.s-table th,
+    table.s-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.s-table th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    table.s-table tr.hl td {
+      background: #eef3f9;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #86efac;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-gold {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f2a44;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 0.86em;
+    }
+
+    .box-dark code {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffd966;
+    }
+
+    pre.mini-code {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 5px;
+      border-left: 4px solid var(--gold);
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .kpi-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .slide-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .slide-cover .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.25);
+      color: #cbd5e1;
+    }
+
+    /* Ekran Üstü Kontrol Çubuğu (Yazdırırken Gizlenir) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(9, 27, 45, 0.9);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      color: #ffffff;
+      font-size: 0.82rem;
+    }
+
+    .controls button {
+      background: var(--gold);
+      color: #091b2d;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .controls button:hover {
+      background: #e5b843;
+    }
+
+    .svg-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Yatay A4 PDF Yazdırma Kuralları */
+    @media print {
+      body {
+        overflow: visible;
+        background: #ffffff;
+        height: auto;
+        width: auto;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck {
+        width: auto;
+        height: auto;
+      }
+
+      .slide {
+        display: flex !important;
+        width: 297mm;
+        height: 210mm;
+        page-break-after: always;
+        break-after: page;
+        padding: 12mm 16mm 10mm 16mm;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .controls {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- SLAYT 1: KAPAK & EKİP -->
+  <section class="slide slide-cover active">
+    <div class="slide-top-accent"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:0.95rem; font-weight:700; letter-spacing:0.8px; color:#ffd966;">
+        T.C. BATMAN ÜNİVERSİTESİ • BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ
+      </div>
+      <div style="background:rgba(201,158,50,0.2); border:1px solid #c99e32; color:#ffd966; padding:4px 12px; border-radius:4px; font-size:0.85rem; font-weight:700;">
+        FİNAL TESLİM &amp; CANLI YAYIN SUNUMU • ARALIK 2026
+      </div>
+    </div>
+
+    <div class="slide-body" style="gap:20px;">
+      <div>
+        <div style="font-size:1rem; color:#cbd5e1; margin-bottom:8px;">Yazılım Mühendisliği Dersi Laboratuvar ve Dönem Projesi</div>
+        <h1 style="font-size:2.6rem; font-weight:800; line-height:1.15; color:#ffffff; margin-bottom:12px;">
+          Batman Belediyesi Yalın Kurumsal Web Portalı<br>
+          <span style="color:#ffd966;">ve Vatandaş Talep Sistemi</span>
+        </h1>
+        <p style="font-size:1.05rem; color:#e2e8f0; max-width:900px;">
+          Harici CDN/ORM bağımlılığı olmadan Python 3 + Flask + SQLite3 + Saf HTML5/CSS3 ile geliştirilen,
+          OWASP güvenlik katmanlı, 21 otomatik testten geçmiş ve Linux (Gunicorn + Nginx) canlı yayına hazır kurumsal portal.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(201,158,50,0.6); border-radius:6px; padding:12px;">
+          <div style="color:#ffd966; font-weight:700; font-size:1rem;">Ali Eren Kocaman</div>
+          <div style="font-size:0.84rem; color:#e2e8f0; margin-top:4px;">Takım Lideri, Backend, Güvenlik Mimarisi &amp; Canlı Dağıtım</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(201,158,50,0.6); border-radius:6px; padding:12px;">
+          <div style="color:#ffd966; font-weight:700; font-size:1rem;">Elif İşcan</div>
+          <div style="font-size:0.84rem; color:#e2e8f0; margin-top:4px;">Sistem Çözümleme (SRS), Süreç Yönetimi, Raporlama &amp; Sunum</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(201,158,50,0.6); border-radius:6px; padding:12px;">
+          <div style="color:#ffd966; font-weight:700; font-size:1rem;">Berat Şahinalp</div>
+          <div style="font-size:0.84rem; color:#e2e8f0; margin-top:4px;">Arayüz Tasarımı (HTML5/CSS3/JS), SVG İstatistik &amp; UX</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(201,158,50,0.6); border-radius:6px; padding:12px;">
+          <div style="color:#ffd966; font-weight:700; font-size:1rem;">Muhammed Sefa Şimşek</div>
+          <div style="font-size:0.84rem; color:#e2e8f0; margin-top:4px;">Veritabanı (SQLite), Algoritmalar, Test Paketi &amp; Yedekleme</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(254,243,199,0.14); border-left:4px solid #ffd966; padding:8px 14px; font-size:0.88rem; color:#fef3c7;">
+        <strong>Canlı Demo:</strong> https://belediye.alierenkocaman.tr &nbsp;|&nbsp; <strong>Local:</strong> http://127.0.0.1:5000 &nbsp;|&nbsp;
+        <strong>Ders Sorumlusu:</strong> Dr. Hafzullah İŞ &nbsp;|&nbsp; <strong>Lab Asistanı:</strong> Araş. Gör. Mine Onat
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Eğitim Amaçlı Akademik Prototip — Resmi Batman Belediyesi Platformu Değildir</span>
+      <span>Slayt 1 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 2: PROBLEM & YALIN YAKLAŞIM -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 1 • Motivasyon</div>
+        <h2 class="slide-title">Mevcut Sorunlar ve Yalın Mühendislik Yaklaşımımız</h2>
+      </div>
+      <div class="slide-badge">Sıfır CDN • Sıfır ORM</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="box">
+          <h3>Mevcut Belediye Portallarında Tespit Edilen 3 Sorun</h3>
+          <ul>
+            <li><strong>Ağır Altyapı &amp; Yavaş Yükleme:</strong> Karmaşık CMS'ler ve harici kütüphaneler düşük hızda açılış gecikmesine ve bakım maliyetine yol açıyor.</li>
+            <li><strong>Vatandaş Erişim Engeli:</strong> Zorunlu üyelik ve çok adımlı doğrulama formları vatandaşların arıza/şikayet bildirimini zorlaştırıyor.</li>
+            <li><strong>Şeffaflık Eksikliği:</strong> İletilen taleplerin hangi müdürlükte ve hangi aşamada olduğu takip edilemiyor.</li>
+          </ul>
+        </div>
+        <div class="box box-gold">
+          <h3>Yalın ve Güvenli Çözüm Mimarimiz</h3>
+          <ul>
+            <li><strong>Üyeliksiz Hızlı Başvuru:</strong> Vatandaş giriş yapmadan mahalle + saha fotoğrafıyla talep oluşturur, anında <code>BTM-2026-XXXX</code> takip kodu alır.</li>
+            <li><strong>Sıfır Dış Bağımlılık:</strong> Python 3 + Flask + dahili <code>sqlite3</code> + Saf HTML5/CSS3 + Inline SVG ile internetsiz ortamda dahi &lt;150 ms yanıt.</li>
+            <li><strong>Çekirdekte Güvenlik:</strong> Satır bazında denetlenebilir OWASP savunmaları + akademik uyarı bandı ve <code>robots.txt</code> koruması.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="box box-green" style="text-align:center;"><div class="kpi-big">0 TL</div><div class="kpi-sub">Yazılım Lisans Maliyeti</div></div>
+        <div class="box" style="text-align:center;"><div class="kpi-big">&lt;150 ms</div><div class="kpi-sub">Ortalama Sayfa Yanıtı</div></div>
+        <div class="box box-gold" style="text-align:center;"><div class="kpi-big">10 sn</div><div class="kpi-sub">Sıfır Konfigürasyon Kurulum</div></div>
+        <div class="box box-dark" style="text-align:center;"><div class="kpi-big" style="color:#ffd966;">%100</div><div class="kpi-sub" style="color:#cbd5e1;">Çevrimdışı Çalışabilirlik</div></div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Batman Belediyesi Yalın Kurumsal Web Portalı — Final Sunumu</span>
+      <span>Slayt 2 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 3: YAŞAM DÖNGÜSÜ & 4 KİŞİLİK ROL DAĞILIMI -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 1 • Süreç Yönetimi</div>
+        <h2 class="slide-title">Hibrit Yaşam Döngüsü ve 4 Kişilik Ekip Rol Dağılımı</h2>
+      </div>
+      <div class="slide-badge">6 / 6 Adım Tamamlandı</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="box box-dark" style="padding:12px 18px;">
+        <h3>Seçilen Model: Artımlı/Yinelemeli + Çevik (Incremental &amp; Agile) Hibrit Yaşam Döngüsü</h3>
+        <p style="font-size:0.93rem; color:#e2e8f0;">
+          Kamu güvenliği için Planlama + SRS + ER/Güvenlik tasarımı baştan sağlam kuruldu; geliştirme ise 2 haftalık artımlı sprintlere
+          bölünerek İlk Yarı'da çekirdek prototip, İkinci Yarı'da ileri modüller, 21 otomatik test ve canlı yayın altyapısı teslim edildi.
+        </p>
+      </div>
+
+      <table class="s-table">
+        <thead>
+          <tr>
+            <th style="width:190px;">Ekip Üyesi</th>
+            <th style="width:210px;">Rol ve Sorumluluk</th>
+            <th>İlk Yarı + Final Sürümü Somut Çıktıları</th>
+            <th style="width:95px;">Durum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ali Eren Kocaman</strong></td>
+            <td>Takım Lideri, Backend, Güvenlik &amp; Deployment</td>
+            <td><code>app.py</code>, RBAC, CSRF, Rate-Limit, Magic-Byte upload, CSV Injection koruması, <code>ProxyFix</code>, <code>wsgi.py</code>, <code>deploy/</code></td>
+            <td><span class="pill">%100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Elif İşcan</strong></td>
+            <td>Sistem Çözümleme (SRS), Süreç &amp; Sunum</td>
+            <td>FR-01..12 &amp; NFR-01..08, bütçe/risk/Gantt, 3 toplantı tutanağı, 2 iş akışı raporu, Final Raporu, 12 Slayt &amp; 15 Soru Kartı</td>
+            <td><span class="pill">%100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Berat Şahinalp</strong></td>
+            <td>Arayüz (HTML5/CSS3/JS), SVG Grafik &amp; UX</td>
+            <td>Saf CSS3 tasarım, Akademik Bant + <code>noindex</code>, saf inline SVG mahalle/kategori grafikleri, <code>@media print</code> başvuru özeti</td>
+            <td><span class="pill">%100</span></td>
+          </tr>
+          <tr>
+            <td><strong>Muhammed Sefa Şimşek</strong></td>
+            <td>Veritabanı (SQLite), Algoritma, Test &amp; Yedek</td>
+            <td><code>database.py</code>, güvenli <code>photo_filename</code> migrasyonu, <code>GROUP BY</code> sorguları, 21 testli <code>test_portal.py</code>, <code>backup_db.py</code></td>
+            <td><span class="pill">%100</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <span>Haftalık 2 senkronizasyon toplantısı • 3 Yazılı Teknik Gözden Geçirme Tutanağı • Çapraz yedekleme politikası</span>
+      <span>Slayt 3 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 4: BÜTÇE, RİSK & GANTT -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 1 • Kaynak &amp; Takvim</div>
+        <h2 class="slide-title">Bütçe (132.000 TL), Risk Kapanışı ve 14 Haftalık Final Gantt</h2>
+      </div>
+      <div class="slide-badge">560 Adam-Saat ≈ 3,5 Adam-Ay</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div>
+          <table class="s-table">
+            <thead>
+              <tr><th>Maliyet Kalemi</th><th>Hesap</th><th>Toplam</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>İnsan Kaynağı</td><td>4 × 14 Hf × 10 sa (220 TL/sa)</td><td>123.200 TL</td></tr>
+              <tr><td>Yazılım Lisansları</td><td>Python, Flask, SQLite, Nginx</td><td><strong>0 TL</strong></td></tr>
+              <tr><td>Donanım &amp; Enerji</td><td>4 Dizüstü Amortisman (3,5 ay)</td><td>7.200 TL</td></tr>
+              <tr><td>Test &amp; Dokümantasyon</td><td>Baskı, arşiv, demo ortamı</td><td>1.600 TL</td></tr>
+              <tr class="hl"><td colspan="2">TOPLAM PROJE BÜTÇESİ</td><td>132.000 TL</td></tr>
+            </tbody>
+          </table>
+
+          <div class="box box-gold" style="margin-top:12px; padding:12px 14px;">
+            <h3>Kapatılan 5 Kritik Risk</h3>
+            <p style="font-size:0.86rem;">
+              <strong>R-01:</strong> SQLi/XSS/CSV Inj. ✓ &nbsp;•&nbsp;
+              <strong>R-02:</strong> Sahte dosya (Magic-Byte) ✓ &nbsp;•&nbsp;
+              <strong>R-03:</strong> CDN kesintisi ✓ &nbsp;•&nbsp;
+              <strong>R-04:</strong> ProxyFix IP yanılması ✓ &nbsp;•&nbsp;
+              <strong>R-05:</strong> Resmi site karışması (Bant + noindex) ✓
+            </p>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 540 275" xmlns="http://www.w3.org/2000/svg">
+            <rect width="540" height="275" fill="#ffffff"/>
+            <rect x="6" y="6" width="528" height="28" rx="4" fill="#0f2a44"/>
+            <text x="14" y="24" fill="#ffffff" font-size="11" font-weight="bold">İş Paketi (H1 – H14 Tüm Fazlar Yeşil)</text>
+            <text x="200" y="24" fill="#cbd5e1" font-size="9.5" font-weight="bold">H1–H7 (İlk Yarı)</text>
+            <text x="382" y="24" fill="#ffd966" font-size="9.5" font-weight="bold">H8–H14 (Final)</text>
+            <line x1="345" y1="36" x2="345" y2="255" stroke="#c99e32" stroke-width="2" stroke-dasharray="4,3"/>
+
+            <text x="10" y="58" font-size="10" fill="#1e293b" font-weight="600">1. Planlama &amp; Ekip</text>
+            <rect x="175" y="45" width="55" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="88" font-size="10" fill="#1e293b" font-weight="600">2. SRS &amp; Analiz</text>
+            <rect x="200" y="75" width="80" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="118" font-size="10" fill="#1e293b" font-weight="600">3. Mimari, DB &amp; OWASP</text>
+            <rect x="255" y="105" width="55" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="148" font-size="10" fill="#1e293b" font-weight="600">4. İlk Yarı Prototip</text>
+            <rect x="275" y="135" width="70" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="178" font-size="10" fill="#1e293b" font-weight="600">5. Foto / SVG / CSV</text>
+            <rect x="348" y="165" width="76" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="208" font-size="10" fill="#1e293b" font-weight="600">6. 21 Test &amp; Sızma</text>
+            <rect x="405" y="195" width="75" height="17" rx="3" fill="#16a34a"/>
+
+            <text x="10" y="238" font-size="10" fill="#1e293b" font-weight="600">7. Production &amp; Final</text>
+            <rect x="468" y="225" width="60" height="17" rx="3" fill="#15803d"/>
+
+            <text x="270" y="268" text-anchor="middle" fill="#166534" font-size="10" font-weight="bold">Tüm 7 İş Paketi Takvime Uygun %100 Tamamlandı ✓</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Planlanan ve gerçekleşen bütçe %100 uyumlu • Lisans gideri 0 TL</span>
+      <span>Slayt 4 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 5: SRS & KULLANICI ROLLERİ -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 2 • Sistem Çözümleme (SRS)</div>
+        <h2 class="slide-title">Kullanıcı Rolleri, FR-01..12 ve NFR-01..08</h2>
+      </div>
+      <div class="slide-badge">FR 12/12 • NFR 8/8</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="box">
+          <h3>1. Vatandaş (Anonim)</h3>
+          <ul>
+            <li>Duyuru &amp; İhale filtreleme/arama (FR-01..03)</li>
+            <li>Üyeliksiz + saha fotoğraflı talep (FR-04, FR-12)</li>
+            <li><code>BTM-2026-XXXX</code> takip kodu alma (FR-05)</li>
+            <li>Durum sorgulama &amp; <code>@media print</code> özet (FR-06)</li>
+          </ul>
+        </div>
+        <div class="box box-gold">
+          <h3>2. Belediye Personeli</h3>
+          <ul>
+            <li>PBKDF2 + Rate-Limit güvenli giriş (FR-07)</li>
+            <li>Talepleri filtreleme, fotoğraf görme &amp; yanıt (FR-08..09)</li>
+            <li>Yeni duyuru/ihale yayınlama (FR-10)</li>
+            <li>Inline SVG istatistik + güvenli CSV (FR-12)</li>
+            <li><em>Audit Logs erişimi:</em> <strong>403 Yasak</strong></li>
+          </ul>
+        </div>
+        <div class="box box-dark">
+          <h3>3. Sistem Yöneticisi (Admin)</h3>
+          <ul>
+            <li>Tüm personel yetkilerine tam erişim</li>
+            <li>Yalnızca <code>admin</code>'e açık <strong>Audit Logs</strong> (FR-11)</li>
+            <li><code>LOGIN_FAILED</code>, <code>RATE_LIMIT_BLOCK</code>, <code>CSV_EXPORT</code> izleme</li>
+            <li><code>@admin_required</code> RBAC garantisi</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-green" style="padding:12px 16px;">
+        <h3>Fonksiyonel Olmayan Gereksinimler (NFR-01 .. NFR-08)</h3>
+        <p style="font-size:0.9rem;">
+          <strong>NFR-01:</strong> &lt;150 ms yanıt &nbsp;|&nbsp; <strong>NFR-02:</strong> PBKDF2-SHA256 + 16B Salt &nbsp;|&nbsp;
+          <strong>NFR-03:</strong> HMAC CSRF &nbsp;|&nbsp; <strong>NFR-04:</strong> 5/300sn Rate-Limit + ProxyFix &nbsp;|&nbsp;
+          <strong>NFR-05:</strong> HttpOnly/SameSite/Secure Cookie + CSP &nbsp;|&nbsp; <strong>NFR-06:</strong> Responsive Saf CSS3 &nbsp;|&nbsp;
+          <strong>NFR-07:</strong> Local + Linux Gunicorn/Nginx &nbsp;|&nbsp; <strong>NFR-08:</strong> Akademik Bant + <code>noindex</code> + 7 Günlük Yedek.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>İlk yarıda planlanan FR-12 dahil tüm gereksinimler %100 tamamlandı</span>
+      <span>Slayt 5 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 6: 3 KATMANLI MİMARİ & VERİTABANI -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 3 • Yazılım Mimarisi &amp; Veri Modeli</div>
+        <h2 class="slide-title">3 Katmanlı Mimari ve Güncel SQLite Veritabanı Şeması</h2>
+      </div>
+      <div class="slide-badge">4 Tablo + Güvenli Migrasyon</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 430 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="430" height="270" fill="#ffffff"/>
+            <rect x="14" y="14" width="402" height="62" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="2"/>
+            <text x="26" y="36" fill="#0f2a44" font-size="11.5" font-weight="bold">1. Sunum Katmanı (templates/ &amp; static/)</text>
+            <text x="26" y="55" fill="#334155" font-size="9.5">Akademik Bant • Jinja2 Auto-Escape • Saf CSS3 • Inline SVG</text>
+
+            <rect x="14" y="102" width="402" height="68" rx="6" fill="#0f2a44" stroke="#c99e32" stroke-width="2"/>
+            <text x="26" y="124" fill="#ffd966" font-size="11.5" font-weight="bold">2. Uygulama &amp; Güvenlik Katmanı (app.py)</text>
+            <text x="26" y="143" fill="#ffffff" font-size="9.2">ProxyFix • RBAC • CSRF • Rate-Limit • Magic-Byte • CSV</text>
+            <text x="26" y="159" fill="#cbd5e1" font-size="9">wsgi.py → Gunicorn (127.0.0.1:5050)</text>
+
+            <rect x="14" y="196" width="402" height="60" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+            <text x="26" y="218" fill="#166534" font-size="11.5" font-weight="bold">3. Veri Katmanı (database.py &amp; belediye.db)</text>
+            <text x="26" y="238" fill="#334155" font-size="9.2">Parametreli SQL (?) • ALTER TABLE Migrasyon • uploads/</text>
+
+            <line x1="215" y1="76" x2="215" y2="100" stroke="#1d4e89" stroke-width="2.5"/>
+            <line x1="215" y1="170" x2="215" y2="194" stroke="#1d4e89" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <div>
+          <table class="s-table">
+            <thead>
+              <tr><th>Tablo</th><th>Temel Sütunlar &amp; Güvenlik Kısıtları</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>users</strong></td>
+                <td><code>id</code>, <code>username (UQ)</code>, <code>password_hash</code> (PBKDF2-SHA256), <code>role CHECK('admin'|'personel')</code>, <code>department</code></td>
+              </tr>
+              <tr>
+                <td><strong>announcements</strong></td>
+                <td><code>id</code>, <code>title</code>, <code>category (IDX)</code>, <code>summary</code>, <code>content</code>, <code>published_by</code>, <code>created_at</code></td>
+              </tr>
+              <tr>
+                <td><strong>requests</strong></td>
+                <td><code>id</code>, <code>tracking_code (UQ/IDX)</code>, <code>neighborhood (IDX)</code>, <code>category (IDX)</code>, <code>status</code>, <code>response_note</code>, <strong><code>photo_filename</code> ★</strong></td>
+              </tr>
+              <tr>
+                <td><strong>audit_logs</strong></td>
+                <td><code>id</code>, <code>actor_username</code>, <code>actor_role</code>, <code>action_type</code>, <code>target_ref</code>, <code>ip_address</code>, <code>details</code>, <code>created_at</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="box box-green" style="margin-top:10px; padding:10px 14px;">
+            <p style="font-size:0.86rem;">
+              <strong>Veri Kayıpsız Migrasyon:</strong> <code>init_db()</code> mevcut <code>belediye.db</code> içinde
+              <code>PRAGMA table_info(requests)</code> kontrolü yapar; <code>photo_filename</code> yoksa otomatik <code>ALTER TABLE</code> uygular.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Harici ORM kullanılmadan tam kontrollü, indekslenmiş ilişkisel SQLite şeması</span>
+      <span>Slayt 6 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 7: TEMEL ALGORİTMALAR -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 3 • Algoritma Tasarımı</div>
+        <h2 class="slide-title">Sistemdeki 4 Temel Mühendislik Algoritması</h2>
+      </div>
+      <div class="slide-badge">O(1) – O(N) Verimlilik</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Çakışma Kontrollü Takip Kodu — O(1)</h3>
+          <pre class="mini-code">for _ in range(25):
+  code = f"BTM-{year}-{secrets.randbelow(9000)+1000}"
+  if not exists_in_indexed_db(code): return code
+return f"BTM-{year}-{secrets.randbelow(900000)+100000}"</pre>
+        </div>
+        <div class="box">
+          <h3>2. Parametreli Çoklu Filtreli Arama</h3>
+          <pre class="mini-code">if cat in ANNOUNCEMENT_CATEGORIES: # Whitelist
+  sql += " AND category = ?"; params.append(cat)
+if q:
+  sql += " AND (title LIKE ? OR summary LIKE ? ...)"
+  params.extend([f"%{q}%"]*3)</pre>
+        </div>
+        <div class="box box-gold">
+          <h3>3. Sabit Pencereli (Fixed-Window) Rate-Limit — O(1)</h3>
+          <pre class="mini-code">if now - rec.window_start &gt; 300: reset(ip)
+rec.count += 1
+if rec.count &gt;= 5:
+  rec.blocked_until = now + 300  # HTTP 429 + Audit
+  return BLOCKED</pre>
+        </div>
+        <div class="box box-green">
+          <h3>4. Magic-Byte Görsel Doğrulama (FR-12)</h3>
+          <pre class="mini-code">if bytes[:3] == b"\xff\xd8\xff"   -&gt; JPEG
+elif bytes[:4] == b"\x89PNG"      -&gt; PNG
+elif bytes[:4]==b"RIFF" &amp; [8:12]==b"WEBP" -&gt; WEBP
+else: REJECT ("sahte uzantılı zararlı dosya")
+save_as(f"{secrets.token_hex(12)}{safe_ext}")</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Tüm kriptografik seçimler Python <code>secrets</code> modülü ile tahmin edilemez biçimde üretilir</span>
+      <span>Slayt 7 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 8: OWASP GÜVENLİK PROSEDÜRLERİ -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 3 • Güvenlik Mimarisi (Ekstra Puan)</div>
+        <h2 class="slide-title">OWASP Top 10 Eşleştirmesi, CSV Injection ve ProxyFix</h2>
+      </div>
+      <div class="slide-badge">Savunma Derinliği</div>
+    </div>
+
+    <div class="slide-body">
+      <table class="s-table">
+        <thead>
+          <tr>
+            <th style="width:205px;">OWASP / Tehdit Sınıfı</th>
+            <th>Uygulanan Somut Önlem</th>
+            <th style="width:215px;">Doğrulama Sonucu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A01: Broken Access Control</strong></td><td>RBAC (<code>admin</code> / <code>personel</code>); <code>@login_required</code>, <code>@admin_required</code></td><td><code>personel</code> Audit erişimi → <strong>403</strong></td></tr>
+          <tr><td><strong>A02: Cryptographic Failures</strong></td><td>PBKDF2-SHA256 + 16B salt; <code>FLASK_SECRET_KEY</code> ortam değişkeni</td><td>Hash doğrulama testi <strong>GEÇTİ</strong></td></tr>
+          <tr><td><strong>A03: SQLi, XSS &amp; CSV Inj.</strong></td><td><code>?</code> parametreli SQL, Jinja2 auto-escape, <code>sanitize_csv_cell()</code> (<code>'</code> ön eki)</td><td>SQLi, XSS &amp; <code>=HYPERLINK</code> <strong>ENGELLENDİ</strong></td></tr>
+          <tr><td><strong>A04: Insecure File Upload</strong></td><td>2 MB <code>MAX_CONTENT_LENGTH</code> + uzantı beyaz listesi + Magic-Byte + <code>token_hex(12)</code></td><td>Sahte <code>shell.php.jpg</code> <strong>REDDEDİLDİ</strong></td></tr>
+          <tr><td><strong>A05: Misconfiguration</strong></td><td>CSP (<code>img-src 'self' data:</code>), <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, <code>SESSION_COOKIE_SECURE</code></td><td>Tüm başlıklar <strong>DOĞRULANDI</strong></td></tr>
+          <tr><td><strong>A07: Auth &amp; Brute-Force</strong></td><td>5/300sn IP rate-limit + <code>ProxyFix(x_for=1)</code> + <code>hmac.compare_digest</code> CSRF</td><td>5. hata → <strong>429</strong>, CSRF yok → <strong>403</strong></td></tr>
+          <tr><td><strong>A09: Logging &amp; Etik</strong></td><td>Değişmez <code>audit_logs</code> (<code>CSV_EXPORT</code> dahil) + Akademik Bant + <code>/robots.txt</code></td><td>Tüm kayıtlar <strong>DOĞRULANDI</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <span>Her güvenlik iddiası <code>tests/test_portal.py</code> içinde otomatik sızma testiyle kanıtlanmıştır</span>
+      <span>Slayt 8 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 9: 2. YARI EKLEMELERİ -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 4 • İkinci Yarı Modülleri</div>
+        <h2 class="slide-title">İlk Yarıda Söz Verilen Tüm Özellikler Tamamlandı</h2>
+      </div>
+      <div class="slide-badge">FR-12 %100 Gerçekleşti</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="box">
+          <h3>1. Güvenli Saha Fotoğrafı</h3>
+          <ul>
+            <li><code>/talep-olustur</code> (<code>multipart/form-data</code>) opsiyonel görsel yükleme.</li>
+            <li>2 MB üst sınır + <code>.jpg/.jpeg/.png/.webp</code> beyaz liste.</li>
+            <li>Magic-byte imza doğrulaması + <code>secrets.token_hex(12)</code> rastgele ad.</li>
+            <li>Hem <code>/talep-sorgula</code> hem <code>/panel</code> ekranında görüntüleme.</li>
+          </ul>
+        </div>
+        <div class="box box-gold">
+          <h3>2. Saf Inline SVG Grafikler</h3>
+          <ul>
+            <li>Yönetim panelinde yeni <strong>"İstatistikler"</strong> sekmesi.</li>
+            <li>SQLite <code>GROUP BY</code> ile mahalle ve kategori bazlı talep dağılımı ve genel çözüm oranı (%).</li>
+            <li>Harici JS (Chart.js vb.) olmadan <strong>saf inline SVG</strong> yatay çubuk grafikler (katı CSP uyumlu).</li>
+          </ul>
+        </div>
+        <div class="box box-green">
+          <h3>3. CSV Dışa Aktarım &amp; Yazdırma</h3>
+          <ul>
+            <li><code>/panel/disa-aktar/csv</code> (<code>@login_required</code>): UTF-8 BOM (<code>\ufeff</code>) ile Excel'de hatasız Türkçe karakter.</li>
+            <li>CSV Injection sterilizasyonu (<code>= + - @ \t \r</code> → <code>'</code>) ve <code>CSV_EXPORT</code> audit kaydı.</li>
+            <li><code>/talep-sorgula</code> kartında <code>@media print</code> <strong>"Başvuru Özetini Yazdır"</strong> butonu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" style="background:#fef3c7; border-color:#f59e0b; border-top-color:#92400e; color:#78350f; padding:12px 16px;">
+        <strong>Canlı Yayın Etik Koruması:</strong> Tüm sayfalarda sabit amber <strong>Akademik Dönem Projesi Demosu</strong> uyarı şeridi,
+        <code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code> ve <code>/robots.txt</code> (<code>Disallow: /</code>) aktif olarak çalışmaktadır.
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Mevcut <code>CIKTI_ALINACAKLAR/</code> arşivi ve ilk yarı verileri korunarak geliştirildi</span>
+      <span>Slayt 9 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 10: DOĞRULAMA & SIZMA TESTİ SONUÇLARI -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 5 • Yazılım Doğrulama ve Geçerleme</div>
+        <h2 class="slide-title">Otomatik Test Paketi ve Sızma Testi Sonuçları (21 / 21)</h2>
+      </div>
+      <div class="slide-badge">Başarı Oranı: %100</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="box box-green" style="text-align:center;"><div class="kpi-big" style="color:#166534;">21 / 21</div><div class="kpi-sub">Toplam Geçen Test</div></div>
+        <div class="box" style="text-align:center;"><div class="kpi-big">6 / 6</div><div class="kpi-sub">Birim Testi (Unit)</div></div>
+        <div class="box box-gold" style="text-align:center;"><div class="kpi-big">7 / 7</div><div class="kpi-sub">Entegrasyon Testi</div></div>
+        <div class="box box-dark" style="text-align:center;"><div class="kpi-big" style="color:#ffd966;">8 / 8</div><div class="kpi-sub" style="color:#cbd5e1;">Güvenlik / Sızma Testi</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Doğrulanan Sızma Testi Senaryoları</h3>
+          <ul>
+            <li><strong>SQL Injection (<code>' OR 1=1 --</code>):</strong> Parametreli sorgu sayesinde veri sızdırmadı ✓</li>
+            <li><strong>XSS (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>):</strong> <code>&amp;lt;script&amp;gt;</code> olarak kaçırıldı ✓</li>
+            <li><strong>CSRF Eksik POST:</strong> HTTP <code>403 Forbidden</code> döndürdü ✓</li>
+            <li><strong>Brute-Force (5 Hata):</strong> 5. ve 6. denemede HTTP <code>429</code> engeli ✓</li>
+            <li><strong>Sahte <code>shell.php.jpg</code> &amp; &gt;2 MB:</strong> Magic-byte ve HTTP <code>413</code> ile reddedildi ✓</li>
+            <li><strong>Personel → Audit Logs:</strong> HTTP <code>403 Forbidden</code> döndürdü ✓</li>
+          </ul>
+        </div>
+        <div class="box box-dark">
+          <h3>Gerçek Terminal Çıktısı</h3>
+          <pre class="mini-code" style="border-left-color:#22c55e;">$ python -m unittest discover -s tests -v
+test_07_public_pages_return_200... ok
+test_09_create_request_with_valid_png... ok
+test_13_csv_export_utf8_bom_formula... ok
+test_14_sql_injection_payload_blocked... ok
+test_16_csrf_missing_post_returns_403... ok
+test_17_brute_force_5_failed_logins_429... ok
+test_18_fake_php_file_with_jpg_rejected... ok
+test_20_personel_role_audit_logs_403... ok
+-----------------------------------------
+Ran 21 tests in 98.926s — OK</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Tüm testler gerçek <code>belediye.db</code>'ye dokunmadan izole geçici SQLite ortamında çalışır</span>
+      <span>Slayt 10 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 11: CANLI YAYIN & YEDEKLEME -->
+  <section class="slide">
+    <div class="slide-top-accent"></div>
+    <div class="slide-header">
+      <div>
+        <div class="slide-kicker">Bölüm 6 • Kurulum, Yedekleme ve Bakım</div>
+        <h2 class="slide-title">Canlı Yayın (Nginx + Gunicorn) ve Günlük Yedekleme</h2>
+      </div>
+      <div class="slide-badge">Production Ready</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="svg-wrap">
+        <svg viewBox="0 0 820 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="820" height="140" fill="#ffffff"/>
+          <rect x="14" y="24" width="160" height="90" rx="6" fill="#eef3f9" stroke="#0f2a44" stroke-width="2"/>
+          <text x="94" y="54" text-anchor="middle" fill="#0f2a44" font-size="11" font-weight="bold">İstemci Tarayıcı</text>
+          <text x="94" y="74" text-anchor="middle" fill="#334155" font-size="9.5">HTTPS (TLS 1.3)</text>
+          <text x="94" y="92" text-anchor="middle" fill="#1d4e89" font-size="8.8">belediye.alierenkocaman.tr</text>
+
+          <rect x="212" y="24" width="180" height="90" rx="6" fill="#0f2a44" stroke="#c99e32" stroke-width="2"/>
+          <text x="302" y="50" text-anchor="middle" fill="#ffd966" font-size="11" font-weight="bold">Nginx Reverse Proxy</text>
+          <text x="302" y="70" text-anchor="middle" fill="#ffffff" font-size="9">X-Forwarded-For / Proto</text>
+          <text x="302" y="88" text-anchor="middle" fill="#cbd5e1" font-size="8.8">5M Limit • /static/ Cache</text>
+
+          <rect x="430" y="24" width="185" height="90" rx="6" fill="#fffbeb" stroke="#c99e32" stroke-width="2"/>
+          <text x="522" y="50" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">Systemd + Gunicorn</text>
+          <text x="522" y="70" text-anchor="middle" fill="#1e293b" font-size="9">2 Worker • 127.0.0.1:5050</text>
+          <text x="522" y="88" text-anchor="middle" fill="#1e293b" font-size="8.8">BEHIND_PROXY=1 • Secure Cookie</text>
+
+          <rect x="652" y="24" width="154" height="90" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+          <text x="729" y="50" text-anchor="middle" fill="#166534" font-size="11" font-weight="bold">SQLite + Yedek</text>
+          <text x="729" y="70" text-anchor="middle" fill="#1e293b" font-size="9">belediye.db + uploads/</text>
+          <text x="729" y="88" text-anchor="middle" fill="#166534" font-size="8.8">backup_db.py (Son 7)</text>
+
+          <line x1="174" y1="69" x2="210" y2="69" stroke="#0f2a44" stroke-width="2.5"/>
+          <line x1="392" y1="69" x2="428" y2="69" stroke="#0f2a44" stroke-width="2.5"/>
+          <line x1="615" y1="69" x2="650" y2="69" stroke="#0f2a44" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Hazır Canlı Dağıtım Şablonları</h3>
+          <ul>
+            <li><code>wsgi.py</code> + <code>requirements.txt</code> (Windows'u bozmayan koşullu <code>gunicorn</code>)</li>
+            <li><code>deploy/belediye-portal.service</code>: Systemd sertleştirme + ortam değişkenleri</li>
+            <li><code>deploy/nginx-belediye.conf</code>: Reverse proxy + <code>X-Robots-Tag: noindex</code></li>
+          </ul>
+        </div>
+        <div class="box box-green">
+          <h3>Çevrimiçi Yedekleme &amp; Bakım SLA</h3>
+          <ul>
+            <li><code>scripts/backup_db.py</code>: <code>sqlite3.Connection.backup()</code> ile kilitlemesiz yedek (<code>56.0 KB</code> doğrulandı)</li>
+            <li>Son <strong>7 yedek</strong> korunur, eskiler otomatik temizlenir (Cron 23:59)</li>
+            <li>SLA: P1 Kritik Güvenlik &lt; 2 sa | P2 İşlevsel &lt; 24 sa | P3 İyileştirme &lt; 72 sa</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Localde <code>python app.py</code> ile anında, Linux sunucuda Systemd + Nginx ile güvenle yayınlanır</span>
+      <span>Slayt 11 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLAYT 12: CANLI DEMO AKIŞI & TEŞEKKÜR -->
+  <section class="slide slide-cover">
+    <div class="slide-top-accent"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:0.95rem; font-weight:700; color:#ffd966; letter-spacing:0.8px;">
+        CANLI DEMO AKIŞI &amp; JÜRİ SORU-CEVAP
+      </div>
+      <div style="background:rgba(22,163,74,0.25); border:1px solid #86efac; color:#dcfce7; padding:4px 12px; border-radius:4px; font-size:0.85rem; font-weight:700;">
+        CANLI GÖSTERİME HAZIR ✓
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(201,158,50,0.6); border-radius:8px; padding:18px 22px;">
+          <h3 style="color:#ffd966; font-size:1.25rem; margin-bottom:12px;">6 Adımlı Laboratuvar Canlı Demo Senaryosu</h3>
+          <ol style="font-size:0.98rem; line-height:1.65; color:#f1f5f9;">
+            <li><strong>Ana Sayfa &amp; Uyarı Bandı:</strong> Sabit akademik şerit, canlı istatistikler ve <code>/robots.txt</code> gösterimi.</li>
+            <li><strong>Fotoğraflı Başvuru:</strong> <code>/talep-olustur</code> ekranında görsel yükleyip <code>BTM-2026-XXXX</code> kodu alma (+ sahte dosya reddi).</li>
+            <li><strong>Takip &amp; Yazdırma:</strong> <code>/talep-sorgula</code> üzerinden görsel + "Başvuru Özetini Yazdır" önizlemesi.</li>
+            <li><strong>Yönetim &amp; SVG Grafikler:</strong> <code>admin</code> girişi, talep güncelleme ve <strong>İstatistikler</strong> sekmesi.</li>
+            <li><strong>Güvenli CSV &amp; RBAC:</strong> CSV indirme, <code>CSV_EXPORT</code> audit kaydı ve <code>personel</code> rolünde 403 doğrulaması.</li>
+            <li><strong>Terminal Kanıtı:</strong> <code>unittest</code> (21/21 OK) ve <code>backup_db.py</code> çalıştırma.</li>
+          </ol>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:center; gap:16px; padding:10px 16px;">
+          <h2 style="font-size:2.4rem; font-weight:800; color:#ffffff; line-height:1.15;">
+            Dinlediğiniz İçin<br><span style="color:#ffd966;">Teşekkür Ederiz</span>
+          </h2>
+          <p style="font-size:1.05rem; color:#e2e8f0;">
+            Sorularınızı ve değerlendirmelerinizi almaktan memnuniyet duyarız.
+          </p>
+          <div style="background:rgba(255,255,255,0.1); border-left:4px solid #ffd966; padding:12px 14px; font-size:0.9rem; color:#f8fafc;">
+            <strong>Demo Hesapları:</strong><br>
+            • Admin: <code>admin</code> / <code>Batman2026!Admin</code><br>
+            • Personel: <code>personel</code> / <code>Batman2026!Pers</code><br>
+            • Örnek Takip Kodları: <code>BTM-2026-4821</code>, <code>BTM-2026-3190</code>
+          </div>
+          <div style="font-size:0.9rem; color:#cbd5e1;">
+            Ali Eren Kocaman • Elif İşcan • Berat Şahinalp • Muhammed Sefa Şimşek<br>
+            Dr. Hafzullah İŞ • Araş. Gör. Mine Onat — Aralık 2026
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Klavye: ← / → ok tuşları • Tam Ekran: F11 • Yatay A4 PDF: Ctrl + P</span>
+      <span>Slayt 12 / 12</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Ekran Üstü Gezinme Kontrolü (Baskıda gizlenir) -->
+<div class="controls" aria-label="Slayt Kontrolleri">
+  <button type="button" id="btnPrev">← Önceki</button>
+  <span id="slideCounter">1 / 12</span>
+  <button type="button" id="btnNext">Sonraki →</button>
+  <button type="button" id="btnPrint" title="Yatay A4 PDF Kaydet">PDF / Yazdır</button>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnPrint = document.getElementById("btnPrint");
+    let current = 0;
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      slides[current].classList.remove("active");
+      current = index;
+      slides[current].classList.add("active");
+      counter.textContent = (current + 1) + " / " + slides.length;
+    }
+
+    btnPrev.addEventListener("click", function () { showSlide(current - 1); });
+    btnNext.addEventListener("click", function () { showSlide(current + 1); });
+    btnPrint.addEventListener("click", function () { window.print(); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        showSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        showSlide(slides.length - 1);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
